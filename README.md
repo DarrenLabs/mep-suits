@@ -4,7 +4,7 @@
   <img src="docs/assets/mep-suits-hero.webp" alt="MEP Suits banner">
 </p>
 
-**Live: https://mepsuits.pages.dev/**
+**Live: https://mep-suits.pages.dev/**
 
 MEP Suits is a browser-based toolkit for building services mechanical engineering, built by an engineer for the plant room. It pairs 8 HVAC calculators with property and reference data, a calculation record for QA, and a 3D System Viewer. It runs as a single page with no backend, and no data leaves the browser.
 
@@ -55,6 +55,10 @@ MEP Suits is a design aid. It is not a substitute for full engineering judgement
 - No data leaves the browser.
 - The page sets a Content Security Policy and no-referrer. The only external origin loaded is Google Fonts; scripts and 3D assets are self-hosted.
 - Note: the single-file inline scripts require `script-src 'unsafe-inline'` in the CSP.
+
+## Support
+
+MEP Suits is maintained by Darren Labs. Use [GitHub Issues](https://github.com/DarthSandD/mep-suits/issues) for bugs and feature requests. For Darren Labs projects and contact routes, see [darrenlabs.pages.dev](https://darrenlabs.pages.dev/).
 
 ## License
 
