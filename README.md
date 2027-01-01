@@ -6,13 +6,14 @@
 
 **Live: https://mep-suits.pages.dev/**
 
-MEP Suits is a browser-based toolkit for building services mechanical engineering, built by an engineer for the plant room. It pairs 8 HVAC calculators with property and reference data, a calculation record for QA, and a 3D System Viewer. It runs as a single page with no backend, and no data leaves the browser.
+MEP Suits is a browser-based toolkit for building services mechanical engineering, built by an engineer for the plant room. It pairs 9 HVAC calculators with property and reference data, a calculation record for QA, and a 3D System Viewer. It runs as a single page with no backend, and no data leaves the browser.
 
 The interface uses a blueprint-instrument theme: pale blueprint paper, instrument-style readouts, and results presented the way they would be checked on a drawing.
 
-## The 8 calculators
+## The 9 calculators
 
 - **Duct Sizer:** Darcy-Weisbach with Haaland, Huebscher equivalent diameter, and a reverse solver
+- **Void Fit Check:** duct sections that fit a ceiling void once insulation, flanges, hangers and clearances are counted, split into 2 to 4 parallel runs when one is too deep
 - **Psychrometrics:** Buck saturation, enthalpy, humidity ratio, dew point and wet bulb (ASHRAE psychrometer equation, at your pressure), density, and a live chart
 - **Ventilation:** ASHRAE 62.1, 25 Table 6.1 space types, Ez, Vbz to Voz
 - **Pipe Hydraulics:** Darcy with a Hazen-Williams cross-check, Schedule 40 true ID, pump head and power
