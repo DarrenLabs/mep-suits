@@ -376,7 +376,7 @@ body.in-tower{overflow:hidden}
 #tower .tw-go{display:block;width:100%;min-height:50px;margin-top:20px;border-radius:10px;background:var(--hot);color:#23130a;font-weight:600;transition:background .15s}
 #tower .tw-go:hover{background:#FFB27A} #tower .tw-go[disabled]{opacity:.75;cursor:default}
 #tower .tw-back{display:block;width:100%;min-height:44px;margin-top:6px;color:var(--dim);font-weight:500} #tower .tw-back:hover{color:var(--on)}
-.tw-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;color:var(--dim)} .tw-row output{color:var(--on);font-weight:600;font-variant-numeric:tabular-nums}
+.tw-air{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:18px;color:var(--dim)} .tw-air input{grid-column:1/-1} .tw-dl{margin-top:4px;color:var(--dim)} .tw-air output{color:var(--on);font-weight:600;font-variant-numeric:tabular-nums}
 #tower input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none;touch-action:pan-x}
 #tower input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p,40%),rgba(255,255,255,.28) var(--p,40%))}
 #tower input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:var(--on);box-shadow:0 1px 6px rgba(0,0,0,.45)}
@@ -387,16 +387,18 @@ body.in-tower{overflow:hidden}
 #tower .tw-dia button:hover{color:var(--on)} #tower .tw-dia button[aria-pressed="true"]{background:var(--on);color:#1b1c1f}
 .tw-check{margin:14px 0 0;min-height:2.7em;color:var(--on)} .tw-check[data-k="warn"]{color:#FFC27F} .tw-check[data-k="bad"]{color:#FF9C88}
 @media (orientation:portrait){
-  .tw-panel{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:520px;margin:0 auto;padding:18px 18px 12px}
-  .tw-o.tw-panel{padding-bottom:18px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
-  .tw-o.tw-panel .tw-big{font-size:52px;margin:0} .tw-o.tw-panel .tw-what{display:none} .tw-o.tw-panel :is(dl,button){grid-column:1/-1}
-  .tw-big{font-size:58px;margin:8px 0 2px} .tw-big small{font-size:20px}
-  .tw-facts{margin-top:14px;padding-top:12px} .tw-row{margin-top:10px} .tw-check{margin-top:8px;font-size:15px}
-  #tower .tw-go{margin-top:14px}
-  .tw-i .tw-what{display:none}
+  .tw-panel{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:520px;margin:0 auto;padding:16px 18px 18px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+  .tw-panel>*{grid-column:1/-1} .tw-panel h2{grid-column:1;font-size:19px} .tw-panel .tw-big{grid-column:2;grid-row:1;font-size:50px;margin:0} .tw-big small{font-size:20px;margin-left:6px}
+  .tw-what,.tw-dl{display:none} .tw-facts{margin-top:10px;padding-top:12px} .tw-check{margin-top:10px;font-size:15px;min-height:1.35em}
+  .tw-air{grid-template-columns:auto 1fr 84px;gap:14px;align-items:center;margin-top:8px} .tw-air input{grid-column:2;grid-row:1} .tw-air output{text-align:right}
+  .tw-acts{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px} #tower .tw-go{margin-top:14px} #tower .tw-acts button{margin:0;min-height:48px}
 }
-@media (orientation:portrait) and (max-height:700px){ .tw-i .tw-facts{display:none} .tw-big{font-size:46px} }
-@media (orientation:landscape) and (max-height:560px){ .tw-panel{top:auto;bottom:10px;transform:none;padding:14px 16px;right:12px;width:300px} .tw-big{font-size:40px;margin:4px 0 0} .tw-facts{margin-top:8px;padding-top:8px} .tw-i .tw-facts,.tw-check{display:none} #tower .tw-go{margin-top:10px;min-height:44px} .tw-row{margin-top:6px} .tw-back{margin-top:0} }
+@media (orientation:portrait) and (max-width:359px){ .tw-panel .tw-big{font-size:38px} .tw-panel h2{font-size:16px} }
+@media (orientation:landscape) and (max-height:640px){
+  .tw-panel{top:auto;bottom:10px;transform:none;right:12px;width:320px;padding:14px 16px} .tw-big{font-size:38px;margin:2px 0 0} .tw-big small{font-size:18px}
+  .tw-facts{margin-top:8px;padding-top:8px} .tw-i .tw-facts,.tw-i .tw-what,.tw-check,.tw-dl{display:none} #tower .tw-go{min-height:44px;margin-top:10px} .tw-air{margin-top:6px} .tw-dia{margin-top:2px}
+  .tw-acts{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:10px} #tower .tw-acts button{margin:0}
+}
 @media (prefers-reduced-motion:reduce){ #tower *{transition:none!important} }
 .totower{display:block;width:100%;height:clamp(150px,24vw,260px);margin:0 0 18px;border:0;border-radius:10px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--sans,inherit);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden}
 .totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
@@ -427,13 +429,11 @@ body.in-tower{overflow:hidden}
     <h2>Supply duct, Level 30</h2>
     <p class="tw-big" id="twPa" aria-live="polite"></p><p class="tw-what" id="twOver"></p>
     <dl class="tw-facts"><div><dt>Velocity</dt><dd id="twV"></dd></div><div><dt>Friction</dt><dd id="twR"></dd></div><div><dt>Air power</dt><dd id="twW"></dd></div></dl>
-    <div class="tw-row"><label for="twAir">Airflow</label><output id="twAirV" for="twAir"></output></div>
-    <input id="twAir" type="range" min="500" max="6000" step="50"/>
-    <div class="tw-row" style="margin-top:4px"><span id="twDiaL">Diameter, mm</span></div>
+    <div class="tw-air"><label for="twAir">Airflow</label><output id="twAirV" for="twAir"></output><input id="twAir" type="range" min="500" max="6000" step="50"/></div>
+    <div class="tw-dl" id="twDiaL">Diameter, mm</div>
     <div class="tw-dia" id="twDia" role="group" aria-labelledby="twDiaL"></div>
     <p class="tw-check" id="twCheck"></p>
-    <button class="tw-go" id="twOpen" type="button">Open the Duct Sizer</button>
-    <button class="tw-back" id="twOutside" type="button">Back outside</button>
+    <div class="tw-acts"><button class="tw-go" id="twOpen" type="button">Open the Duct Sizer</button><button class="tw-back" id="twOutside" type="button">Back outside</button></div>
   </div>
 </section>
 
