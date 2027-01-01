@@ -366,6 +366,9 @@ body.in-tower{overflow:hidden}
 .tw-tag{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.6);display:flex;align-items:center}
 .tw-tag::before{content:"";width:var(--lead,46px);height:1.5px;background:var(--on);margin-right:10px;box-shadow:0 0 6px rgba(0,0,0,.5)}
 .tw-tag::after{content:"";position:absolute;left:-4px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--on);box-shadow:0 0 6px rgba(0,0,0,.5)}
+.tw-tag.tw-i{padding:5px 10px;border-radius:7px;background:rgba(20,21,24,.72);font-size:15px;text-shadow:none}
+.tw-tag.tw-i::before{position:absolute;left:18px;top:100%;width:1.5px;height:var(--drop,44px);margin:0}
+.tw-tag.tw-i::after{left:14.7px;top:calc(100% + var(--drop,44px) - 4px)}
 .tw-panel{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:336px;max-width:calc(100vw - 32px);padding:24px;border-radius:14px;background:rgba(20,21,24,.66);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
 .tw-panel h2{font:600 20px/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:var(--on)}
 .tw-big{font-weight:300;font-size:76px;line-height:1;letter-spacing:-.045em;margin:16px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -3055,7 +3058,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const near=()=>{ const d=LAST.duct; return d.rect?630:DIAS.reduce((a,b)=>Math.abs(b-d.De*1000)<Math.abs(a-d.De*1000)?b:a); };
   function place(){
     const v=view(), W=T.clientWidth, H=T.clientHeight, s=Math.max(W/v.w,H/v.h), to=p=>[p[0]*s+(W-v.w*s)/2,p[1]*s+(H-v.h*s)/2];
-    [["twLevel",v.level],["twDuct",v.duct]].forEach(([id,p])=>{ const q=to(p); $(id).style.transform="translate("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px) translateY(-50%)"; });
+    [["twLevel",v.level],["twDuct",v.duct]].forEach(([id,p])=>{ const q=to(p); $(id).style.transform="translate("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px) "+(id==="twDuct"?"translate(-18.7px,calc(-100% - 44px))":"translateY(-50%)"); });
   }
   function inside(force){
     const n="in-"+side+"-"+near()+".webp"; if(n===shown&&!force)return; shown=n;
