@@ -43,6 +43,7 @@
 [data-sys=water]{--sys:var(--water);--sys-f:var(--water-f);--sys-l:var(--water-l)}
 [data-sys=heat]{--sys:var(--thermal);--sys-f:var(--heat-f);--sys-l:var(--heat-l)}
 
+[data-sys]{--accent:var(--sys)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:170px}
@@ -1446,7 +1447,7 @@ function calcFan(){
   const x0=Math.min(0.4,r), x1=Math.max(1.1,r), flip=r>(x0+x1)/2;
   const X=x=>pl+(x-x0)/(x1-x0)*(Wd-pl-10), Y=y=>Hh-pb-y/(1.02*Math.pow(x1,3))*(Hh-pb-pt);
   for(let i=0;i<=40;i++){ const x=x0+(x1-x0)*i/40; d+=(i?"L":"M")+X(x).toFixed(1)+","+Y(Math.pow(x,3)).toFixed(1)+" "; }
-  $("fChart").innerHTML='<svg viewBox="0 0 '+Wd+' '+Hh+'" role="img" aria-label="Cube law chart"><line x1="'+pl+'" y1="'+(Hh-pb)+'" x2="'+(Wd-10)+'" y2="'+(Hh-pb)+'" stroke="var(--line)"/><line x1="'+pl+'" y1="'+pt+'" x2="'+pl+'" y2="'+(Hh-pb)+'" stroke="var(--line)"/><path d="'+d+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="'+X(r)+'" cy="'+Y(Math.pow(r,3))+'" r="5" fill="var(--accent)"/><text x="'+(X(r)+(flip?-10:8))+'" y="'+Math.max(pt+10,Y(Math.pow(r,3))-6)+'" font-size="16" font-weight="600" text-anchor="'+(flip?"end":"start")+'" fill="var(--ink)">'+F(Math.pow(r,3)*100,0)+'% power at '+F(r*100,0)+'% speed</text><text x="'+(Wd/2)+'" y="'+(Hh-4)+'" font-size="14" text-anchor="middle" fill="var(--muted)">Speed ratio N₂/N₁</text></svg>';
+  $("fChart").innerHTML='<svg viewBox="0 0 '+Wd+' '+Hh+'" role="img" aria-label="Cube law chart"><line x1="'+pl+'" y1="'+(Hh-pb)+'" x2="'+(Wd-10)+'" y2="'+(Hh-pb)+'" stroke="var(--line)"/><line x1="'+pl+'" y1="'+pt+'" x2="'+pl+'" y2="'+(Hh-pb)+'" stroke="var(--line)"/><path d="'+d+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="'+X(r)+'" cy="'+Y(Math.pow(r,3))+'" r="5" fill="var(--accent)"/><text x="'+(Wd<500?pl+10:X(r)+(flip?-10:8))+'" y="'+(Wd<500?pt+12:Math.max(pt+10,Y(Math.pow(r,3))-6))+'" font-size="16" font-weight="600" text-anchor="'+(flip&&Wd>=500?"end":"start")+'" fill="var(--ink)">'+F(Math.pow(r,3)*100,0)+'% power at '+F(r*100,0)+'% speed</text><text x="'+(Wd/2)+'" y="'+(Hh-4)+'" font-size="14" text-anchor="middle" fill="var(--muted)">Speed ratio N₂/N₁</text></svg>';
 }
 on(["fQ1","fP1","fN1","fN2","fEff","fHrs","fPrice"],calcFan);
 
