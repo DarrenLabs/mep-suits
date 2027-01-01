@@ -116,6 +116,7 @@ main{padding:0 clamp(16px,2.6vw,36px) 72px;max-width:1360px}
 
 /* ---------- a tool page ---------- */
 .toolhead{background:var(--sys-f);color:#fff;margin:0 calc(-1*clamp(16px,2.6vw,36px)) 20px;padding:20px clamp(16px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 32px;align-items:center;position:sticky;top:var(--top);z-index:20}
+.toolhead:not(:has(.hero)){position:static}
 .toolhead h2{font:600 clamp(26px,2.5vw,34px)/1.1 var(--cond)}
 .toolhead p{font-size:15px;margin-top:5px;opacity:.88;max-width:56ch}
 .toolhead .hero{text-align:right;padding:0;box-shadow:none}
@@ -332,7 +333,7 @@ h3+.tglrow{border-top:0}
   .tidx .t{width:auto}
   .tidx .r{font-size:16px}
   table.data{font-size:14px}table.data th{font-size:13px}table.data th,table.data td{padding-inline:5px}
-  .glpsep{display:none}.glpurpose{font-size:13px;padding:6px 12px}
+  .glpurpose .glpsep{display:block;height:0;font-size:0;margin:0}.glpurpose{font-size:13px;padding:6px 12px}
   .gltag{font-size:12px;padding:2px 6px}
   .glwrap{height:58vh}
   .entry .acts,.entry details{margin-left:0}
