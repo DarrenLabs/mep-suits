@@ -204,3 +204,95 @@ test("void fit: one run carries over to the Duct Sizer with the same numbers", (
   assert.equal(p.text("dVel"), v);
   assert.equal(p.text("dTot"), tot);
 });
+
+test("run builder: a one-section run gives the same answer as the single calculators", () => {
+  const p = openPage();
+  const one = (mode, s, T) => JSON.parse(p.run(`JSON.stringify(runSections("${mode}",[${JSON.stringify(s)}],${T}))`))[0];
+  p.set({ dQ: 1800, dD: 500, dL: 14, dK: 1.7, dT: 20 });
+  const a = one("air", { q: 1800, shape: "round", d: 500, l: 14, x: 0, mat: 0, fit: [[0, 0.25, 2], [1, 1.2, 1]] }, 20);
+  near(a.tot, p.num("dTot"), 0.5); near(a.V, p.num("dVel"), 0.005);
+  p.pick("ductShape", "rect");
+  p.set({ dW: 700, dH: 300 });
+  const b = one("air", { q: 1800, shape: "rect", w: 700, h: 300, l: 14, x: 0, mat: 0, fit: [[0, 1.7, 1]] }, 20);
+  near(b.tot, p.num("dTot"), 0.5); near(b.V, p.num("dVel"), 0.005);
+  p.set({ wQ: 8, wSize: 6, wL: 30, wK: 4, wT: 10 });
+  const w = one("water", { q: 8, size: 6, l: 30, x: 20, mat: 0, fit: [[0, 1, 4]] }, 10);
+  near((w.tot - 20000) / (999.7 * 9.81), p.num("wHead"), 0.06);
+});
+
+test("run builder: duty is the sum of the sections plus the margin, and power follows from it", () => {
+  const p = openPage();
+  const r = JSON.parse(p.run("JSON.stringify(LAST.run)"));
+  const sum = r.res.reduce((t, x) => t + x.fric + x.fit + x.extra, 0);
+  near(r.duty, sum * 1.1, 1e-6);
+  near(p.num("rTot"), sum * 1.1, 0.5);
+  near(p.num("rPow"), (2.5 * sum * 1.1) / 0.65 / 1000, 0.006);
+  p.set({ rMargin: 0 });
+  near(p.num("rTot"), sum, 0.5);
+});
+
+test("run builder: a blank or impossible number gives no total, never a wrong one", () => {
+  const p = openPage();
+  for (const bad of ["q=null", "d=0", "l=-1", "fit[0][1]=null"]) {
+    p.run(`run=cleanRun(null); run.air[0].${bad}; calcRun()`);
+    assert.equal(p.text("rTot"), "—", bad);
+    assert.match(p.text("rVerdict"), /Section 1 has a blank or out-of-range number/, bad);
+  }
+  p.run("run=cleanRun(null); calcRun()");
+  assert.notEqual(p.text("rTot"), "—");
+});
+
+test("the working shown ends on the same number as the result", () => {
+  const p = openPage();
+  const last = (t, i = -1) => JSON.parse(p.run(`JSON.stringify(WORK.${t}())`)).at(i);
+  p.set({ dQ: 1234, dL: 31, wQ: 5.5, vP: 31, fN2: 1000, lA: 210, cLoad: 88 });
+  const ends = (s, id) => { // equal to the last digit the headline result shows
+    const shown = p.text(id).split(" ")[0], step = 10 ** -(shown.split(".")[1]?.length ?? 0);
+    near(parseFloat(s.split(" = ").at(-1).replace(/,/g, "")), p.num(id), step * 0.51, s);
+  };
+  ends(last("duct"), "dTot"); ends(last("vent", 3), "vVoz"); ends(last("fan", 4), "fPow2"); ends(last("load"), "lTot"); ends(last("water", 0), "cFlow"); ends(last("psych", 2), "pH");
+});
+
+const record = (p) => p.run(`(()=>{ const e=(tool,tag)=>({id:"abcdef12",tool,tag,at:Date.UTC(2027,0,1,12),inputs:[["Airflow","2,500","L/s","Limits are 1 to 200,000"]],results:[["Total pressure drop","159 Pa","over 25 m"]],checks:[["warn","Getting loud"]],formulas:["Δp/L = f·(ρV²/2)/D"],work:WORK[tool](),state:{}});
+  return cleanProject({app:"mep-suits",name:"Menara Sudirman (Phase 2)",ref:"MEP-001",notes:"Two lines\\nof notes",record:[e("duct","Level 2 \\\\ main"),e("pipe",""),e("load","Lobby")]}); })()`);
+
+test("text record: inputs, limits, formulas, working, results and checks for each calculation", () => {
+  const p = openPage();
+  record(p);
+  const t = p.run("recordText(" + JSON.stringify(record(p)) + ",Date.UTC(2027,0,1,12))");
+  for (const want of ["Menara Sudirman (Phase 2)", "1. DUCT SIZER: Level 2 \\ main", "2. PIPE HYDRAULICS", "Airflow: 2,500 L/s  [Limits are 1 to 200,000]", "[CHECK] Getting loud", "Δp/L = f·(ρV²/2)/D", "1 January 2027", "STANDARDS BASIS", "Not for construction"]) assert.ok(t.includes(want), want);
+});
+
+test("PDF: a well-formed file whose offsets, lengths and page count are right", () => {
+  const p = openPage();
+  const pdf = p.run("recordPdf(" + JSON.stringify(record(p)) + ",Date.UTC(2027,0,1,12))");
+  assert.ok(pdf.startsWith("%PDF-1.4") && pdf.endsWith("%%EOF\n"));
+  assert.ok([...pdf].every((c) => c.charCodeAt(0) < 256), "one byte per character");
+  const xref = +pdf.match(/startxref\n(\d+)/)[1];
+  assert.equal(pdf.slice(xref, xref + 4), "xref");
+  const offsets = [...pdf.slice(xref).matchAll(/(\d{10}) 00000 n/g)].map((m) => +m[1]);
+  offsets.forEach((o, i) => assert.ok(pdf.startsWith(`${i + 1} 0 obj\n`, o), `object ${i + 1}`));
+  for (const m of pdf.matchAll(/<<\/Length (\d+)>>\nstream\n/g)) assert.equal(pdf.slice(m.index + m[0].length + +m[1], m.index + m[0].length + +m[1] + 10), "\nendstream");
+  const pages = (pdf.match(/\/Type\/Page\//g) || []).length;
+  assert.equal(+pdf.match(/\/Count (\d+)/)[1], pages);
+  assert.ok(pdf.includes(`(Page ${pages} of ${pages})`));
+  assert.ok(pdf.includes("Menara Sudirman \\(Phase 2\\)"), "brackets are escaped");
+});
+
+test("PDF: no line of text runs past the margin", () => {
+  const p = openPage();
+  const long = "W".repeat(300) + " " + "Supply air to the east wing and the lobby ".repeat(20);
+  const lines = JSON.parse(p.run(`JSON.stringify(pdfWrap(${JSON.stringify(long)},"F1",9.5,499).map(l=>pdfWidth(l,"F1",9.5)))`));
+  assert.ok(lines.length > 5 && Math.max(...lines) <= 499);
+});
+
+test("project files: anything unexpected is dropped, never used", () => {
+  const p = openPage();
+  const clean = (o) => JSON.parse(p.run(`JSON.stringify(cleanProject(${JSON.stringify(o)}))`));
+  assert.equal(clean({ name: "not ours" }), null);
+  assert.equal(clean("text"), null);
+  const c = clean({ app: "mep-suits", id: "../../x", name: "n".repeat(500), record: [{ tool: "constructor" }, 7, null, { tool: "duct", results: "x", inputs: [[1, "2"]] }], state: { v: { dQ: "1200", nope: "1", dMat: 99999 }, seg: { ductShape: "hexagon" }, run: { mode: "steam", air: [{ q: "9", shape: "star", mat: 42, fit: [[7, "a", 1]] }] } } });
+  assert.equal(c.id, ""); assert.equal(c.name.length, 120); assert.equal(c.record.length, 1);
+  assert.deepEqual(c.record[0].inputs, [["", "2"]]); assert.deepEqual(c.state.v, { dQ: "1200" }); assert.deepEqual(c.state.seg, {});
+  assert.equal(c.state.run.mode, "air"); assert.deepEqual(c.state.run.air[0], { name: "", q: null, l: null, x: null, mat: 0, fit: [[0, null, 1]], shape: "round", d: null, w: null, h: null });
+});
