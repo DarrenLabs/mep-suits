@@ -3090,11 +3090,11 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   /* ----- the numbers, always the calculator's own ----- */
   function numbers(){
     const d=LAST.duct, sec=d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0):"Ø "+F(d.De*1000,0), q=Math.round(d.Q*1000);
-    $("twQ").innerHTML=F(q,0)+"<small>L/s</small>"; $("twF1").textContent=sec; $("twF2").textContent=F(d.V,1)+" m/s"; $("twF3").textContent=F(d.tot,0)+" Pa"; $("twDuct").textContent=sec+" mm";
-    $("twPa").innerHTML=F(d.tot,0)+"<small>Pa</small>"; $("twOver").textContent="lost over "+F(d.L,0)+" m of duct and its fittings"; $("twV").textContent=F(d.V,1)+" m/s"; $("twR").textContent=F(d.rate,2)+" Pa/m"; $("twW").textContent=F(d.Q*d.tot,0)+" W";
+    $("twQ").innerHTML=F(q,0)+"<small>L/s</small>"; $("twF1").textContent=sec; $("twF2").textContent=d.V.toFixed(1)+" m/s"; $("twF3").textContent=F(d.tot,0)+" Pa"; $("twDuct").textContent=sec+" mm";
+    $("twPa").innerHTML=F(d.tot,0)+"<small>Pa</small>"; $("twOver").textContent="lost over "+F(d.L,0)+" m of duct and its fittings"; $("twV").textContent=d.V.toFixed(1)+" m/s"; $("twR").textContent=F(d.rate,2)+" Pa/m"; $("twW").textContent=F(d.Q*d.tot,0)+" W";
     const a=$("twAir"); if(document.activeElement!==a||+a.value!==q)a.value=q; a.style.setProperty("--p",(Math.min(1,Math.max(0,(q-500)/5500))*100).toFixed(1)+"%"); $("twAirV").textContent=F(q,0)+" L/s";
     [...$("twDia").children].forEach(b=>b.setAttribute("aria-pressed",!d.rect&&Math.round(d.De*1000)===+b.dataset.d));
-    const p=[...$("dVerdict").children], w=p.find(x=>x.classList.contains("bad"))||p.find(x=>x.classList.contains("warn"))||p[0], c=$("twCheck"); c.textContent=w?w.textContent.replace(/\s*—\s*/g,", "):""; c.dataset.k=w?(w.classList.contains("bad")?"bad":w.classList.contains("warn")?"warn":""):"";
+    const p=[...$("dVerdict").children], w=p.find(x=>x.classList.contains("bad"))||p.find(x=>x.classList.contains("warn"))||p[p.length-1], c=$("twCheck"); c.textContent=w?w.textContent.replace(/\s*—\s*/g,", "):""; c.dataset.k=w?(w.classList.contains("bad")?"bad":w.classList.contains("warn")?"warn":""):"";
     inside();
   }
   const enter=(id,v)=>{ const e=$(id); e.value=v; e.dispatchEvent(new Event("input",{bubbles:true})); numbers(); };
