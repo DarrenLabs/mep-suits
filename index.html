@@ -92,7 +92,7 @@ main{padding:0 clamp(16px,2.6vw,36px) 72px;max-width:1360px}
 .btn.sec:hover{background:var(--sunk);filter:none}
 .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .linkbtn{border:0;background:none;padding:6px 0;color:var(--sys);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-align:left}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .field{display:grid;grid-template-columns:minmax(0,1fr) 118px 58px;align-items:center;column-gap:10px;padding:5px 0;border-top:1px solid var(--line-2);font-size:15px}
 .card>.field:first-of-type,h3+.field,h3+.row2>.field:first-child,.seg+.field,.seg+div>.field:first-child{border-top:0}
 .field label{display:contents}
@@ -118,7 +118,8 @@ main{padding:0 clamp(16px,2.6vw,36px) 72px;max-width:1360px}
 .toolhead{background:var(--sys-f);color:#fff;margin:0 calc(-1*clamp(16px,2.6vw,36px)) 20px;padding:20px clamp(16px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 32px;align-items:center;position:sticky;top:var(--top);z-index:20}
 .toolhead h2{font:600 clamp(26px,2.5vw,34px)/1.1 var(--cond)}
 .toolhead p{font-size:15px;margin-top:5px;opacity:.88;max-width:56ch}
-.toolhead .hero{text-align:right}
+.toolhead .hero{text-align:right;padding:0;box-shadow:none}
+.toolhead .hero :is(.k,.sub,.v small){color:inherit}
 .toolhead .hero .k{font-size:14px;opacity:.88}
 .toolhead .hero .v{font:600 clamp(36px,3.6vw,50px)/1 var(--cond);margin:3px 0;white-space:nowrap}
 .toolhead .hero .v.long{font-size:clamp(25px,2.7vw,36px)}
@@ -171,6 +172,7 @@ table.words td,table.words th{text-align:left}
 .foot b{color:var(--ink)}
 .sitefoot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);max-width:82ch}
 .sitefoot .credit{margin-top:8px}
+#dViz svg{width:100%;max-width:440px;margin:0 auto}
 .bars{display:grid;grid-template-columns:minmax(0,auto) minmax(40px,1fr) auto;gap:8px 12px;align-items:center;font-size:15px}
 .bar{height:14px;background:var(--sunk);border-radius:2px;overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
@@ -241,7 +243,7 @@ table.words td,table.words th{text-align:left}
 .toast button{border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 6px;white-space:nowrap}
 
 /* ---------- run builder ---------- */
-.sec{border:1px solid var(--line);border-left:5px solid var(--sys);border-radius:6px;padding:12px 16px 14px;margin-bottom:12px;background:var(--surface)}
+.runsec{border:1px solid var(--line);border-left:5px solid var(--sys);border-radius:6px;padding:12px 16px 14px;margin-bottom:12px;background:var(--surface)}
 .sec-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .sec-h input{flex:1;border:1px solid transparent;border-bottom-color:var(--line);background:none;font-weight:600;font-size:16px;min-height:40px;padding:4px 6px;margin-left:-6px}
 .sec-h input:hover,.sec-h input:focus{border-color:var(--line);background:var(--bg);border-radius:5px}
@@ -252,12 +254,12 @@ table.words td,table.words th{text-align:left}
 .cells input,.cells select,.fits input,.fits select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:4px 9px;font-size:16px;color:var(--ink);margin-top:3px;text-overflow:ellipsis}
 .cells input:focus,.cells select:focus,.fits input:focus,.fits select:focus,.sec-h input:focus{outline:2px solid var(--sys);outline-offset:0}
 .cells input[aria-invalid=true]{border-color:var(--bad);background:var(--bad-l)}
-.fits{margin-top:10px;display:grid;gap:4px}
+.fits{max-width:560px;margin-top:10px;display:grid;gap:4px}
 .fits>div{display:grid;grid-template-columns:minmax(0,1fr) 62px 74px 40px;gap:8px;align-items:center;font-size:15px}
 .fits .fh{font-size:13px;color:var(--muted)}
 .fits input{margin:0;text-align:right}
 .fits select{max-width:260px}
-.sec .line{margin-top:10px;font-size:14px;color:var(--muted)}
+.runsec .line{margin-top:10px;font-size:14px;color:var(--muted)}
 
 /* ---------- 3D viewer: the canvas is always a light drawing ---------- */
 .glwrap{--ink:#122021;--muted:#4D5E5E;--air:#1F62C4;--water:#0A7268;position:relative;background:#DDE3E8;border-radius:8px;overflow:hidden;height:min(64vh,640px);min-height:340px;border:1px solid var(--line)}
@@ -424,7 +426,7 @@ h3+.tglrow{border-top:0}
         <text x="18" y="296" class="n">Chiller COP</text><text x="18" y="328" class="q" id="sk-cop"></text>
       </g>
       <g fill="none" stroke-linejoin="round"><path d="M228 168h60V90h250v40" stroke="#0A7268" stroke-width="18"/><path d="M228 164h56V86h258v44" stroke="#5FC2B5" stroke-width="4"/><path d="M228 226h310v-14" stroke="#B5573B" stroke-width="18"/><path d="M228 222h306v-10" stroke="#E39B80" stroke-width="4"/></g>
-      <g class="node" data-go="pipe" role="button" tabindex="0" aria-label="Pipe Hydraulics"><rect class="hit" x="296" y="8" width="336" height="66" rx="6"/><text x="306" y="32" class="n">Pipe</text><text x="306" y="62" class="q" id="sk-pipe"></text></g>
+      <g class="node" data-go="pipe" role="button" tabindex="0" aria-label="Pipe Hydraulics"><rect class="hit" x="296" y="4" width="336" height="40" rx="6"/><text x="306" y="30" class="n">Pipe <tspan class="q" id="sk-pipe"></tspan></text></g>
       <g class="node" data-go="pipe" role="button" tabindex="0" aria-label="Pipe Hydraulics, pump"><rect class="hit" x="330" y="108" width="140" height="100" rx="6"/>
         <circle cx="362" cy="90" r="27" class="box"/><circle cx="362" cy="90" r="15" fill="#fff" fill-opacity=".25"/><path d="M355 79l18 11-18 11z" fill="#fff"/>
         <text x="338" y="146" class="n">Pump head</text><text x="338" y="178" class="q" id="sk-pump"></text></g>
@@ -2899,7 +2901,7 @@ ventSyncType(); recalcAll();
     const m=run.mode, air=m==="air"; $("tool-run").dataset.sys=m; document.querySelector('[data-tool="run"]').dataset.sys=m;
     all("#runMode button").forEach(b=>{ b.classList.toggle("on",b.dataset.v===m); b.setAttribute("aria-pressed",b.dataset.v===m); });
     $("runToFan").hidden=!air;
-    $("runRows").innerHTML=run[m].map((s,i)=>'<div class="sec" data-i="'+i+'"><div class="sec-h"><input type="text" data-k="name" maxlength="80" value="'+esc(s.name)+'" placeholder="Section '+(i+1)+'" aria-label="Name of section '+(i+1)+'"><span class="out"></span><button class="icon" type="button" data-del aria-label="Remove section '+(i+1)+'"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="cells">'
+    $("runRows").innerHTML=run[m].map((s,i)=>'<div class="runsec" data-i="'+i+'"><div class="sec-h"><input type="text" data-k="name" maxlength="80" value="'+esc(s.name)+'" placeholder="Section '+(i+1)+'" aria-label="Name of section '+(i+1)+'"><span class="out"></span><button class="icon" type="button" data-del aria-label="Remove section '+(i+1)+'"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="cells">'
       +num("q",s.q,"Flow, L/s")+(air?'<label>Shape<select data-k="shape"><option value="round"'+(s.shape==="round"?" selected":"")+'>Round</option><option value="rect"'+(s.shape==="rect"?" selected":"")+'>Rectangular</option></select></label>'+(s.shape==="rect"?num("w",s.w,"Width, mm")+num("h",s.h,"Height, mm"):num("d",s.d,"Diameter, mm")):'<label>Size<select data-k="size">'+opt(PIPES,s.size)+'</select></label>')
       +num("l",s.l,"Length, m")+num("x",s.x,air?"Equipment, Pa":"Equipment, kPa")+'<label class="w2">Material<select data-k="mat">'+opt(MATERIALS[m],s.mat)+'</select></label></div>'
       +'<div class="fits">'+(s.fit.length?'<div class="fh"><span>Fitting</span><span>Count</span><span>ζ each</span><span></span></div>':"")+s.fit.map((f,j)=>'<div data-j="'+j+'"><span>'+esc(FITTINGS[m][f[0]][0])+'</span><input type="number" inputmode="numeric" min="0" step="1" data-f="2" value="'+(f[2]===null?"":f[2])+'" aria-label="Count"><input type="number" inputmode="decimal" min="0" step="any" data-f="1" value="'+(f[1]===null?"":f[1])+'" aria-label="Loss factor"><button class="icon" type="button" data-delf aria-label="Remove '+esc(FITTINGS[m][f[0]][0])+'"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button></div>').join("")
@@ -2908,28 +2910,28 @@ ventSyncType(); recalcAll();
   }
   function rowOutputs(){
     const r=LAST.run; if(!r||r.mode!==run.mode)return;
-    all("#runRows .sec").forEach((d,i)=>{ const x=r.res[i]; if(!x)return; d.querySelector(".out").textContent=x.bad?"—":pa(x.tot,r.mode);
+    all("#runRows .runsec").forEach((d,i)=>{ const x=r.res[i]; if(!x)return; d.querySelector(".out").textContent=x.bad?"—":pa(x.tot,r.mode);
       d.querySelector(".line").textContent=x.bad?"Fill in the marked numbers.":F(x.V,2)+" m/s · "+F(x.rate,2)+" Pa/m · friction "+pa(x.fric,r.mode)+" · fittings "+pa(x.fit,r.mode);
       all(".cells input[data-k]",d).forEach(e=>x.bad&&x.bad.includes(e.dataset.k)?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid")); });
   }
   const numOf=e=>{ const v=parseFloat(e.value); return isFinite(v)?v:null; };
   $("runRows").addEventListener("input",e=>{
-    const d=e.target.closest(".sec"); if(!d)return; const s=run[run.mode][+d.dataset.i], k=e.target.dataset.k, fr=e.target.closest("[data-j]");
+    const d=e.target.closest(".runsec"); if(!d)return; const s=run[run.mode][+d.dataset.i], k=e.target.dataset.k, fr=e.target.closest("[data-j]");
     if(e.target.dataset.addf!==undefined){ if(e.target.value==="")return; const f=+e.target.value; s.fit.push([f,FITTINGS[run.mode][f][1],1]); calcRun(); drawRun(); return; }
     if(fr)s.fit[+fr.dataset.j][+e.target.dataset.f]=numOf(e.target);
     else if(k==="name")s.name=e.target.value;
-    else if(k==="shape"){ s.shape=e.target.value; if(s.shape==="rect"&&!s.w){ s.w=600; s.h=300; } if(s.shape==="round"&&!s.d)s.d=400; calcRun(); drawRun(); d.ownerDocument.querySelector('.sec[data-i="'+d.dataset.i+'"] [data-k=shape]').focus(); return; }
+    else if(k==="shape"){ s.shape=e.target.value; if(s.shape==="rect"&&!s.w){ s.w=600; s.h=300; } if(s.shape==="round"&&!s.d)s.d=400; calcRun(); drawRun(); d.ownerDocument.querySelector('.runsec[data-i="'+d.dataset.i+'"] [data-k=shape]').focus(); return; }
     else if(k==="size"||k==="mat")s[k]=+e.target.value;
     else if(k)s[k]=numOf(e.target);
     calcRun(); rowOutputs();
   });
   $("runRows").addEventListener("click",e=>{
-    const d=e.target.closest(".sec"); if(!d)return; const i=+d.dataset.i, rows=run[run.mode], m=run.mode;
+    const d=e.target.closest(".runsec"); if(!d)return; const i=+d.dataset.i, rows=run[run.mode], m=run.mode;
     if(e.target.closest("[data-delf]")){ rows[i].fit.splice(+e.target.closest("[data-j]").dataset.j,1); calcRun(); drawRun(); }
     else if(e.target.closest("[data-del]")){ const s=rows.splice(i,1)[0]; calcRun(); drawRun(); toast("Removed "+(s.name||"section "+(i+1)),"Undo",()=>{ run[m].splice(i,0,s); calcRun(); drawRun(); refresh(); later(); dirtyPending=true; }); }
   });
   all("#runMode button").forEach(b=>b.addEventListener("click",()=>{ run.mode=b.dataset.v; $("rT").value=run.mode==="air"?20:10; calcRun(); drawRun(); }));
-  $("runAdd").addEventListener("click",()=>{ const a=run[run.mode], l=a[a.length-1]; a.push(l?Object.assign(clone(l),{name:"",fit:[],x:0}):run.mode==="air"?{name:"",q:1000,shape:"round",d:400,l:10,mat:0,fit:[],x:0}:{name:"",q:4,size:6,l:20,mat:0,fit:[],x:0}); calcRun(); drawRun(); const last=all("#runRows .sec").pop(); last.querySelector("[data-k=q]").focus(); });
+  $("runAdd").addEventListener("click",()=>{ const a=run[run.mode], l=a[a.length-1]; a.push(l?Object.assign(clone(l),{name:"",fit:[],x:0}):run.mode==="air"?{name:"",q:1000,shape:"round",d:400,l:10,mat:0,fit:[],x:0}:{name:"",q:4,size:6,l:20,mat:0,fit:[],x:0}); calcRun(); drawRun(); const last=all("#runRows .runsec").pop(); last.querySelector("[data-k=q]").focus(); });
   $("runClear").addEventListener("click",()=>{ const m=run.mode, was=run[m]; run[m]=[]; calcRun(); drawRun(); toast("Cleared the run","Undo",()=>{ run[m]=was; calcRun(); drawRun(); refresh(); later(); dirtyPending=true; }); });
   $("runToFan").addEventListener("click",()=>{ const r=LAST.run; if(!r.good)return toast("Finish the marked section first."); $("fQ1").value=+(r.Q*1000).toFixed(1); $("fP1").value=Math.round(r.duty); $("fEff").value=Math.round(r.eff*100); calcFan(); showTool("fan"); });
 
@@ -2939,7 +2941,7 @@ ventSyncType(); recalcAll();
   $("homeCards").addEventListener("click",e=>{ const r=e.target.closest("[data-row]"); if(r)showTool(r.dataset.row); });
   const MARK={ok:["✓","Checks pass"],warn:["!","Something to check"],bad:["×","A problem to resolve"]};
   function refresh(){
-    Object.keys(HEROES).forEach(t=>{ const v=txt($(HEROES[t])); $("nv-"+t).textContent=v.length>18?v.replace(/ mm$/,""):v;
+    Object.keys(HEROES).forEach(t=>{ const v=txt($(HEROES[t])); $("nv-"+t).textContent=v.replace(/^(\d × .*) mm$/,"$1");
       const r=document.querySelector('[data-row="'+t+'"]'), k=worst(checksOf(t)); r.dataset.sys=sysOf(t); r.querySelector(".r").textContent=v; r.querySelector(".s").innerHTML=k?'<span class="mark '+k+'" role="img" aria-label="'+MARK[k][1]+'">'+MARK[k][0]+'</span>':""; });
     const set=(id,v)=>{ $(id).textContent=v; }, d=LAST.duct, sec=d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0):"Ø "+F(d.De*1000,0);
     set("sk-duct",sec+" mm, "+F(d.V,1)+" m/s"); const z=LAST.void.x; set("sk-void",z?sectionName(z)+" mm":"no section"); set("sk-fan",txt($("fPow2"))); set("sk-vent",txt($("vVoz"))); set("sk-load",txt($("lTot")));
