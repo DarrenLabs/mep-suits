@@ -107,7 +107,7 @@ main{padding:0 clamp(16px,2.6vw,36px) 72px;max-width:1360px}
 .field input[aria-invalid=true]{border-color:var(--warn);background:var(--warn-l)}
 .inputnote{font-size:14px;color:var(--warn);font-weight:500;padding:2px 0 6px}
 .hint{font-size:14px;color:var(--muted);padding:2px 0 6px;line-height:1.5}
-.field.wide{grid-template-columns:minmax(0,1fr)}
+.field.wide,.field:has(>select){grid-template-columns:minmax(0,1fr)}
 .field.wide input,.field.wide textarea{margin:2px 0 6px}
 .seg{display:flex;background:var(--sunk);border-radius:6px;padding:3px;gap:2px;margin-bottom:8px}
 .seg button{flex:1;border:0;background:none;min-height:40px;padding:4px 6px;border-radius:4px;font-size:14px;font-weight:500;color:var(--muted);line-height:1.2}
@@ -327,7 +327,7 @@ h3+.tglrow{border-top:0}
   .results{grid-template-columns:1fr 1fr}
   .stat{padding:11px 13px}
   .stat .v{font-size:22px}
-  .field{grid-template-columns:minmax(0,1fr) 104px 52px;column-gap:8px}
+  .field:not(.wide,:has(>select)){grid-template-columns:minmax(0,1fr) 104px 52px;column-gap:8px}
   .tidx .d{display:none}
   .tidx .t{width:auto}
   .tidx .r{font-size:16px}
