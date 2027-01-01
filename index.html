@@ -352,6 +352,7 @@ body.in-tower{overflow:hidden}
 #tower :is(img,video.tw-v){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;user-select:none;-webkit-user-drag:none}
 #tower :is(img,video.tw-v).show{opacity:1}
 #tower .tw-in{transition:opacity .45s}
+#tower[data-at="move"] .tw-in{transition:none}
 .tw-pics{position:absolute;inset:0;isolation:isolate;pointer-events:none}
 .tw-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,16,.46),rgba(10,12,16,0) 20%),linear-gradient(0deg,rgba(10,12,16,.55),rgba(10,12,16,0) 46%)}
 .tw-top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 20px 0}
