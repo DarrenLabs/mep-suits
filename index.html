@@ -124,6 +124,7 @@ main{padding:0 clamp(16px,2.6vw,36px) 72px;max-width:1360px}
 .toolhead .hero .v{font:600 clamp(36px,3.6vw,50px)/1 var(--cond);margin:3px 0;white-space:nowrap}
 .toolhead .hero .v.long{font-size:clamp(25px,2.7vw,36px)}
 .toolhead .hero .v small{font-size:.5em;font-weight:500}
+.toolhead .hero .v.long small{font-size:.66em}
 .toolhead .hero .sub{font-size:14px;opacity:.88}
 .grid{display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);gap:20px;align-items:start}
 .card,.viz{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
@@ -606,7 +607,7 @@ h3+.tglrow{border-top:0}
         <div class="stat"><div class="k">Total pressure drop</div><div class="v" id="zTot">—</div><div class="sub" id="zTotSub"></div></div>
       </div>
       <div class="verdict" id="zVerdict" role="status"></div>
-      <div class="viz"><h3>Across the void, drawn to scale</h3><div id="zViz"></div>
+      <div class="viz"><h3>Across the void, drawn to scale</h3><div id="zViz"></div><p class="hint">Blue is the duct. The dashed line is the insulation or flange, whichever is larger.</p>
         <button class="btn sec" id="zSend" type="button">Put one run in the Duct Sizer and 3D</button>
       </div>
       <div class="card"><h3>Every section that fits</h3><div class="tablewrap"><table class="data"><thead><tr><th>Section</th><th>Depth mm</th><th>Width mm</th><th>m/s</th><th>Pa/m</th><th>Metal m²/m</th></tr></thead><tbody id="zTable"></tbody></table></div><p class="hint" style="margin-top:10px">Pick a row to draw it. Metal is the bare duct surface per metre of route, all runs added together.</p></div>
@@ -1048,6 +1049,7 @@ function inputNote(e,msg){
   n.textContent=(e.getAttribute("aria-label")?e.getAttribute("aria-label")+": ":"")+msg;
   e.setAttribute("aria-invalid","true"); e.setAttribute("aria-describedby",n.id);
 }
+const wide=id=>Math.max(290,Math.min(640,$(id).clientWidth||640)); // drawing width, in the same pixels as the text
 function on(ids,fn){ids.forEach(id=>{const e=$(id);if(e)e.addEventListener("input",fn);});}
 
 /* ---------- navigation ---------- */
@@ -1219,12 +1221,12 @@ function calcVoid(keepPick){
   drawVoid(o,res,x);
 }
 function drawVoid(o,res,x){
-  const W=460, top=34, side=10, sc=Math.min((W-2*side)/o.width,200/o.depth), dh=o.depth*sc, dw=o.width*sc, x0=(W-dw)/2, H=top+dh+46;
-  let g='<rect x="'+x0+'" y="'+(top-12)+'" width="'+dw+'" height="12" fill="var(--line)"/><text x="'+x0+'" y="'+(top-17)+'" font-size="12" fill="var(--muted)">Slab</text>'
+  const W=wide("zViz"), top=34, side=4, sc=Math.min((W-2*side)/o.width,200/o.depth), dh=o.depth*sc, dw=o.width*sc, x0=(W-dw)/2, H=top+dh+26;
+  let g='<rect x="'+x0+'" y="'+(top-12)+'" width="'+dw+'" height="12" fill="var(--line)"/><text x="'+x0+'" y="'+(top-17)+'" font-size="14" fill="var(--muted)">Slab</text>'
     +'<rect x="'+x0+'" y="'+top+'" width="'+dw+'" height="'+dh+'" fill="var(--input)" stroke="var(--line)"/>'
     +'<line x1="'+x0+'" y1="'+(top+dh)+'" x2="'+(x0+dw)+'" y2="'+(top+dh)+'" stroke="var(--ink)" stroke-width="3"/>'
-    +'<text x="'+x0+'" y="'+(top+dh+18)+'" font-size="12" fill="var(--muted)">Ceiling</text>'
-    +'<text x="'+(x0+dw)+'" y="'+(top+dh+18)+'" font-size="12" text-anchor="end" fill="var(--muted)">Void '+mm(o.width)+' × '+mm(o.depth)+' mm</text>';
+    +'<text x="'+x0+'" y="'+(top+dh+20)+'" font-size="14" fill="var(--muted)">Ceiling</text>'
+    +'<text x="'+(x0+dw)+'" y="'+(top+dh+20)+'" font-size="14" text-anchor="end" fill="var(--muted)">Void '+mm(o.width)+' × '+mm(o.depth)+' mm</text>';
   if(x){
     const c=res.cover, pad=(o.width-x.width)/2, y1=top+(o.top+c)*sc;
     for(let i=0;i<x.n;i++){
@@ -1233,9 +1235,8 @@ function drawVoid(o,res,x){
       g+=x.shape==="rect"
         ?'<rect x="'+(left-c*sc)+'" y="'+(y1-c*sc)+'" width="'+(w+2*c*sc)+'" height="'+(h+2*c*sc)+'" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1" stroke-dasharray="4 3"/><rect x="'+left+'" y="'+y1+'" width="'+w+'" height="'+h+'" fill="var(--blue-soft)" stroke="var(--air)" stroke-width="2"/>'
         :'<circle cx="'+(left+w/2)+'" cy="'+(y1+h/2)+'" r="'+(w/2+c*sc)+'" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1" stroke-dasharray="4 3"/><circle cx="'+(left+w/2)+'" cy="'+(y1+h/2)+'" r="'+(w/2)+'" fill="var(--blue-soft)" stroke="var(--air)" stroke-width="2"/>';
-      if(w>70&&h>16)g+='<text x="'+(left+w/2)+'" y="'+(y1+h/2+4)+'" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue-ink)">'+(x.shape==="rect"?mm(x.w)+" × "+mm(x.h):"Ø "+mm(x.w))+'</text>';
+      if(w>70&&h>16)g+='<text x="'+(left+w/2)+'" y="'+(y1+h/2+4)+'" font-size="14" font-weight="600" text-anchor="middle" fill="var(--blue-ink)">'+(x.shape==="rect"?mm(x.w)+" × "+mm(x.h):"Ø "+mm(x.w))+'</text>';
     }
-    g+='<text x="'+(W/2)+'" y="'+(top+dh+38)+'" font-size="12" text-anchor="middle" fill="var(--muted)">Blue: duct. Orange dashes: insulation or flange, whichever is larger.</text>';
   }
   $("zViz").innerHTML='<svg viewBox="0 0 '+W+' '+H.toFixed(0)+'" role="img" aria-label="'+(x?sectionName(x)+" mm in a void "+mm(o.width)+" by "+mm(o.depth)+" mm":"Empty void, no section fits")+'">'+g+'</svg>';
 }
@@ -1288,7 +1289,7 @@ function calcPsych(){
   drawPsych(st,P);
 }
 function drawPsych(st,P){
-  const W=640,H=360,pl=54,pb=46,pt=12,pr=14, xmax=50, ymax=0.030;
+  const W=wide("pChart"),H=W<500?300:360,pl=54,pb=46,pt=12,pr=14, xmax=50, ymax=0.030;
   const X=t=>pl+(t/xmax)*(W-pl-pr), Y=w=>H-pb-(w/ymax)*(H-pb-pt);
   let paths="";
   // saturation + RH curves
@@ -1351,7 +1352,8 @@ function calcVent(){
   $("vACH").innerHTML=F(voz/1000*3600/vol,2)+" <small>ach</small>";
   $("vPeople").textContent=F(people,0)+" L/s people"; $("vAreaSub").textContent=F(area,0)+" L/s building (area)";
   const tot=Math.max(1,vbz);
-  $("vBar").innerHTML='<svg viewBox="0 0 640 72" role="img" aria-label="Ventilation split"><rect x="0" y="10" width="'+(640*people/tot)+'" height="30" fill="var(--air)"/><rect x="'+(640*people/tot)+'" y="10" width="'+(640*area/tot)+'" height="30" fill="var(--thermal)"/><text x="0" y="62" font-size="16" fill="var(--muted)">People Rp·Pz: '+F(people/tot*100,0)+'%</text><text x="640" y="62" font-size="16" text-anchor="end" fill="var(--muted)">Building Ra·Az: '+F(area/tot*100,0)+'%</text></svg>';
+  const bw=wide("vBar"), split=bw*people/tot;
+  $("vBar").innerHTML='<svg viewBox="0 0 '+bw+' 64" role="img" aria-label="Ventilation split"><rect y="4" width="'+split+'" height="30" fill="var(--air)"/><rect x="'+split+'" y="4" width="'+(bw*area/tot)+'" height="30" fill="var(--thermal)"/><text x="0" y="56" font-size="14" fill="var(--muted)">People '+F(people/tot*100,0)+'%</text><text x="'+bw+'" y="56" font-size="14" text-anchor="end" fill="var(--muted)">Building '+F(area/tot*100,0)+'%</text></svg>';
 }
 $("vType").addEventListener("change",ventSyncType); $("vEz").addEventListener("change",calcVent);
 on(["vA","vP","vRp","vRa","vVol"],calcVent);
@@ -1439,7 +1441,7 @@ function calcFan(){
   $("fE1").textContent=F(shaft1*hrs,0); $("fE2").textContent=F(shaft2*hrs,0);
   const save=(shaft1-shaft2)*hrs; $("fSave").textContent=F(save,0)+" kWh"; $("fSaveSub").textContent="≈ "+F(save*price,0)+" currency units / year at "+F(price,2)+"/kWh";
   // chart: power vs speed ratio, 0.4 to 1.1 and wider when speed 2 falls outside that
-  let d=""; const Wd=640,Hh=210,pl=20,pb=34,pt=14;
+  let d=""; const Wd=wide("fChart"),Hh=210,pl=20,pb=34,pt=14;
   const x0=Math.min(0.4,r), x1=Math.max(1.1,r), flip=r>(x0+x1)/2;
   const X=x=>pl+(x-x0)/(x1-x0)*(Wd-pl-10), Y=y=>Hh-pb-y/(1.02*Math.pow(x1,3))*(Hh-pb-pt);
   for(let i=0;i<=40;i++){ const x=x0+(x1-x0)*i/40; d+=(i?"L":"M")+X(x).toFixed(1)+","+Y(Math.pow(x,3)).toFixed(1)+" "; }
@@ -2752,11 +2754,14 @@ ventSyncType(); recalcAll();
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&rail.classList.contains("open")){ drawer(false); menu.focus(); } });
   const base=showTool, known=n=>all(".navbtn").some(b=>b.dataset.tool===n);
   showTool=function(name,fromHistory){
-    base(name); drawer(false);
+    base(name); drawer(false); redraw(name);
     if(!fromHistory&&location.hash.slice(1)!==name)try{ history.pushState(null,"","#"+name); }catch(e){}
     marks();
   };
   addEventListener("popstate",()=>{ const n=location.hash.slice(1); showTool(known(n)?n:"home",true); });
+  // charts are drawn to the width on screen, which a page only has once it shows
+  const redraw=n=>{ const f={psych:calcPsych,fan:calcFan,vent:calcVent,void:()=>calcVoid(true)}[n]; if(f)f(); };
+  let sizeT=0, lastW=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lastW)return; lastW=innerWidth; clearTimeout(sizeT); sizeT=setTimeout(()=>redraw(document.querySelector(".navbtn.active").dataset.tool),150); });
   function marks(){ all(".navbtn").forEach(b=>b.classList.contains("active")?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); }
   all(".node").forEach(n=>n.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showTool(n.dataset.go); } }));
 
