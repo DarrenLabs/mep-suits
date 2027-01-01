@@ -22,7 +22,8 @@ class El {
   addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
   dispatchEvent(e) { (this.listeners[e.type] || []).forEach((fn) => fn(e)); }
   querySelectorAll(sel) { return sel === "button" ? this.children : []; }
-  querySelector() { return new El("SPAN"); }
+  querySelector(sel) { const v = sel.match(/^\[data-v="(\w+)"\]$/); return (v && this.children.find((b) => b.dataset.v === v[1])) || new El("SPAN"); }
+  click() { this.dispatchEvent({ type: "click", target: this }); }
   closest() { return { appendChild: (n) => { page.byId.set(n.id, n); n.remove = () => page.byId.delete(n.id); } }; }
 }
 
@@ -62,6 +63,7 @@ export function openPage() {
         el.dispatchEvent({ type: el.tagName === "SELECT" ? "change" : "input", target: el });
       }
     },
-    pick: (seg, v) => byId.get(seg).children.find((b) => b.dataset.v === v).dispatchEvent({ type: "click" }),
+    click: (id) => byId.get(id).click(),
+    pick: (seg, v) => byId.get(seg).children.find((b) => b.dataset.v === v).click(),
   };
 }

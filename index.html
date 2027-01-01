@@ -131,6 +131,10 @@ table.data{width:100%;border-collapse:collapse;font-size:13px}
 table.data th{text-align:left;font-size:10.5px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--blue-deep)}
 table.data td{padding:10px 8px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:12.5px}
 table.data td:first-child{font-family:var(--sans);font-weight:600;font-size:13px}
+table.data tr.pickable{cursor:pointer}
+table.data tr.pickable:hover td{background:var(--surface-2)}
+.linkbtn{border:0;background:none;padding:6px 0;color:var(--blue);font-weight:700;font-size:12.5px;text-decoration:underline;text-align:left}
+.tablewrap{overflow-x:auto}
 table.data tr.hl td{background:var(--orange-soft);font-weight:700}
 .viz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:22px;margin-bottom:16px}
 .viz h3{margin:0 0 14px;font-size:11px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -247,6 +251,7 @@ svg{max-width:100%;height:auto;display:block}
   <button class="navbtn" data-tool="usecases" data-keys="use cases what for 3d viewer fit check clash coordination section plan walkthrough"><span class="dot" style="background:var(--accent)"></span>3D Viewer: Use Cases</button>
   <div class="navlabel">Air side</div>
   <button class="navbtn" data-tool="duct" data-keys="duct air friction sizing"><span class="dot" style="background:var(--air)"></span>Duct Sizer</button>
+  <button class="navbtn" data-tool="void" data-keys="ceiling void fit depth parallel runs split insulation hanger coordination"><span class="dot" style="background:var(--air)"></span>Void Fit Check</button>
   <button class="navbtn" data-tool="psych" data-keys="psychrometric humidity enthalpy dew wet bulb air state"><span class="dot" style="background:var(--air)"></span>Psychrometrics</button>
   <button class="navbtn" data-tool="vent" data-keys="ventilation ashrae 62.1 fresh air breathing zone"><span class="dot" style="background:var(--air)"></span>Ventilation 62.1</button>
   <button class="navbtn" data-tool="fan" data-keys="fan affinity laws power pressure speed"><span class="dot" style="background:var(--air)"></span>Fan Laws &amp; Power</button>
@@ -266,9 +271,9 @@ svg{max-width:100%;height:auto;display:block}
 <!-- ============ HOME ============ -->
 <section class="tool active" id="tool-home">
   <div class="hero-home">
-    <div class="spec"><span><b>09</b> TOOLS I ACTUALLY REACH FOR</span><span><b>0</b> HIDDEN FUDGE FACTORS</span><span>EVERY NUMBER SHOWS ITS WORKING — CHECK ME</span></div>
+    <div class="spec"><span><b>10</b> TOOLS I ACTUALLY REACH FOR</span><span><b>0</b> HIDDEN FUDGE FACTORS</span><span>EVERY NUMBER SHOWS ITS WORKING — CHECK ME</span></div>
     <h2>Size it like you&rsquo;ll be the one running it.</h2>
-    <p>Eight calculators with the working shown — Darcy–Weisbach, psychrometrics, ASHRAE 62.1 — live, checked against design bands, with a calculation record for QA.</p>
+    <p>Nine calculators with the working shown — Darcy–Weisbach, psychrometrics, ASHRAE 62.1 — live, checked against design bands, with a calculation record for QA.</p>
   </div>
   <div class="toolcards" id="homeCards"></div>
   <div class="refgrid" style="margin-top:14px">
@@ -318,6 +323,7 @@ svg{max-width:100%;height:auto;display:block}
     <div class="card">
       <h3>1 · Fit check: will it fit the void?</h3>
       <p>The classic plant-room failure: the main run is sized for airflow, then the ceiling void turns out to be 400 mm deep and the duct is not. Size the run in the Duct Sizer, then open the Section view. The clip plane cuts the run so you read the true section and its height against the 1 m grid, before a single line is drawn in CAD.</p>
+      <button class="go3d" data-go="void">Find a section that fits <span>&#8599;</span></button>
       <button class="go3d" data-uc="fit">Open the section view <span>&#8599;</span></button>
     </div>
     <div class="card">
@@ -389,6 +395,51 @@ svg{max-width:100%;height:auto;display:block}
     </div>
   </div>
   <p class="foot"><b>What I tell juniors (ASHRAE / CIBSE AM12 behind it):</b> mains 6–10 m/s, branches 4–6 m/s, final runouts 2.5–4 m/s if anyone has to sleep or concentrate near them; 0.8–1.2 Pa/m is the equal-friction band I design to. And flex duct — its drop can be 2–4× the straight prediction if it's sagging like a hammock. Keep flex short, pulled tight, or don't come crying to me about a starved grille.</p>
+</section>
+
+<!-- ============ VOID FIT ============ -->
+<section class="tool" id="tool-void">
+  <div class="toolhead"><h2>Void Fit Check</h2><p>Duct sections that fit the ceiling void, with insulation, flanges and hangers counted.</p></div>
+  <div class="grid">
+    <div class="card">
+      <h3>The void and the air it has to carry</h3>
+      <div class="field"><label for="zQ">Total airflow <span class="unit">L/s</span></label><input type="number" id="zQ" value="2500" step="10"><button class="linkbtn" id="zTake" type="button">Use the Duct Sizer airflow</button></div>
+      <div class="row2">
+        <div class="field"><label for="zDepth">Clear void depth <span class="unit">mm</span></label><input type="number" id="zDepth" value="400" step="10"></div>
+        <div class="field"><label for="zWidth">Clear void width <span class="unit">mm</span></label><input type="number" id="zWidth" value="2400" step="50"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="zIns">Insulation <span class="unit">mm per side</span></label><input type="number" id="zIns" value="25" step="5"></div>
+        <div class="field"><label for="zFl">Flange <span class="unit">mm per side</span></label><input type="number" id="zFl" value="30" step="5"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="zHang">Hanger bar below <span class="unit">mm</span></label><input type="number" id="zHang" value="40" step="5"></div>
+        <div class="field"><label for="zTop">Gap to slab above <span class="unit">mm</span></label><input type="number" id="zTop" value="25" step="5"></div>
+      </div>
+      <div class="field"><label for="zGap">Gap between parallel runs <span class="unit">mm</span></label><input type="number" id="zGap" value="100" step="10"></div>
+      <div class="row2">
+        <div class="field"><label for="zTarget">Most friction <span class="unit">Pa/m</span></label><input type="number" id="zTarget" value="1.0" step="0.05"></div>
+        <div class="field"><label for="zVmax">Most velocity <span class="unit">m/s</span></label><input type="number" id="zVmax" value="7.5" step="0.5"></div>
+      </div>
+      <div class="field"><label for="zAR">Widest shape <span class="unit">width ÷ height</span></label><input type="number" id="zAR" value="4" step="0.5"><div class="hint">Past 4:1 the duct costs more metal and is harder to keep stiff and quiet.</div></div>
+      <details class="method"><summary>Method &amp; standards</summary><div class="method-body"><div class="formula"><b>The maths, in the open</b><br>Cover per side c = larger of insulation and flange<br>Depth needed = H + 2c + hanger bar + gap to slab<br>Width needed = n·(W + 2c) + (n − 1)·gap<br>Each run carries Q/n. For every height in 50 mm steps, W is the narrowest 50 mm step that meets both the friction and velocity limits.<br>Friction by Darcy–Weisbach on Huebscher De, velocity on the real W × H, same as the Duct Sizer.<br>Of the sections that fit, the one with the least sheet metal is shown for each number of runs.</div></div></details>
+    </div>
+    <div>
+      <div class="results">
+        <div class="stat hero"><div class="k">Section that fits</div><div class="v" id="zBest">—</div><div class="sub" id="zBestSub"></div></div>
+        <div class="stat"><div class="k">Depth needed</div><div class="v" id="zNeed">—</div><div class="sub" id="zNeedSub"></div></div>
+        <div class="stat"><div class="k">Width needed</div><div class="v" id="zWide">—</div><div class="sub" id="zWideSub"></div></div>
+        <div class="stat"><div class="k">Velocity</div><div class="v" id="zVel">—</div><div class="sub" id="zVelSub"></div></div>
+        <div class="stat"><div class="k">Total pressure drop</div><div class="v" id="zTot">—</div><div class="sub" id="zTotSub"></div></div>
+      </div>
+      <div class="verdict" id="zVerdict" role="status"></div>
+      <div class="viz"><h3>Across the void, drawn to scale</h3><div id="zViz"></div>
+        <button class="go3d" id="zSend" type="button">Put one run in the Duct Sizer and 3D <span>↗</span></button>
+      </div>
+      <div class="card"><h3>Every way it goes in</h3><div class="tablewrap"><table class="data"><thead><tr><th>Section</th><th>Depth mm</th><th>Width mm</th><th>m/s</th><th>Pa/m</th><th>Metal m²/m</th></tr></thead><tbody id="zTable"></tbody></table></div><p class="hint" style="margin-top:10px">Pick a row to draw it. Metal is the bare duct surface per metre of route, all runs added together.</p></div>
+    </div>
+  </div>
+  <p class="foot"><b>Before you split a run:</b> the split and the join are fittings too, so add them to Σζ in the Duct Sizer. Each run needs its own balancing damper, and the void still has to take the pipes, trays and sprinkler mains that share it. Length, Σζ, material and air temperature come from the Duct Sizer.</p>
 </section>
 
 <!-- ============ PSYCH ============ -->
@@ -798,14 +849,14 @@ function inputNote(e,msg){
 function on(ids,fn){ids.forEach(id=>{const e=$(id);if(e)e.addEventListener("input",fn);});}
 
 /* ---------- navigation ---------- */
-const TOOLS={home:"Overview",viz3d:"3D System Viewer",duct:"Duct Sizer",psych:"Psychrometrics",vent:"Ventilation 62.1",fan:"Fan Laws & Power",pipe:"Pipe Hydraulics",water:"Water & Coil Loads",load:"Room Load Estimator",conv:"Unit Converter",ref:"Properties & Data"};
+const TOOLS={home:"Overview",viz3d:"3D System Viewer",duct:"Duct Sizer",void:"Void Fit Check",psych:"Psychrometrics",vent:"Ventilation 62.1",fan:"Fan Laws & Power",pipe:"Pipe Hydraulics",water:"Water & Coil Loads",load:"Room Load Estimator",conv:"Unit Converter",ref:"Properties & Data"};
 function showTool(name){
   document.querySelectorAll(".tool").forEach(s=>s.classList.toggle("active",s.id==="tool-"+name));
   document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tool===name));
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showTool(b.dataset.tool)));
-const TOOL_DESC={viz3d:"My plant room, live — Outdoor AC unit, duct runs and industrial pipes rebuilt from your own Duct Sizer and Pipe Hydraulics numbers, particles moving at your velocities.",duct:"The duct sizer I reach for first — velocity, Pa/m, total drop, and it works backwards from a friction rate when you ask it to.",psych:"The one chart worth learning properly. Full moist-air state from any two properties, plotted live, plus process loads.",vent:"Fresh air without the meeting-room argument: ASHRAE 62.1 breathing-zone rates, Vbz = Rp\u00b7Pz + Ra\u00b7Az, corrected for Ez.",fan:"The cube law, weaponised — what a speed change really does to flow, pressure, power and the annual bill.",pipe:"Pump head done properly: Darcy\u2013Weisbach cross-checked against Hazen\u2013Williams, on true internal diameter, always.",water:"Q = \u1e41\u00b7cp\u00b7\u0394T for water and glycols, coil duty off real psych states, and COP \u2194 EER \u2194 kW/ton translated.",load:"My paper method, digitised — sensible + latent build-up, every gain editable, nothing hidden in an allowance.",conv:"For US datasheets, European catalogues and gauges in inches of water — exact factors, the units this trade actually meets.",ref:"The grease-stained pages everything above stands on — water, dry air, Schedule 40 and my quick-checks."};
+const TOOL_DESC={viz3d:"My plant room, live — Outdoor AC unit, duct runs and industrial pipes rebuilt from your own Duct Sizer and Pipe Hydraulics numbers, particles moving at your velocities.",duct:"The duct sizer I reach for first — velocity, Pa/m, total drop, and it works backwards from a friction rate when you ask it to.",void:"The sizing was right and the duct still did not fit. Give it the ceiling void and it finds the sections that go in, split into parallel runs when one is too deep.",psych:"The one chart worth learning properly. Full moist-air state from any two properties, plotted live, plus process loads.",vent:"Fresh air without the meeting-room argument: ASHRAE 62.1 breathing-zone rates, Vbz = Rp\u00b7Pz + Ra\u00b7Az, corrected for Ez.",fan:"The cube law, weaponised — what a speed change really does to flow, pressure, power and the annual bill.",pipe:"Pump head done properly: Darcy\u2013Weisbach cross-checked against Hazen\u2013Williams, on true internal diameter, always.",water:"Q = \u1e41\u00b7cp\u00b7\u0394T for water and glycols, coil duty off real psych states, and COP \u2194 EER \u2194 kW/ton translated.",load:"My paper method, digitised — sensible + latent build-up, every gain editable, nothing hidden in an allowance.",conv:"For US datasheets, European catalogues and gauges in inches of water — exact factors, the units this trade actually meets.",ref:"The grease-stained pages everything above stands on — water, dry air, Schedule 40 and my quick-checks."};
 $("homeCards").innerHTML=Object.keys(TOOLS).filter(k=>k!=="home").map(k=>{
   const b=document.querySelector('.navbtn[data-tool="'+k+'"]');
   return '<button class="tcard" data-go="'+k+'"><div class="dot" style="background:'+(b.querySelector(".dot").style.background)+'"></div><div><h3>'+TOOLS[k]+'</h3><p>'+(TOOL_DESC[k]||"")+'</p><div class="go">Fire it up</div></div></button>';
@@ -884,7 +935,7 @@ function calcDuct(){
   // reverse solve: find D giving target rate (bisection on diameter)
   const target=val("dTarget",1.0); let lo=0.05,hi=3;
   for(let i=0;i<50;i++){const mid=(lo+hi)/2; if(ductCalc(Q,mid,eps,T,1,0).rate>target) lo=mid; else hi=mid;}
-  const reqD=(lo+hi)/2, std=[100,125,160,200,250,315,400,500,630,800,1000,1250];
+  const reqD=(lo+hi)/2, std=SPIRAL;
   const nextStd=std.find(s=>s>=reqD*1000);
   $("dReq").textContent=(reqD>2.999?"over Ø ":"Ø ")+F(reqD*1000,0)+" mm"; $("dReqSub").textContent=nextStd?("I'd order the next spiral up: Ø "+nextStd+" mm"):"above 1250 mm — go rectangular, spiral gets silly up there";
   // verdicts
@@ -909,8 +960,106 @@ function calcDuct(){
     const hl=Math.abs(s-Math.round(De*1000))<1&&ductShape==="round";
     return '<tr'+(hl?' class="hl"':'')+'><td>Ø '+s+'</td><td>'+F(rr.V,2)+'</td><td>'+F(rr.rate,3)+'</td><td>'+verdict+'</td></tr>';
   }).join("");
+  calcVoid(); // shares length, fittings, material and temperature
 }
 on(["dQ","dD","dW","dH","dL","dK","dT","dTarget"],calcDuct); $("dMat").addEventListener("change",calcDuct);
+
+/* ---------- VOID FIT ---------- */
+const SPIRAL=[100,125,160,200,250,315,400,500,630,800,1000,1250];
+// All lengths in metres. Returns, for 1 to 4 parallel runs, the least-metal rectangular section and the
+// smallest round one that stay inside the void and the friction and velocity limits.
+function voidOptions(o){
+  const c=Math.max(o.ins,o.flange), extra=2*c+o.hanger+o.top, e=1e-9, out=[];
+  const wide=(n,w)=>n*(w+2*c)+(n-1)*o.gap;
+  const ok=r=>r.rate<=o.target+e&&r.V<=o.vmax+e;
+  for(let n=1;n<=4;n++){
+    const q=o.Q/n; let best=null;
+    for(let h=0.1;h+extra<=o.depth+e;h+=0.05){
+      for(let w=0.1;w<=h*o.aspect+e&&wide(n,w)<=o.width+e;w+=0.05){
+        const De=1.30*Math.pow(w*h,0.625)/Math.pow(w+h,0.25), r=ductCalc(q,De,o.eps,o.T,o.L,o.K,w*h);
+        if(!ok(r))continue;
+        const metal=2*(w+h)*n;
+        if(!best||metal<best.metal-e)best={n:n,shape:"rect",w:w,h:h,r:r,metal:metal};
+        break; // wider only adds metal
+      }
+    }
+    if(best)out.push(best);
+    const d=SPIRAL.map(x=>x/1000).find(x=>ok(ductCalc(q,x,o.eps,o.T,o.L,o.K)));
+    if(d&&d+extra<=o.depth+e&&wide(n,d)<=o.width+e)out.push({n:n,shape:"round",w:d,h:d,r:ductCalc(q,d,o.eps,o.T,o.L,o.K),metal:Math.PI*d*n});
+  }
+  out.forEach(x=>{x.depth=x.h+extra; x.width=wide(x.n,x.w);});
+  out.sort((a,b)=>a.n-b.n||a.metal-b.metal);
+  return {cover:c,extra:extra,list:out};
+}
+// When nothing fits: the smallest depth, or width, that would let something in with the rest unchanged.
+function voidShortfall(o,key,most){
+  const fits=v=>voidOptions(Object.assign({},o,{[key]:v})).list.length>0;
+  if(!fits(most))return null;
+  let lo=o[key],hi=most; while(hi-lo>0.004){const mid=(lo+hi)/2; if(fits(mid))hi=mid; else lo=mid;}
+  return Math.ceil(hi*100-1e-6)/100; // up to the next 10 mm
+}
+let voidPick=0, voidShown=null;
+const mm=x=>F(x*1000,0);
+const sectionName=x=>(x.n>1?x.n+" × ":"")+(x.shape==="rect"?(x.n>1?"(":"")+mm(x.w)+" × "+mm(x.h)+(x.n>1?")":""):"Ø "+mm(x.w));
+function calcVoid(keepPick){
+  const o={Q:val("zQ",2500)/1000,depth:val("zDepth",400)/1000,width:val("zWidth",2400)/1000,ins:val("zIns",25)/1000,flange:val("zFl",30)/1000,hanger:val("zHang",40)/1000,top:val("zTop",25)/1000,gap:val("zGap",100)/1000,
+    target:val("zTarget",1),vmax:val("zVmax",7.5),aspect:val("zAR",4),L:val("dL",25),K:val("dK",3.5),T:val("dT",20),eps:parseFloat($("dMat").value)/1000};
+  const res=voidOptions(o), list=res.list;
+  if(keepPick!==true||voidPick>=list.length)voidPick=0;
+  const x=voidShown=list[voidPick]||null, v=[];
+  // the section in the Duct Sizer right now
+  const nowH=(ductShape==="rect"?val("dH",300):val("dD",630))/1000, nowName=ductShape==="rect"?F(val("dW",800),0)+" × "+F(val("dH",300),0):"Ø "+F(val("dD",630),0), over=nowH+res.extra-o.depth;
+  v.push(over>1e-9?'<span class="pill bad">The '+nowName+' in your Duct Sizer needs '+mm(nowH+res.extra)+' mm. That is '+mm(over)+' mm too deep for this void.</span>'
+    :'<span class="pill ok">The '+nowName+' in your Duct Sizer needs '+mm(nowH+res.extra)+' mm deep, which fits.</span>');
+  if(!x){
+    const d=voidShortfall(o,"depth",3), w=voidShortfall(o,"width",20), help=[];
+    if(d)help.push(mm(d)+" mm of depth"); if(w)help.push(mm(w)+" mm of width");
+    v.push('<span class="pill bad">Nothing fits with up to 4 runs. '+(help.length?"It would with "+help.join(", or ")+".":"Allow more friction or velocity, or less airflow.")+'</span>');
+  }
+  else if(x.n>1)v.push('<span class="pill warn">Splits into '+x.n+' runs. Add the split and the join to Σζ in the Duct Sizer.</span>');
+  $("zVerdict").innerHTML=v.join("");
+  $("zBest").innerHTML=x?sectionName(x)+" <small>mm</small>":"—"; $("zBest").style.fontSize=x&&x.n>1?"36px":"";
+  $("zBestSub").textContent=x?(x.n>1?F(o.Q*1000/x.n,0)+" L/s in each run":"all the air in one run")+(voidPick?"":" · fewest runs, least metal"):"no section meets every limit";
+  $("zNeed").innerHTML=x?mm(x.depth)+" <small>mm</small>":"—"; $("zNeedSub").textContent=x?mm(o.depth-x.depth)+" mm to spare":"void is "+mm(o.depth)+" mm";
+  $("zWide").innerHTML=x?mm(x.width)+" <small>mm</small>":"—"; $("zWideSub").textContent=x?mm(o.width-x.width)+" mm to spare":"void is "+mm(o.width)+" mm";
+  $("zVel").innerHTML=x?F(x.r.V,2)+" <small>m/s</small>":"—"; $("zVelSub").textContent=x?F(x.r.rate,2)+" Pa/m":"";
+  $("zTot").innerHTML=x?F(x.r.tot,0)+" <small>Pa</small>":"—"; $("zTotSub").textContent=x?"over "+F(o.L,0)+" m + Σζ "+F(o.K,1):"";
+  $("zSend").disabled=!x; $("zSend").style.display=x?"":"none";
+  $("zTable").innerHTML=list.map((y,i)=>'<tr class="pickable'+(i===voidPick?' hl':'')+'" data-i="'+i+'"><td><button class="linkbtn" type="button" aria-pressed="'+(i===voidPick)+'">'+sectionName(y)+'</button></td><td>'+mm(y.depth)+'</td><td>'+mm(y.width)+'</td><td>'+F2(y.r.V,1)+'</td><td>'+F2(y.r.rate,2)+'</td><td>'+F2(y.metal,1)+'</td></tr>').join("")||'<tr><td colspan="6">No section fits these limits.</td></tr>';
+  drawVoid(o,res,x);
+}
+function drawVoid(o,res,x){
+  const W=460, top=34, side=10, sc=Math.min((W-2*side)/o.width,200/o.depth), dh=o.depth*sc, dw=o.width*sc, x0=(W-dw)/2, H=top+dh+46;
+  let g='<rect x="'+x0+'" y="'+(top-12)+'" width="'+dw+'" height="12" fill="var(--line)"/><text x="'+x0+'" y="'+(top-17)+'" font-size="12" fill="var(--muted)">Slab</text>'
+    +'<rect x="'+x0+'" y="'+top+'" width="'+dw+'" height="'+dh+'" fill="var(--input)" stroke="var(--line)"/>'
+    +'<line x1="'+x0+'" y1="'+(top+dh)+'" x2="'+(x0+dw)+'" y2="'+(top+dh)+'" stroke="var(--ink)" stroke-width="3"/>'
+    +'<text x="'+x0+'" y="'+(top+dh+18)+'" font-size="12" fill="var(--muted)">Ceiling</text>'
+    +'<text x="'+(x0+dw)+'" y="'+(top+dh+18)+'" font-size="12" text-anchor="end" fill="var(--muted)">Void '+mm(o.width)+' × '+mm(o.depth)+' mm</text>';
+  if(x){
+    const c=res.cover, pad=(o.width-x.width)/2, y1=top+(o.top+c)*sc;
+    for(let i=0;i<x.n;i++){
+      const left=x0+(pad+c+i*(x.w+2*c+o.gap))*sc, w=x.w*sc, h=x.h*sc, bar=Math.max(2,Math.min(5,o.hanger*sc*0.4)), barY=y1+h+c*sc+1;
+      if(o.hanger>0)g+='<path d="M'+(left-c*sc)+' '+top+'V'+(barY+bar)+'M'+(left+w+c*sc)+' '+top+'V'+(barY+bar)+'" stroke="var(--faint)" stroke-width="1"/><rect x="'+(left-c*sc-2)+'" y="'+barY+'" width="'+(w+2*c*sc+4)+'" height="'+bar+'" fill="var(--faint)"/>';
+      g+=x.shape==="rect"
+        ?'<rect x="'+(left-c*sc)+'" y="'+(y1-c*sc)+'" width="'+(w+2*c*sc)+'" height="'+(h+2*c*sc)+'" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1" stroke-dasharray="4 3"/><rect x="'+left+'" y="'+y1+'" width="'+w+'" height="'+h+'" fill="var(--blue-soft)" stroke="var(--air)" stroke-width="2"/>'
+        :'<circle cx="'+(left+w/2)+'" cy="'+(y1+h/2)+'" r="'+(w/2+c*sc)+'" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="1" stroke-dasharray="4 3"/><circle cx="'+(left+w/2)+'" cy="'+(y1+h/2)+'" r="'+(w/2)+'" fill="var(--blue-soft)" stroke="var(--air)" stroke-width="2"/>';
+      if(w>70&&h>16)g+='<text x="'+(left+w/2)+'" y="'+(y1+h/2+4)+'" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue-ink)">'+(x.shape==="rect"?mm(x.w)+" × "+mm(x.h):"Ø "+mm(x.w))+'</text>';
+    }
+    g+='<text x="'+(W/2)+'" y="'+(top+dh+38)+'" font-size="12" text-anchor="middle" fill="var(--muted)">Blue: duct. Orange dashes: insulation or flange, whichever is larger.</text>';
+  }
+  $("zViz").innerHTML='<svg viewBox="0 0 '+W+' '+H.toFixed(0)+'" role="img" aria-label="'+(x?sectionName(x)+" mm in a void "+mm(o.width)+" by "+mm(o.depth)+" mm":"Empty void, no section fits")+'">'+g+'</svg>';
+}
+on(["zQ","zDepth","zWidth","zIns","zFl","zHang","zTop","zGap","zTarget","zVmax","zAR"],calcVoid);
+$("zTable").addEventListener("click",e=>{ const row=e.target.closest("tr[data-i]"); if(!row)return; voidPick=+row.dataset.i; calcVoid(true);
+  const b=$("zTable").querySelector('tr[data-i="'+voidPick+'"] button'); if(b)b.focus({preventScroll:true}); });
+$("zTake").addEventListener("click",()=>{ $("zQ").value=val("dQ",2500); calcVoid(); });
+$("zSend").addEventListener("click",()=>{
+  const x=voidShown; if(!x)return;
+  $("dQ").value=+(val("zQ",2500)/x.n).toFixed(1);
+  if(x.shape==="rect"){ $("dW").value=Math.round(x.w*1000); $("dH").value=Math.round(x.h*1000); } else $("dD").value=Math.round(x.w*1000);
+  $("ductShape").querySelector('[data-v="'+x.shape+'"]').click(); // recalculates and updates the 3D room
+  showTool("duct");
+});
 
 /* ---------- PSYCH ---------- */
 let pMode="rh";
@@ -1174,6 +1323,7 @@ $("refPipe").innerHTML=PIPES.map(p=>'<tr><td>'+p[0]+'</td><td>'+F(p[1],1)+'</td>
 
 /* ---------- INPUT LIMITS — enforced by val() before any calculation ---------- */
 const LIMITS={dQ:[1,200000],dD:[50,3000],dW:[50,3000],dH:[50,3000],dL:[0,10000],dK:[0,100],dT:[-60,120],dTarget:[0.05,20],
+zQ:[1,200000],zDepth:[100,3000],zWidth:[100,20000],zIns:[0,200],zFl:[0,100],zHang:[0,300],zTop:[0,500],zGap:[0,1000],zTarget:[0.05,20],zVmax:[1,30],zAR:[1,8],
 pT:[-60,120],pSecond:[1,100],pP:[20,120],pQ:[0,1000000],pT2:[-60,120],pRH2:[1,100],
 vA:[1,100000],vP:[0,100000],vRp:[0,50],vRa:[0,20],vVol:[1,1000000],
 wQ:[0.01,10000],wD:[0,1000],wL:[0,100000],wT:[0,100],wK:[0,500],wStatic:[-500,500],wEff:[5,100],
@@ -2136,6 +2286,8 @@ calcDuct(); calcPsych(); ventSyncType(); calcPipe(); calcWater(); calcFan(); cal
       ["Duct Sizer — total pressure drop", txt("dTot")],
       ["Duct Sizer — velocity", txt("dVel")],
       ["Duct Sizer — friction rate", txt("dFric")],
+      ["Void Fit Check — section that fits", txt("zBest")+" · "+txt("zBestSub")],
+      ["Void Fit Check — depth and width needed", txt("zNeed")+" deep, "+txt("zWide")+" wide, in a void "+fld("zDepth")+" × "+fld("zWidth")+" mm"],
       ["Psychrometrics — enthalpy", txt("pH")],
       ["Psychrometrics — humidity ratio", txt("pW")],
       ["Psychrometrics — dew point", txt("pDP")],

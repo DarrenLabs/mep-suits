@@ -147,3 +147,60 @@ test("a result never rests on a number that was not typed without saying so", ()
   p.set({ wQ: 9 });
   assert.equal(p.note("wD"), "", "the custom bore is allowed to be blank");
 });
+
+const voidCase = (o) => ({ Q: 2.5, depth: 0.4, width: 2.4, ins: 0.025, flange: 0.03, hanger: 0.04, top: 0.025, gap: 0.1, target: 1, vmax: 7.5, aspect: 4, L: 25, K: 3.5, T: 20, eps: 0.00009, ...o });
+
+test("void fit: depth and width add up by hand", () => {
+  const p = openPage();
+  // 2500 L/s in a 400 mm void: 250 + 2 x 30 + 40 + 25 = 375 deep, 2 x (850 + 60) + 100 = 1920 wide
+  assert.equal(p.text("zBest"), "2 × (850 × 250) mm");
+  assert.equal(p.num("zNeed"), 375);
+  assert.equal(p.num("zWide"), 1920);
+  assert.match(p.text("zVerdict"), /Ø 630 in your Duct Sizer needs 755 mm\. That is 355 mm too deep/);
+});
+
+test("void fit: every section offered meets every limit, and no lighter rectangle does", () => {
+  const p = openPage();
+  for (const c of [{}, { Q: 1, depth: 0.35 }, { Q: 4, depth: 0.7, width: 5 }, { Q: 2, depth: 0.5, width: 1.8, target: 0.8 }, { Q: 0.3, depth: 0.3, width: 1 }]) {
+    const o = voidCase(c);
+    const { list } = JSON.parse(p.run(`JSON.stringify(voidOptions(${JSON.stringify(o)}))`));
+    assert.ok(list.length, JSON.stringify(c));
+    const extra = 2 * 0.03 + 0.04 + 0.025;
+    for (const x of list) {
+      const rect = x.shape === "rect", De = rect ? (1.3 * (x.w * x.h) ** 0.625) / (x.w + x.h) ** 0.25 : x.w;
+      const r = JSON.parse(p.run(`JSON.stringify(ductCalc(${o.Q / x.n},${De},${o.eps},20,25,3.5,${rect ? x.w * x.h : 0}))`));
+      assert.ok(r.rate <= o.target + 1e-6 && r.V <= o.vmax + 1e-6);
+      assert.ok(x.h + extra <= o.depth + 1e-6 && x.n * (x.w + 0.06) + (x.n - 1) * 0.1 <= o.width + 1e-6);
+      near(r.V, o.Q / x.n / (rect ? x.w * x.h : (Math.PI * x.w ** 2) / 4), 1e-6);
+    }
+    for (const best of list.filter((x) => x.shape === "rect")) {
+      for (let h = 100; h / 1000 + extra <= o.depth + 1e-9; h += 50) for (let w = 100; w <= 4 * h; w += 50) {
+        if (best.n * (w / 1000 + 0.06) + (best.n - 1) * 0.1 > o.width + 1e-9 || (2 * (w + h) * best.n) / 1000 >= best.metal - 1e-6) continue;
+        const a = (w * h) / 1e6, De = (1.3 * a ** 0.625) / ((w + h) / 1000) ** 0.25;
+        const r = JSON.parse(p.run(`JSON.stringify(ductCalc(${o.Q / best.n},${De},${o.eps},20,1,0,${a}))`));
+        assert.ok(r.rate > o.target || r.V > o.vmax, `${best.n} x ${w}x${h} is lighter than ${best.w}x${best.h}`);
+      }
+    }
+  }
+});
+
+test("void fit: when nothing fits it says what would, and that is true", () => {
+  const p = openPage();
+  p.set({ zQ: 2000, zTarget: 0.8, zWidth: 1800 });
+  assert.equal(p.text("zBest"), "—");
+  const [, depth, width] = p.text("zVerdict").match(/It would with ([\d,]+) mm of depth, or ([\d,]+) mm of width/).map((x) => x.replace(/,/g, ""));
+  p.set({ zDepth: depth });
+  assert.notEqual(p.text("zBest"), "—");
+  p.set({ zDepth: 400, zWidth: width });
+  assert.notEqual(p.text("zBest"), "—");
+  p.set({ zWidth: width - 20 });
+  assert.equal(p.text("zBest"), "—");
+});
+
+test("void fit: one run carries over to the Duct Sizer with the same numbers", () => {
+  const p = openPage();
+  const v = p.text("zVel"), tot = p.text("zTot");
+  p.click("zSend");
+  assert.equal(p.text("dVel"), v);
+  assert.equal(p.text("dTot"), tot);
+});
