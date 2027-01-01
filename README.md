@@ -8,7 +8,7 @@
 
 MEP Suits is a browser-based toolkit for building services mechanical engineering, built by an engineer for the plant room. It pairs 10 HVAC calculators with property and reference data, a calculation record for QA that exports to PDF, and a 3D System Viewer. It runs as a single page with no backend, and no data leaves the browser.
 
-The home page is a live drawing of the system: each part shows its current result and opens its calculator. Colour carries meaning throughout: blue is air, green is water, red is heat. It follows the light or dark setting of the device and works on a phone.
+The way in is a 44 level tower at dusk. The camera flies from the harbour to the main supply duct on Level 30, where the airflow and the duct size can be changed and every number comes from the Duct Sizer. All calculators are one press away, and the address of a calculator opens it directly. Colour carries meaning throughout: blue is air, green is water, red is heat. It follows the light or dark setting of the device and works on a phone.
 
 ## The 10 calculators
 
@@ -24,6 +24,10 @@ The home page is a live drawing of the system: each part shows its current resul
 - **Unit Converter:** plus property and design reference tables
 
 Every tool shows its method, its formula and the working with your own numbers, and checks its result against published design bands.
+
+## The tower
+
+The tower, the city, the office floor and the plant are an original model, built and rendered in Blender for this project, so the pictures and clips in `tower/` need no third-party credit. `out-*` is the opening view, `fly-*` and `back-*` are the two flights, and `in-*` shows the duct at each diameter. `p` is for an upright screen and `l` for a wide one. With reduced motion set on the device, the stills are shown and nothing flies.
 
 ## 3D System Viewer
 

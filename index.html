@@ -10,7 +10,7 @@
 <title>MEP Suits: Building Services Mechanical Toolkit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap"/>
 <style>
 /* Colour carries meaning: blue is air, green is water, red is heat, slate is data and project work. */
 :root{
@@ -345,10 +345,93 @@ h3+.tglrow{border-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.rail,.topbar,.acts,.toast,.scrim{display:none!important}.shell{display:block}.toolhead{position:static}body{background:#fff}}
+/* ---------- the tower: the way in ---------- */
+body.in-tower{overflow:hidden}
+#tower{--hot:#FF9A4D;--on:#F6F3EE;--dim:rgba(246,243,238,.72);position:fixed;inset:0;z-index:200;background:#15171b;color:var(--on);overflow:hidden;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.35;-webkit-tap-highlight-color:transparent;touch-action:none}
+#tower[hidden]{display:none}
+#tower :is(img,video.tw-v){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;user-select:none;-webkit-user-drag:none}
+#tower .show{opacity:1}
+#tower .tw-in{transition:opacity .45s}
+.tw-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,16,.46),rgba(10,12,16,0) 20%),linear-gradient(0deg,rgba(10,12,16,.55),rgba(10,12,16,0) 46%)}
+.tw-top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 20px 0}
+.tw-top b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+#tower button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#tower button:focus-visible,#tower input:focus-visible{outline:2px solid var(--on);outline-offset:3px;border-radius:6px}
+.tw-all{min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tw-band{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tw-band polygon{fill:var(--hot);fill-opacity:.55;stroke:#FFD2A8;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 9px rgba(255,140,60,.9))}
+.tw-ui{transition:opacity .35s,visibility .35s}
+#tower:not([data-at="out"]) .tw-o,#tower:not([data-at="in"]) .tw-i{opacity:0;visibility:hidden}
+.tw-tag{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.6);display:flex;align-items:center}
+.tw-tag::before{content:"";width:var(--lead,46px);height:1.5px;background:var(--on);margin-right:10px;box-shadow:0 0 6px rgba(0,0,0,.5)}
+.tw-tag::after{content:"";position:absolute;left:-4px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--on);box-shadow:0 0 6px rgba(0,0,0,.5)}
+.tw-panel{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:336px;max-width:calc(100vw - 32px);padding:24px;border-radius:14px;background:rgba(20,21,24,.66);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
+.tw-panel h2{font:600 20px/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:var(--on)}
+.tw-big{font-weight:300;font-size:76px;line-height:1;letter-spacing:-.045em;margin:16px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw-big small{font-size:24px;font-weight:400;letter-spacing:0;margin-left:8px;color:var(--dim)}
+.tw-what{color:var(--dim);margin:0}
+.tw-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.2)}
+.tw-facts dt{font-size:14px;color:var(--dim)} .tw-facts dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tower .tw-go{display:block;width:100%;min-height:50px;margin-top:20px;border-radius:10px;background:var(--hot);color:#23130a;font-weight:600;transition:background .15s}
+#tower .tw-go:hover{background:#FFB27A} #tower .tw-go[disabled]{opacity:.75;cursor:default}
+#tower .tw-back{display:block;width:100%;min-height:44px;margin-top:6px;color:var(--dim);font-weight:500} #tower .tw-back:hover{color:var(--on)}
+.tw-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;color:var(--dim)} .tw-row output{color:var(--on);font-weight:600;font-variant-numeric:tabular-nums}
+#tower input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none;touch-action:pan-x}
+#tower input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p,40%),rgba(255,255,255,.28) var(--p,40%))}
+#tower input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:var(--on);box-shadow:0 1px 6px rgba(0,0,0,.45)}
+#tower input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p,40%),rgba(255,255,255,.28) var(--p,40%))}
+#tower input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--on)}
+.tw-dia{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+#tower .tw-dia button{min-height:44px;border-radius:8px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dim)}
+#tower .tw-dia button:hover{color:var(--on)} #tower .tw-dia button[aria-pressed="true"]{background:var(--on);color:#1b1c1f}
+.tw-check{margin:14px 0 0;min-height:2.7em;color:var(--on)} .tw-check[data-k="warn"]{color:#FFC27F} .tw-check[data-k="bad"]{color:#FF9C88}
+@media (orientation:portrait){
+  .tw-panel{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:520px;margin:0 auto;padding:18px 18px 12px}
+  .tw-o.tw-panel{padding-bottom:18px}
+  .tw-big{font-size:58px;margin:8px 0 2px} .tw-big small{font-size:20px}
+  .tw-facts{margin-top:14px;padding-top:12px} .tw-row{margin-top:10px} .tw-check{margin-top:8px;font-size:15px}
+  #tower .tw-go{margin-top:14px}
+  .tw-i .tw-what{display:none}
+}
+@media (orientation:portrait) and (max-height:700px){ .tw-i .tw-facts{display:none} .tw-big{font-size:46px} }
+@media (orientation:landscape) and (max-height:560px){ .tw-panel{top:auto;bottom:10px;transform:none;padding:14px 16px;right:12px;width:300px} .tw-big{font-size:40px;margin:4px 0 0} .tw-facts{margin-top:8px;padding-top:8px} .tw-i .tw-facts,.tw-check{display:none} #tower .tw-go{margin-top:10px;min-height:44px} .tw-row{margin-top:6px} .tw-back{margin-top:0} }
+@media (prefers-reduced-motion:reduce){ #tower *{transition:none!important} }
+.totower{display:block;width:100%;height:clamp(150px,24vw,260px);margin:0 0 18px;border:0;border-radius:10px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--sans,inherit);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden}
+.totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mepsuits.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
+<!-- ============ THE TOWER ============ -->
+<section id="tower" data-at="out" aria-label="The tower" hidden>
+  <img class="tw-out show" id="twOut" alt="A 44 level office tower above a harbour city at dusk, its floors lit" draggable="false"/>
+  <video class="tw-v" id="twFly" muted playsinline preload="none" aria-hidden="true"></video>
+  <video class="tw-v" id="twBack" muted playsinline preload="none" aria-hidden="true"></video>
+  <img class="tw-in" id="twInA" alt="" draggable="false"/><img class="tw-in" id="twInB" alt="" draggable="false"/>
+  <div class="tw-shade"></div>
+  <svg class="tw-band tw-ui tw-o" id="twBand" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon/></svg>
+  <div class="tw-tag tw-ui tw-o" id="twLevel">Level 30</div>
+  <div class="tw-tag tw-ui tw-i" id="twDuct"></div>
+  <header class="tw-top"><b>MEP Suits</b><button class="tw-all" id="twAll" type="button">All calculators</button></header>
+  <div class="tw-panel tw-ui tw-o">
+    <h2>Level 30 supply air</h2>
+    <p class="tw-big" id="twQ"></p><p class="tw-what">through the main duct</p>
+    <dl class="tw-facts"><div><dt>Duct</dt><dd id="twF1"></dd></div><div><dt>Velocity</dt><dd id="twF2"></dd></div><div><dt>Pressure drop</dt><dd id="twF3"></dd></div></dl>
+    <button class="tw-go" id="twGo" type="button">Fly to the duct</button>
+  </div>
+  <div class="tw-panel tw-ui tw-i">
+    <h2>Supply duct, Level 30</h2>
+    <p class="tw-big" id="twPa" aria-live="polite"></p><p class="tw-what" id="twOver"></p>
+    <dl class="tw-facts"><div><dt>Velocity</dt><dd id="twV"></dd></div><div><dt>Friction</dt><dd id="twR"></dd></div><div><dt>Air power</dt><dd id="twW"></dd></div></dl>
+    <div class="tw-row"><label for="twAir">Airflow</label><output id="twAirV" for="twAir"></output></div>
+    <input id="twAir" type="range" min="500" max="6000" step="50"/>
+    <div class="tw-row" style="margin-top:4px"><span id="twDiaL">Diameter, mm</span></div>
+    <div class="tw-dia" id="twDia" role="group" aria-labelledby="twDiaL"></div>
+    <p class="tw-check" id="twCheck"></p>
+    <button class="tw-go" id="twOpen" type="button">Open the Duct Sizer</button>
+    <button class="tw-back" id="twOutside" type="button">Back outside</button>
+  </div>
+</section>
 
 <div class="shell">
 <aside class="rail" id="rail">
@@ -357,6 +440,7 @@ h3+.tglrow{border-top:0}
     <div><h1>MEP Suits</h1><p>Building services toolkit</p></div>
   </div>
   <nav class="tools" id="toolNav" aria-label="Tools">
+    <button class="navbtn tower" data-tower type="button"><span class="dot"></span><span class="nm">The tower</span></button>
     <button class="navbtn active" data-tool="home"><span class="dot"></span><span class="nm">Overview</span></button>
     <button class="navbtn" data-tool="qa"><span class="dot"></span><span class="nm">Project &amp; record</span><span class="nv" id="nv-qa"></span></button>
     <div class="navlabel">Air side</div>
@@ -393,53 +477,7 @@ h3+.tglrow{border-top:0}
 <!-- ============ OVERVIEW ============ -->
 <section class="tool active" id="tool-home">
   <div class="home-h"><h2>Size it like you&rsquo;ll be the one running it.</h2><p id="homeNote">The numbers below are an example. Open any part of the system and enter your own.</p></div>
-  <div class="plant">
-    <div data-sys="air"><svg viewBox="0 0 640 380" role="group" aria-label="Air side, with live results">
-      <rect class="slab" y="42" width="640" height="16"/>
-      <path class="steel-d" d="M258 58v24M420 58v24M582 58v24" stroke="#8C9DA1" stroke-width="3"/>
-      <g class="node" data-go="duct" role="button" tabindex="0" aria-label="Duct Sizer"><rect class="hit" x="206" y="64" width="428" height="74" rx="6"/>
-        <rect class="steel" x="206" y="80" width="434" height="44"/><rect class="steel-h" x="206" y="80" width="434" height="9"/><rect class="steel-d" x="206" y="115" width="434" height="9"/>
-        <path d="M312 80v44M418 80v44M524 80v44" stroke="#8C9DA1" stroke-width="3"/>
-        <path class="steel" d="M350 124h44l10 30h-64z"/><path class="steel-d" d="M374 124h20l10 30h-22z"/><path class="steel" d="M528 124h44l10 30h-64z"/><path class="steel-d" d="M552 124h20l10 30h-22z"/>
-      </g>
-      <rect class="slab" x="206" y="154" width="434" height="7"/>
-      <path d="M352 168l-12 26M372 168v28M392 168l12 26M530 168l-12 26M550 168v28M570 168l12 26" stroke="var(--sys)" stroke-width="4" stroke-linecap="round"/>
-      <g class="node" data-go="void" role="button" tabindex="0" aria-label="Void Fit Check"><rect class="hit" x="206" y="4" width="428" height="36" rx="6"/><text x="214" y="30"><tspan class="n">Void fits </tspan><tspan class="q" id="sk-void"></tspan></text></g>
-      <g class="node" data-go="fan" role="button" tabindex="0" aria-label="Fan Laws and Power"><rect class="hit" x="8" y="58" width="196" height="202" rx="6"/>
-        <rect class="box" x="18" y="66" width="188" height="122" rx="4"/><rect class="box-h" x="18" y="66" width="188" height="7"/><rect class="box-d" x="18" y="174" width="188" height="14"/>
-        <path d="M34 84l12 10-12 10 12 10-12 10 12 10-12 10 12 10-12 8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
-        <path d="M68 84v84M78 84v84M88 84v84" stroke="#7FD6C8" stroke-width="4"/>
-        <circle cx="150" cy="126" r="38" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="3"/><path d="M150 126c-4-16 4-28 16-30 4 12-2 24-16 30zm0 0c16-4 28 4 30 16-12 4-24-2-30-16zm0 0c4 16-4 28-16 30-4-12 2-24 16-30zm0 0c-16 4-28-4-30-16 12-4 24 2 30 16z" fill="#fff"/>
-        <text x="18" y="218" class="n">Fan, slowed down</text><text x="18" y="248" class="q" id="sk-fan"></text>
-      </g>
-      <g class="node" data-go="vent" role="button" tabindex="0" aria-label="Ventilation 62.1"><rect class="hit" x="8" y="278" width="196" height="76" rx="6"/><text x="18" y="306" class="n">Outdoor air</text><text x="18" y="338" class="q" id="sk-vent"></text></g>
-      <rect x="540" y="208" width="76" height="92" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle cx="578" cy="246" r="17" fill="#F2A33A"/><path d="M540 282q20-14 40-4t36-6v28h-76z" fill="#8C9DA1"/>
-      <path d="M206 356h434" class="lin"/>
-      <path d="M440 356v-44h64v44M432 312h80" class="lin"/><circle cx="472" cy="248" r="13" fill="var(--ink)"/><path d="M450 306c0-26 8-38 22-38s22 12 22 38z" fill="var(--ink)"/><rect x="452" y="290" width="40" height="22" rx="2" fill="#5B7074"/>
-      <g class="node" data-go="load" data-sys="heat" role="button" tabindex="0" aria-label="Room Load Estimator"><rect class="hit" x="222" y="206" width="190" height="66" rx="6"/><text x="232" y="230" class="n">Room load</text><text x="232" y="262" class="q" id="sk-load"></text></g>
-      <g class="node" data-go="psych" role="button" tabindex="0" aria-label="Psychrometrics"><rect class="hit" x="222" y="280" width="190" height="66" rx="6"/><text x="232" y="304" class="n">Air state</text><text x="232" y="336" class="q" id="sk-psych"></text></g>
-      <text x="222" y="111" class="q" style="fill:#122021;font-size:23px;pointer-events:none" id="sk-duct"></text>
-    </svg></div>
-    <div data-sys="water"><svg viewBox="0 0 640 380" role="group" aria-label="Water side, with live results">
-      <g class="node" data-go="water" role="button" tabindex="0" aria-label="Water and Coil Loads, chiller"><rect class="hit" x="8" y="90" width="234" height="260" rx="6"/>
-        <rect class="box" x="18" y="140" width="210" height="122" rx="4"/><rect class="box-h" x="18" y="140" width="210" height="7"/><rect class="box-d" x="18" y="246" width="210" height="16"/>
-        <path class="box" d="M34 140v-22h74v22zM138 140v-22h74v22z"/><ellipse cx="71" cy="118" rx="37" ry="9" class="steel"/><ellipse cx="175" cy="118" rx="37" ry="9" class="steel"/><path d="M38 118h66M142 118h66" stroke="#5B7074" stroke-width="3"/>
-        <path d="M34 164v66M46 164v66M58 164v66M70 164v66M82 164v66M94 164v66" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
-        <rect x="120" y="186" width="92" height="40" rx="20" fill="#fff" fill-opacity=".22"/><rect x="128" y="158" width="44" height="26" rx="5" fill="#fff" fill-opacity=".4"/>
-        <text x="18" y="296" class="n">Chiller COP</text><text x="18" y="328" class="q" id="sk-cop"></text>
-      </g>
-      <g fill="none" stroke-linejoin="round"><path d="M228 168h60V90h250v40" stroke="#0A7268" stroke-width="18"/><path d="M228 164h56V86h258v44" stroke="#5FC2B5" stroke-width="4"/><path d="M228 226h310v-14" stroke="#B5573B" stroke-width="18"/><path d="M228 222h306v-10" stroke="#E39B80" stroke-width="4"/></g>
-      <g class="node" data-go="pipe" role="button" tabindex="0" aria-label="Pipe Hydraulics"><rect class="hit" x="296" y="4" width="336" height="40" rx="6"/><text x="306" y="30" class="n">Pipe <tspan class="q" id="sk-pipe"></tspan></text></g>
-      <g class="node" data-go="pipe" role="button" tabindex="0" aria-label="Pipe Hydraulics, pump"><rect class="hit" x="330" y="108" width="140" height="100" rx="6"/>
-        <circle cx="362" cy="90" r="27" class="box"/><circle cx="362" cy="90" r="15" fill="#fff" fill-opacity=".25"/><path d="M355 79l18 11-18 11z" fill="#fff"/>
-        <text x="338" y="146" class="n">Pump head</text><text x="338" y="178" class="q" id="sk-pump"></text></g>
-      <g class="node" data-go="water" role="button" tabindex="0" aria-label="Water and Coil Loads, coil"><rect class="hit" x="484" y="124" width="146" height="226" rx="6"/>
-        <rect x="496" y="132" width="88" height="82" rx="3" class="steel"/><rect x="496" y="132" width="88" height="6" class="steel-h"/><path d="M508 142v62M520 142v62M532 142v62M544 142v62M556 142v62M568 142v62" stroke="#8C9DA1" stroke-width="4"/>
-        <text x="496" y="296" class="n">Coil duty</text><text x="496" y="328" class="q" id="sk-coil"></text></g>
-      <g class="node" data-go="water" role="button" tabindex="0" aria-label="Water and Coil Loads, flow"><rect class="hit" x="262" y="246" width="200" height="104" rx="6"/><text x="272" y="296" class="n">Water flow</text><text x="272" y="328" class="q" id="sk-flow"></text></g>
-      <path d="M0 356h640" class="lin"/><path d="M8 262h234" stroke="var(--ink)" stroke-width="0"/>
-    </svg></div>
-  </div>
+  <button class="totower" type="button" data-tower><span>Back to the tower</span></button>
   <div class="card" style="padding:4px 0 4px"><table class="tidx"><tbody id="homeCards"></tbody></table></div>
   <details class="method"><summary>Standards &amp; method</summary><div class="method-body">
       <div class="tablewrap"><table class="data words"><tbody>
@@ -1057,10 +1095,10 @@ function on(ids,fn){ids.forEach(id=>{const e=$(id);if(e)e.addEventListener("inpu
 /* ---------- navigation ---------- */
 function showTool(name){
   document.querySelectorAll(".tool").forEach(s=>s.classList.toggle("active",s.id==="tool-"+name));
-  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tool===name));
+  document.querySelectorAll(".navbtn[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===name));
   window.scrollTo({top:0});
 }
-document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showTool(b.dataset.tool)));
+document.querySelectorAll(".navbtn[data-tool]").forEach(b=>b.addEventListener("click",()=>showTool(b.dataset.tool)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showTool(b.dataset.go)));
 const LAST={}; // the numbers behind each result on screen, kept for the working and the record
 /* ---------- shared physics ---------- */
@@ -2754,7 +2792,7 @@ ventSyncType(); recalcAll();
   menu.addEventListener("click",()=>drawer(true));
   scrim.addEventListener("click",()=>drawer(false));
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&rail.classList.contains("open")){ drawer(false); menu.focus(); } });
-  const base=showTool, known=n=>all(".navbtn").some(b=>b.dataset.tool===n);
+  const base=showTool, known=n=>all(".navbtn[data-tool]").some(b=>b.dataset.tool===n);
   showTool=function(name,fromHistory){
     base(name); drawer(false); redraw(name);
     if(!fromHistory&&location.hash.slice(1)!==name)try{ history.pushState(null,"","#"+name); }catch(e){}
@@ -2764,7 +2802,7 @@ ventSyncType(); recalcAll();
   // charts are drawn to the width on screen, which a page only has once it shows
   const redraw=n=>{ const f={psych:calcPsych,fan:calcFan,vent:calcVent,void:()=>calcVoid(true)}[n]; if(f)f(); };
   let sizeT=0, lastW=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lastW)return; lastW=innerWidth; clearTimeout(sizeT); sizeT=setTimeout(()=>redraw(document.querySelector(".navbtn.active").dataset.tool),150); });
-  function marks(){ all(".navbtn").forEach(b=>b.classList.contains("active")?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); }
+  function marks(){ all(".navbtn[data-tool]").forEach(b=>b.classList.contains("active")?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); }
   all(".node").forEach(n=>n.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showTool(n.dataset.go); } }));
 
   /* ----- toast, with undo ----- */
@@ -2950,7 +2988,7 @@ ventSyncType(); recalcAll();
   function refresh(){
     Object.keys(HEROES).forEach(t=>{ const v=txt($(HEROES[t])); $("nv-"+t).textContent=v.replace(/^(\d × .*) mm$/,"$1");
       const r=document.querySelector('[data-row="'+t+'"]'), k=worst(checksOf(t)); r.dataset.sys=sysOf(t); r.querySelector(".r").textContent=v; r.querySelector(".s").innerHTML=k?'<span class="mark '+k+'" role="img" aria-label="'+MARK[k][1]+'">'+MARK[k][0]+'</span>':""; });
-    const set=(id,v)=>{ $(id).textContent=v; }, d=LAST.duct, sec=d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0):"Ø "+F(d.De*1000,0);
+    const set=(id,v)=>{ const e=$(id); if(e)e.textContent=v; }, d=LAST.duct, sec=d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0):"Ø "+F(d.De*1000,0);
     set("sk-duct",sec+" mm, "+F(d.V,1)+" m/s"); const z=LAST.void.x; set("sk-void",z?sectionName(z)+" mm":"no section"); set("sk-fan",txt($("fPow2"))); set("sk-vent",txt($("vVoz"))); set("sk-load",txt($("lTot")));
     set("sk-psych",F(LAST.psych.s.T,0)+" °C, "+F(LAST.psych.s.rh*100,0)+" %"); const p=LAST.pipe; set("sk-pipe",(p.custom?"ID "+F(p.D*1000,0):PIPES[$("wSize").selectedIndex][0].split(" ")[0])+", "+F(p.V,2)+" m/s"); set("sk-pump",txt($("wHead"))); set("sk-cop",txt($("cCOP"))); set("sk-flow",txt($("cFlow"))); set("sk-coil",txt($("cCoilT")));
     Object.keys(WORK).forEach(t=>{ const u=$("work-"+t); if(u&&u.closest("details").open)u.innerHTML=WORK[t]().map(x=>'<li>'+esc(x)+'</li>').join(""); });
@@ -2971,7 +3009,7 @@ ventSyncType(); recalcAll();
   "use strict";
   document.addEventListener("keydown", function(e){
     if (e.target.closest("input,select,textarea,.node") || e.metaKey || e.ctrlKey || e.altKey) return;
-    var btns = Array.prototype.slice.call(document.querySelectorAll(".navbtn"));
+    var btns = Array.prototype.slice.call(document.querySelectorAll(".navbtn[data-tool]"));
     var cur = btns.findIndex(function(b){ return b.classList.contains("active"); });
     function go(i){ var b = btns[(i + btns.length) % btns.length]; if (b) b.click(); }
     if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
@@ -2999,6 +3037,80 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     setTimeout(apply, 1400);
   });
 });
+</script>
+<script>
+/* ---------- THE TOWER: pictures rendered from one model, numbers from the calculators ---------- */
+(function(){
+  "use strict";
+  const T=$("tower"), DIAS=[400,500,630,710,800], still=matchMedia("(prefers-reduced-motion: reduce)"), up=matchMedia("(orientation: portrait)");
+  // where things stand in each picture, worked out from the same camera that rendered it
+  const VIEW={l:{w:1600,h:900,band:"648,325 717,309 829,321 829,306 717,292 648,310",level:[829,313],duct:[520,413]},
+              p:{w:900,h:1600,band:"348,670 411,652 536,663 536,647 411,635 348,655",level:[536,655],duct:[339,748]}};
+  let side="", at="out", front=$("twInA"), rear=$("twInB"), shown="", busy=false;
+  const view=()=>VIEW[side], src=n=>"tower/"+n;
+  const near=()=>{ const d=LAST.duct; return d.rect?630:DIAS.reduce((a,b)=>Math.abs(b-d.De*1000)<Math.abs(a-d.De*1000)?b:a); };
+  function place(){
+    const v=view(), W=T.clientWidth, H=T.clientHeight, s=Math.max(W/v.w,H/v.h), to=p=>[p[0]*s+(W-v.w*s)/2,p[1]*s+(H-v.h*s)/2];
+    [["twLevel",v.level],["twDuct",v.duct]].forEach(([id,p])=>{ const q=to(p); $(id).style.transform="translate("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px) translateY(-50%)"; });
+  }
+  function inside(force){
+    const n="in-"+side+"-"+near()+".webp"; if(n===shown&&!force)return; shown=n;
+    const next=rear; next.onload=()=>{ if(shown!==n)return; rear=front; front=next; front.style.zIndex=1; rear.style.zIndex=0; if(at==="in"){ front.classList.add("show"); setTimeout(()=>{ if(rear!==front)rear.classList.remove("show"); },480); } };
+    next.src=src(n);
+  }
+  function setSide(){
+    const s=up.matches?"p":"l"; if(s!==side){ side=s; const v=view(), b=$("twBand");
+      b.setAttribute("viewBox","0 0 "+v.w+" "+v.h); b.firstElementChild.setAttribute("points",v.band);
+      $("twOut").src=src("out-"+s+".webp"); $("twFly").src=src("fly-"+s+".mp4"); $("twBack").src=src("back-"+s+".mp4"); $("twFly").preload="auto"; inside(true); }
+    place();
+  }
+  const show=(el,on)=>el.classList.toggle("show",on);
+  function settle(where){
+    at=where; busy=false; T.dataset.at=where; show($("twOut"),where==="out"); show(front,where==="in");
+    setTimeout(()=>{ show($("twFly"),false); show($("twBack"),false); },where==="in"?460:60);
+    if(where==="in"){ $("twBack").preload="auto"; DIAS.forEach(d=>{ const i=new Image(); i.src=src("in-"+side+"-"+d+".webp"); }); }
+    $("twGo").disabled=false; $("twGo").textContent="Fly to the duct";
+  }
+  function fly(where){
+    if(busy||at===where)return; busy=true;
+    const v=where==="in"?$("twFly"):$("twBack"), cut=()=>settle(where);
+    if(still.matches)return cut();
+    if(where==="in"&&v.readyState<3){ $("twGo").disabled=true; $("twGo").textContent="Getting ready"; }
+    let gone=false; const late=setTimeout(()=>{ if(!gone){ gone=true; cut(); } },9000), start=()=>{ if(gone)return; v.currentTime=0;
+      v.play().then(()=>{ if(gone)return; gone=true; clearTimeout(late); T.dataset.at="move"; show(v,true); show($("twOut"),false); show($("twInA"),false); show($("twInB"),false); v.onended=cut; v.onerror=cut; }).catch(()=>{ if(!gone){ gone=true; clearTimeout(late); cut(); } }); };
+    if(v.readyState>=3)start(); else { v.addEventListener("canplay",start,{once:true}); if(v.networkState!==2)v.load(); }
+  }
+  /* ----- the numbers, always the calculator's own ----- */
+  function numbers(){
+    const d=LAST.duct, sec=d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0):"Ø "+F(d.De*1000,0), q=Math.round(d.Q*1000);
+    $("twQ").innerHTML=F(q,0)+"<small>L/s</small>"; $("twF1").textContent=sec; $("twF2").textContent=F(d.V,1)+" m/s"; $("twF3").textContent=F(d.tot,0)+" Pa"; $("twDuct").textContent=sec+" mm";
+    $("twPa").innerHTML=F(d.tot,0)+"<small>Pa</small>"; $("twOver").textContent="lost over "+F(d.L,0)+" m of duct and its fittings"; $("twV").textContent=F(d.V,1)+" m/s"; $("twR").textContent=F(d.rate,2)+" Pa/m"; $("twW").textContent=F(d.Q*d.tot,0)+" W";
+    const a=$("twAir"); if(document.activeElement!==a||+a.value!==q)a.value=q; a.style.setProperty("--p",(Math.min(1,Math.max(0,(q-500)/5500))*100).toFixed(1)+"%"); $("twAirV").textContent=F(q,0)+" L/s";
+    [...$("twDia").children].forEach(b=>b.setAttribute("aria-pressed",!d.rect&&Math.round(d.De*1000)===+b.dataset.d));
+    const p=[...$("dVerdict").children], w=p.find(x=>x.classList.contains("bad"))||p.find(x=>x.classList.contains("warn"))||p[0], c=$("twCheck"); c.textContent=w?w.textContent.replace(/\s*—\s*/g,", "):""; c.dataset.k=w?(w.classList.contains("bad")?"bad":w.classList.contains("warn")?"warn":""):"";
+    inside();
+  }
+  const enter=(id,v)=>{ const e=$(id); e.value=v; e.dispatchEvent(new Event("input",{bubbles:true})); numbers(); };
+  $("twDia").innerHTML=DIAS.map(d=>'<button type="button" data-d="'+d+'">'+d+"</button>").join("");
+  $("twDia").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; if(LAST.duct.rect)document.querySelector('#ductShape [data-v="round"]').click(); enter("dD",b.dataset.d); });
+  $("twAir").addEventListener("input",e=>{ e.stopPropagation(); enter("dQ",e.target.value); });
+  /* ----- ways to move ----- */
+  $("twGo").addEventListener("click",()=>fly("in")); $("twOutside").addEventListener("click",()=>fly("out"));
+  T.addEventListener("wheel",e=>{ if(Math.abs(e.deltaY)>12)fly(e.deltaY>0?"in":"out"); },{passive:true});
+  let y0=null; T.addEventListener("pointerdown",e=>{ y0=e.target.closest(".tw-panel,.tw-top")?null:e.clientY; }); T.addEventListener("pointerup",e=>{ if(y0!==null&&Math.abs(e.clientY-y0)>50)fly(e.clientY<y0?"in":"out"); y0=null; });
+  /* ----- in and out of the calculators ----- */
+  const rest=()=>[...document.body.children].filter(x=>x!==T&&!/SCRIPT|STYLE/.test(x.tagName));
+  function open(){ T.hidden=false; document.body.classList.add("in-tower"); rest().forEach(x=>x.inert=true); setSide(); numbers(); }
+  function close(){ if(T.hidden)return; T.hidden=true; document.body.classList.remove("in-tower"); rest().forEach(x=>x.inert=false); }
+  const tool=showTool; showTool=function(n,h){ close(); tool(n,h); };
+  $("twOpen").addEventListener("click",()=>showTool("duct")); $("twAll").addEventListener("click",()=>showTool("home"));
+  const enterTower=()=>{ try{ history.pushState(null,"","#tower"); }catch(e){} open(); };
+  document.querySelectorAll("[data-tower]").forEach(b=>b.addEventListener("click",enterTower));
+  const here=()=>/^#?(tower)?$/.test(location.hash);
+  addEventListener("popstate",()=>{ if(here())open(); });
+  addEventListener("resize",()=>{ if(!T.hidden)setSide(); });
+  if(here())open();
+})();
 </script>
 </body>
 </html>
