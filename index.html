@@ -131,6 +131,7 @@ table.data{width:100%;border-collapse:collapse;font-size:13px}
 table.data th{text-align:left;font-size:10.5px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--blue-deep)}
 table.data td{padding:10px 8px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:12.5px}
 table.data td:first-child{font-family:var(--sans);font-weight:600;font-size:13px}
+#tool-void .stat.hero{grid-column:1/-1} /* a section name needs the full width */
 table.data tr.pickable{cursor:pointer}
 table.data tr.pickable:hover td{background:var(--surface-2)}
 .linkbtn{border:0;background:none;padding:6px 0;color:var(--blue);font-weight:700;font-size:12.5px;text-decoration:underline;text-align:left}
@@ -188,7 +189,7 @@ svg{max-width:100%;height:auto;display:block}
 .gltitle{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(255,255,255,.92);border:1px solid #22344C;color:#12233B;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;line-height:1.45;padding:6px 10px;pointer-events:none}
 .gltitle span{display:block;font-size:9.5px;font-weight:400;letter-spacing:.05em;color:var(--muted)}
 .gllegend{position:absolute;top:128px;right:12px;z-index:3;background:rgba(255,255,255,.88);border:1px solid rgba(18,35,59,.28);border-radius:var(--r-pill);color:var(--muted);font-family:var(--mono);font-size:10px;padding:5px 11px;white-space:nowrap;pointer-events:none}
-.glwrap.narrow .glchips{display:none} /* the strip above already carries the same four values */
+.glwrap.narrow .glchips,.glwrap:not(.live) .glchips{display:none} /* the strip above already carries the same four values */
 .glwrap.narrow .gllegend{display:none}
 .glwrap.narrow .glhint{display:none}
 .gllegend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 5px 0 2px;vertical-align:1px}
