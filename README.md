@@ -13,8 +13,8 @@ The interface uses a blueprint-instrument theme: pale blueprint paper, instrumen
 ## The 8 calculators
 
 - **Duct Sizer:** Darcy-Weisbach with Haaland, Huebscher equivalent diameter, and a reverse solver
-- **Psychrometrics:** Buck saturation, enthalpy, humidity ratio, dew point and wet bulb, density, and a live chart
-- **Ventilation:** ASHRAE 62.1, 26 space types, Ez, Vbz to Voz
+- **Psychrometrics:** Buck saturation, enthalpy, humidity ratio, dew point and wet bulb (ASHRAE psychrometer equation, at your pressure), density, and a live chart
+- **Ventilation:** ASHRAE 62.1, 25 Table 6.1 space types, Ez, Vbz to Voz
 - **Pipe Hydraulics:** Darcy with a Hazen-Williams cross-check, Schedule 40 true ID, pump head and power
 - **Water and Coil Loads:** Q = m cp dT including glycols, COP to EER to kW/ton conversions, coil duty and condensate
 - **Fan Laws and Power:** affinity cube law, annual energy and cost
@@ -25,18 +25,18 @@ Every tool shows its method and formula in the app, and checks its result agains
 
 ## 3D System Viewer
 
-The viewer renders a plant room in Three.js using real downloaded models, not procedural geometry. All 5 models are CC0 from Poly Haven: an outdoor AC unit, a rectangular duct run, a circular duct run, an industrial pipe run, and a ceiling fan. The duct in the viewer switches shape with the Duct Sizer, round or rectangular. Full provenance for every model, including source, license, and repacking notes, is in [ASSETS.md](ASSETS.md).
+The viewer builds a plant room in Three.js from your own numbers: the duct network follows the Duct Sizer section, the pipe pair follows the Pipe Hydraulics bore, and both rebuild when an input changes. It has 3D, plan, section and elevation views, three detail levels and four visual styles. Ducts above 1400 × 1000 mm or Ø 1100 mm are drawn at that limit, and the viewer says so. Build notes are in [README-V3.md](README-V3.md) and [README-V4.md](README-V4.md). Earlier versions used downloaded CC0 models, which are still in `models/` and credited in [ASSETS.md](ASSETS.md).
 
 ## Use
 
-Open the live site above, or open `index.html` in a browser. There is no build step and no backend. Three.js and the GLTF loader are self-hosted in `vendor/`; the only external load is Google Fonts.
+Open the live site above, or open `index.html` in a browser. There is no build step and no backend. Three.js is self-hosted in `vendor/`; the only external load is Google Fonts.
 
 ## Standards and compliance basis
 
 - ASHRAE 62.1 (ventilation)
-- ASHRAE Fundamentals, Buck, Stull (psychrometrics)
+- ASHRAE Fundamentals, Buck (psychrometrics)
 - Darcy-Weisbach, Haaland, Huebscher (duct and pipe)
-- ASME B36.10 (pipe sizes)
+- ASME B36.10M Schedule 40 (pipe sizes)
 - CIBSE AM12 bands (design checks)
 
 See the in-app Standards and Compliance Basis panel for details.
@@ -47,7 +47,11 @@ Use the Calculation Record panel in the app (project, calc ref, prepared-by and 
 
 ## Important: design aid
 
-MEP Suits is a design aid. It is not a substitute for full engineering judgement or local code compliance. All results must be verified and reviewed by a licensed engineer before construction or procurement. Input limits are enforced in code before calculation; non-finite entries fall back to design defaults.
+MEP Suits is a design aid. It is not a substitute for full engineering judgement or local code compliance. All results must be verified and reviewed by a licensed engineer before construction or procurement. Input limits are enforced in code before calculation; when an entry is blank or outside its limits, the field says which number the result uses instead.
+
+## Tests
+
+`node --test` runs the calculators in `index.html` against hand calculations and published values. It needs Node 20 or later and nothing else.
 
 ## Security
 
