@@ -2564,7 +2564,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
      ctl:[{t:"range",l:"Load",i:"cLoad",a:20,b:12000,s:10,u:"kW"},{t:"seg",l:"Temperature difference, K",o:[5,6,7,8,10].map(d=>[d,d]),get:()=>Math.round(LAST.water.dT*10)/10,set:v=>set("cTR",val("cTF",6)+ +v)}],
      check:()=>worst("cVerdict"),tags:{l:[["Chiller",[1135,458]]],p:[["Chiller",[677,700]]]}}];
   // the one number on each stop, for the whole building
-  const HIS={roof:b=>[sm(F(b.r.rej,0),"kW"),"of heat on the hottest afternoon"],duct:b=>b.duct?[sm(F(b.duct/10,0),"cm wide"),"with "+b.o.Mn+" like it on every floor"]:["?","No standard duct fits. Check your building."],plant:b=>[sm(F(b.people,0),"people"),"to breathe for"],riser:b=>[sm(F(b.r.chw.Q*1000,0),"litres"),"of cold water every second"],base:b=>[sm(F(b.o.Ch,0),b.o.Ch===1?"chiller":"chillers"),"running on the hottest day"]};
+  const HIS={roof:b=>[sm(F(b.r.rej,0),"kW"),"of heat on the hottest afternoon"],duct:b=>b.duct?[sm(F(b.duct/10,0),"cm wide"),b.o.Mn===1?"and one of them on every floor":"and "+F(b.o.Mn,0)+" of them on every floor"]:["?","No standard duct fits. Check your building."],plant:b=>[sm(F(b.people,0),"people"),"to breathe for"],riser:b=>[sm(F(b.r.chw.Q*1000,0),"litres"),"of cold water every second"],base:b=>[sm(F(b.o.Ch,0),b.o.Ch===1?"chiller":"chillers"),"running on the hottest day"]};
   const FILMS={p:["roof","duct","plant"],l:["duct"]}, LIVE=()=>FILMS[up.matches?"p":"l"], live=id=>id==="out"||LIVE().includes(id);      // stops with a film for this shape of screen; the others open in the live tower
   const BY={}; S.forEach(s=>BY[s.id]=s);
   // where each label meets the tower in the opening picture
