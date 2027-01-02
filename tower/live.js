@@ -288,7 +288,7 @@ Object.assign(Live.prototype,{
 /* ---------- the page around it ---------- */
 (function(){
 "use strict";
-var el=function(id){ return document.getElementById(id); }, clamp=function(v,a,b){ return Math.max(a,Math.min(b,v)); }, L=null, R=null, wrap, cv, busy=false, last=0, slow=0, q=1, cap=1.5, sync=0, key="", still=matchMedia("(prefers-reduced-motion: reduce)").matches, GZ="?v=1";
+var el=function(id){ return document.getElementById(id); }, clamp=function(v,a,b){ return Math.max(a,Math.min(b,v)); }, L=null, R=null, wrap, cv, busy=false, last=0, slow=0, q=1, cap=1.5, sync=0, key="", still=matchMedia("(prefers-reduced-motion: reduce)").matches, GZ="?v=2";
 var num=function(x,d){ return isFinite(x)?F(x,d):"?"; };
 function data(){ var d={vAir:LAST.duct.V,vWater:LAST.pipe.v||LAST.pipe.V||1}; d.rect=!!LAST.duct.rect; if(d.rect){ d.w=clamp(LAST.duct.a,.1,2.4); d.h=clamp(LAST.duct.b,.1,1.1); } else d.r=clamp(LAST.duct.De/2,.05,.55); d.pipe=clamp(LAST.pipe.D,.012,.6); return d; }
 function ductText(){ var d=LAST.duct; return d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0)+" mm":"Ø "+F(d.De*1000,0)+" mm"; }

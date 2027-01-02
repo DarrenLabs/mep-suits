@@ -485,8 +485,8 @@ body.in-tower{overflow:hidden}
 .gllift button{width:50px;height:50px;border:0;border-radius:50%;background:rgba(18,19,23,.60);color:#fff;font:500 21px/1 inherit;font-family:inherit;touch-action:none}
 .glcaption{margin:12px 2px 0}.glnums{margin:2px 2px 16px;color:var(--muted);font-size:14px}
 #bimLevel{margin-top:10px}#bimLevel[hidden]{display:none}
-@media (pointer:coarse){.glstick{display:block}.glhint{bottom:150px}.glhint .t{display:inline}.glhint .k{display:none}.glpick{left:12px;right:12px;bottom:146px;max-width:none;justify-content:space-between}}
-@media (max-width:760px){.glwrap{height:76vh;margin-inline:-14px;border-radius:0}.glgo{padding-inline:8px}.glbtns{right:8px}.glwhere{left:14px}}
+@media (pointer:coarse),(max-width:760px){.glstick{display:block}.glhint{bottom:150px}.glhint .t{display:inline}.glhint .k{display:none}.glpick{left:12px;right:12px;bottom:146px;max-width:none;justify-content:space-between}}
+@media (max-width:760px){.glwrap{height:76vh;margin-inline:-16px;border-radius:0}.glgo{padding-inline:8px}.glbtns{right:8px}.glwhere{left:14px}}
 @media (pointer:coarse) and (max-height:480px){.glwrap.full .glpick{left:150px;right:80px;bottom:14px}}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mepsuits.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
@@ -1879,7 +1879,7 @@ ventSyncType(); recalcAll();
   const sec=$("tool-viz3d"); let asked=false;
   const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
   const go=()=>{ if(asked||!sec.classList.contains("active"))return; asked=true;
-    load("vendor/three.min.js?v=20261020b").then(()=>load("tower/live.js?v=1")).then(()=>MEPViewer.start())
+    load("vendor/three.min.js?v=20261020b").then(()=>load("tower/live.js?v=2")).then(()=>MEPViewer.start())
       .catch(()=>{ $("glLoad").textContent="The live view did not load. Check your connection and reload. Every calculator still works."; }); };
   new MutationObserver(go).observe(sec,{attributes:true,attributeFilter:["class"]}); go();
 })();
