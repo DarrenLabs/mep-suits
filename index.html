@@ -395,7 +395,7 @@ body.in-tower{overflow:hidden}
 .tw-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,16,.46),rgba(10,12,16,0) 20%),linear-gradient(0deg,rgba(10,12,16,.55),rgba(10,12,16,0) 46%)}
 .tw-top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 20px 0}
 .tw-top b{font-size:19px;font-weight:600;letter-spacing:-.01em}
-#tower button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#tower button:not(.cta,.quiet){font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 #tower button:focus-visible,#tower input:focus-visible{outline:2px solid var(--on);outline-offset:3px;border-radius:6px}
 .tw-all{min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tw-ui,.tw-tag,.tw-panel{transition:opacity .35s,visibility .35s} #tower [data-s]:not(.on){opacity:0;visibility:hidden}
@@ -405,14 +405,14 @@ body.in-tower{overflow:hidden}
 .tw-tag.tw-pin{padding:5px 10px;border-radius:7px;background:rgba(20,21,24,.72);font-size:15px;text-shadow:none}
 .tw-tag.tw-pin::before{position:absolute;left:18px;top:100%;width:1.5px;height:var(--drop,44px);margin:0}
 .tw-tag.tw-pin::after{left:14.7px;top:calc(100% + var(--drop,44px) - 4px)}
-.tw-panel{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:336px;max-width:calc(100vw - 32px);max-height:calc(100% - 90px);padding:24px;border-radius:14px;background:rgba(20,21,24,.66);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
+.tw-panel{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:336px;max-width:calc(100vw - 32px);max-height:calc(100% - 90px);padding:24px;border-radius:28px;}
 .tw-panel h2{font:600 20px/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:0;color:var(--on)}
 .tw-big{font-weight:300;font-size:76px;line-height:1;letter-spacing:-.045em;margin:16px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tw-big small{font-size:24px;font-weight:400;letter-spacing:0;margin-left:8px;color:var(--dim)}
 .tw-what{color:var(--dim);margin:0}
 .tw-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.2)}
 .tw-facts dt{font-size:14px;color:var(--dim)} .tw-facts dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-#tower .tw-go{display:block;width:100%;min-height:50px;margin-top:20px;border-radius:10px;background:var(--hot);color:#23130a;font-weight:600;transition:background .15s}
+#tower .tw-go{display:block;width:100%;min-height:50px;margin-top:20px;border-radius:999px;background:var(--hot);color:#23130a;font-weight:600;transition:background .15s}
 #tower .tw-go:hover{background:#FFB27A} #tower .tw-go[disabled]{opacity:.75;cursor:default}
 #tower .tw-back{display:block;width:100%;min-height:44px;margin-top:6px;color:var(--dim);font-weight:500} #tower .tw-back:hover{color:var(--on)}
 .tw-air{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:18px;color:var(--dim)} .tw-air input{grid-column:1/-1} .tw-dl{margin-top:4px;color:var(--dim)} .tw-air output{color:var(--on);font-weight:600;font-variant-numeric:tabular-nums}
@@ -431,16 +431,12 @@ body.in-tower{overflow:hidden}
 #tower .tw-nav button{min-height:44px;padding:0 12px 0 18px;text-align:left;font-weight:500;color:var(--dim);position:relative;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 #tower .tw-nav button::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:rgba(255,255,255,.28)}
 #tower .tw-nav button:hover{color:var(--on)} #tower .tw-nav button[aria-current="true"]{color:var(--on);font-weight:600} #tower .tw-nav button[aria-current="true"]::before{background:var(--hot)}
-.tw-list .tw-what{margin:6px 0 10px}
-#tower .tw-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:50px;padding:13px 0;border-top:1px solid rgba(255,255,255,.18);text-align:left}
-#tower .tw-row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap} #tower .tw-row:hover{color:var(--hot)}
 .tw-wait{position:absolute;left:0;right:0;top:86px;margin:0;text-align:center;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none}
 @media (orientation:portrait){
   .tw-panel{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:520px;margin:0 auto;padding:16px 18px 18px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
   .tw-panel>*{grid-column:1/-1} .tw-panel h2{grid-column:1;font-size:19px} .tw-panel .tw-big{grid-column:2;grid-row:1;font-size:50px;margin:0} .tw-big small{font-size:20px;margin-left:6px}
   .tw-nav{left:10px;right:10px;top:calc(max(14px,env(safe-area-inset-top)) + 44px);transform:none;grid-template-columns:.8fr 1.05fr .8fr .8fr 1.15fr;gap:0} #tower .tw-nav button{padding:0;text-align:center;font-size:15px} #tower .tw-nav button::before{left:5px;right:5px;width:auto;top:auto;bottom:4px;height:2px}
   .tw-wait{top:auto;bottom:50%}
-  .tw-list{display:block} .tw-list .tw-what{display:block;margin:2px 0 8px;font-size:15px} #tower .tw-row{min-height:46px;padding:11px 0}
   .tw-what,.tw-dl{display:none} .tw-facts{margin-top:10px;padding-top:12px} .tw-check{margin-top:10px;font-size:15px;min-height:1.35em}
   .tw-air{grid-template-columns:92px 1fr 88px;gap:14px;align-items:center;margin-top:8px} .tw-air input{grid-column:2;grid-row:1} .tw-air output{text-align:right}
   .tw-acts{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px} #tower .tw-go{margin-top:14px} #tower .tw-acts button{margin:0;min-height:48px}
@@ -448,48 +444,142 @@ body.in-tower{overflow:hidden}
 @media (orientation:portrait) and (max-width:359px){ .tw-panel .tw-big{font-size:38px} .tw-panel h2{font-size:16px} }
 @media (orientation:landscape) and (max-height:640px){
   .tw-panel{top:auto;bottom:10px;transform:none;right:12px;width:320px;padding:14px 16px} .tw-big{font-size:38px;margin:2px 0 0} .tw-big small{font-size:18px}
-  .tw-facts{margin-top:8px;padding-top:8px} .tw-facts,.tw-what,.tw-check,.tw-dl{display:none} .tw-nav{top:54px;transform:none;gap:0} #tower .tw-row{min-height:38px;padding:7px 0} #tower .tw-nav button{min-height:40px} #tower .tw-go{min-height:44px;margin-top:10px} .tw-air{margin-top:6px} .tw-dia{margin-top:2px}
+  .tw-facts{margin-top:8px;padding-top:8px} .tw-facts,.tw-what,.tw-check,.tw-dl{display:none} .tw-nav{top:54px;transform:none;gap:0} #tower .tw-nav button{min-height:40px} #tower .tw-go{min-height:44px;margin-top:10px} .tw-air{margin-top:6px} .tw-dia{margin-top:2px}
   .tw-acts{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:10px} #tower .tw-acts button{margin:0}
 }
 @media (prefers-reduced-motion:reduce){ #tower *{transition:none!important} }
 .totower{display:block;width:100%;height:clamp(150px,24vw,260px);margin:0 0 18px;border:0;border-radius:10px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--sans,inherit);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden}
 .totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
-#tower .tw-live{color:var(--hot);font-weight:500}
+
+/* ---------- the first thing anyone sees: one line, one button ---------- */
+#tower .tw-tag[data-o]{text-shadow:0 1px 8px rgba(0,0,0,.85)} #tower .tw-tag[data-o]:hover{color:var(--hot)}
+#tower .tw-hello{left:clamp(28px,5vw,84px);right:auto;width:min(440px,34vw);padding:0;border-radius:0;max-height:none}
+.tw-hello h2{font-size:clamp(34px,3.9vw,56px)!important;line-height:1.03!important;letter-spacing:-.035em!important;text-wrap:balance}
+.tw-hello p{margin:16px 0 0;font-size:19px;line-height:1.42;color:rgba(246,243,238,.9);text-wrap:pretty}
+#tower .tw-two{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px} .tw-two .quiet.glass{background:var(--g-bg)}
+.tw-nav.glass{position:absolute;padding:5px;border-radius:26px} #tower[data-at="move"] .tw-nav{opacity:0;visibility:hidden}
+#tower .tw-nav button{border-radius:20px!important} #tower .tw-nav button::before{display:none} #tower .tw-nav button[aria-current="true"]{background:var(--g-fill)}
+.tw-more{margin-top:16px;border-top:1px solid rgba(255,255,255,.2)} .tw-more summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer;list-style:none;font-weight:500} .tw-more summary::-webkit-details-marker{display:none} .tw-more summary::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px} .tw-more[open] summary::after{transform:rotate(225deg)}
+.tw-stop{overflow:auto;scrollbar-width:none} .tw-stop .tw-what{display:block;margin-top:8px;color:rgba(246,243,238,.9);font-size:17px} .tw-stop .tw-facts{border-top:0;margin-top:0;padding-top:4px} .tw-stop .tw-un{margin:2px 0 0;color:var(--dim);font-size:15px}
 .tw-need{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);color:var(--on)} #tower .tw-need button{color:var(--hot);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:32px}
-.tw-two{display:flex;gap:18px;border-top:1px solid rgba(255,255,255,.18)} #tower .tw-two .tw-row{width:auto;border-top:0;flex:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px} #tower .tw-two .tw-row+.tw-row{margin-left:auto}
-/* ---------- live tower ---------- */
-.glwrap{background:#1B1D24 url(tower/out-l.webp) 50% 42%/cover;border:0;height:min(72vh,760px);min-height:420px;border-radius:12px;overflow:hidden;position:relative;color:#fff;user-select:none;-webkit-user-select:none}
-.glwrap canvas{position:absolute;inset:0;width:100%;height:100%;outline:0;cursor:grab}
+#tower .tw-stop .tw-back{margin-top:14px;min-height:50px;border-radius:999px;background:var(--g-fill);color:var(--on);font-weight:600}
+@media (orientation:portrait){
+  #tower .tw-hello{left:20px;right:20px;bottom:calc(98px + env(safe-area-inset-bottom));width:auto;display:block;max-width:520px} .tw-hello h2{font-size:clamp(30px,8.6vw,40px)!important} .tw-hello p{margin-top:10px;font-size:17px} #tower .tw-two{margin-top:18px;gap:10px} .tw-two button{flex:1;padding:0 12px;white-space:nowrap}
+  .tw-shade{background:linear-gradient(180deg,rgba(10,12,16,.46),rgba(10,12,16,0) 18%),linear-gradient(0deg,rgba(10,12,16,.88),rgba(10,12,16,.62) 26%,rgba(10,12,16,0) 50%)} #tower:not([data-at=out]) .tw-shade{opacity:.5}
+  #tower .tw-nav{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;padding:4px} #tower .tw-nav button{font-size:14px;min-height:42px}
+  .tw-stop.tw-panel{display:block;max-height:66%} .tw-stop .tw-big{font-size:54px!important;margin:8px 0 0!important}
+}
+@media (orientation:landscape) and (max-height:640px){ #tower .tw-hello{top:50%;bottom:auto;transform:translateY(-50%);width:42vw} .tw-hello h2{font-size:30px!important} .tw-hello p{font-size:16px;margin-top:8px} #tower .tw-two{margin-top:14px} }
+.totower{display:block;width:100%;height:150px;margin:0;border:0;border-radius:12px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--font);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden} .totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
+
+/* ---------- glass: only on things you press that float over a picture, never on a page of text ---------- */
+:root{--spring:cubic-bezier(.3,1.25,.4,1);--g-bg:rgba(24,26,32,.46);--g-solid:rgba(27,29,35,.93);--g-ink:#F8F6F2;--g-dim:rgba(248,246,242,.74);--g-rim:rgba(255,255,255,.55);--g-hi:rgba(255,255,255,.16);--g-fill:rgba(255,255,255,.17)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0.000,0.038,0.129,0.247,0.375,0.499,0.612,0.710,0.792,0.859,0.910,0.949,0.977,0.996,1.009,1.016,1.019,1.020,1.019,1.017,1.015,1.012,1.010,1.008,1.000)}}
+.glass{position:relative;color:var(--g-ink);background:var(--g-bg);-webkit-backdrop-filter:blur(18px) saturate(1.75);backdrop-filter:blur(18px) saturate(1.75);box-shadow:inset 0 1px 1px var(--g-hi),inset 0 -6px 14px -10px rgba(255,255,255,.22),0 10px 32px rgba(0,0,0,.30)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--g-rim),rgba(255,255,255,.10) 32%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.30));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--g-solid)}}
+.flat .glass{background:var(--g-solid);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--g-solid);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (prefers-contrast:more){.glass{background:#15171B}.glass::before{background:#fff}}
+.glider{position:absolute;left:0;top:0;border-radius:999px;background:var(--g-fill);box-shadow:inset 0 1px 1px rgba(255,255,255,.22);transition:transform .62s var(--spring),width .62s var(--spring);pointer-events:none}
+.cta{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--hot);color:#23130A;font:600 17px/1.15 var(--font);transition:transform .5s var(--spring),background .15s} .cta:hover{background:#FFB27A} .cta:active,.quiet:active,.round:active,.glfree:active{transform:scale(.96);transition-duration:.12s}
+.quiet{min-height:50px;padding:0 20px;border:0;border-radius:999px;background:var(--g-fill);color:var(--g-ink);font:600 17px/1.15 var(--font);transition:transform .5s var(--spring),background .15s} .quiet:hover{background:rgba(255,255,255,.26)}
+/* ---------- four places, one bar ---------- */
+.shell{display:block} .rail,.scrim{display:none!important}
+#tabs{position:fixed;z-index:210;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 24px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);border-radius:34px;padding:5px;font-family:var(--font);transition:transform .6s var(--spring),opacity .25s,visibility .25s}
+#tabs button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:0 2px;border:0;border-radius:29px;background:none;color:var(--g-dim);font-size:13px;font-weight:500;line-height:1.1;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s} #tabs button:hover{color:var(--g-ink)}
+#tabs button[aria-current=page]{color:var(--g-ink);font-weight:600} #tabs button[aria-current=page] svg{color:var(--hot)} #tabs svg{transition:transform .5s var(--spring)} #tabs button:active svg{transform:scale(.86);transition-duration:.1s}
+#tabs button:focus-visible,.glass button:focus-visible,.cta:focus-visible,.quiet:focus-visible,.round:focus-visible,.glfree:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+body.sheet #tabs,body.touring #tabs,body.in-stop #tabs{transform:translate(-50%,130%);opacity:0;visibility:hidden}
+:root:not([data-theme=dark]) body:not(.over) #tabs{--g-bg:rgba(255,255,255,.62);--g-solid:rgba(255,255,255,.96);--g-ink:#17191D;--g-dim:#4D535B;--g-rim:rgba(255,255,255,.95);--g-hi:rgba(255,255,255,.9);--g-fill:rgba(20,24,30,.085);box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgba(20,24,30,.14),0 10px 30px rgba(20,24,30,.18)} :root:not([data-theme=dark]) body:not(.over) #tabs button[aria-current=page] svg{color:var(--link)}
+main{margin:0 auto;padding-bottom:120px}
+.topbar{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.tobar-back{display:none} #menuBtn{display:none!important}
+.backbtn{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-8px;padding:0 10px 0 4px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;color:var(--link)} .backbtn:hover{background:var(--sunk)} body:is([data-tool=home],[data-tool=bld],[data-tool=viz3d]) .backbtn{display:none}
+.tool.active{animation:rise .5s var(--spring)} @keyframes rise{from{opacity:0;transform:translateY(10px)}} #tool-viz3d.active{animation:none}
+@media (min-width:900px){ #tabs{top:10px;bottom:auto;width:auto;grid-auto-flow:column;grid-template-columns:repeat(4,auto);padding:4px} #tabs button{flex-direction:row;gap:8px;min-height:44px;padding:0 18px;font-size:15px} body.sheet #tabs,body.touring #tabs,body.in-stop #tabs{transform:translate(-50%,-160%)} :root{--top:64px} main{padding-bottom:72px} .projbtn{flex:0 1 auto;max-width:26vw;margin-right:auto} }
+@media (min-width:900px) and (max-width:1180px){ #tabs button{padding:0 12px} #tabs svg{display:none} .projbtn{max-width:20vw} }
+@media (max-width:360px){#tabs button{font-size:12px}}
+@media (prefers-reduced-motion:reduce){#tabs,.glider,.cta,.quiet,.tool.active,#tabs svg{transition:none;animation:none}}
+@media print{#tabs{display:none!important}}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important;z-index:230!important}
+/* ---------- calculators, as questions ---------- */
+.home-h{display:block;padding:30px 0 6px} .home-h h2{font-size:clamp(32px,4.2vw,46px)} .home-h p{margin-top:8px;max-width:52ch}
+.qs h3{font-size:17px;font-weight:600;margin:26px 2px 10px} .qs .card{padding:2px 0;margin:0} .tidx tr{transition:background .15s} .tidx .t{width:auto} .tidx .t button{display:block;padding:3px 0 0;font-size:17px;line-height:1.25} .tidx .t span{display:block;color:var(--muted);font-size:14px;padding:2px 0 3px} .tidx .r{font-size:17px} .qs .card+.card{margin-top:0}
+.toolhead .plain{font-size:16px;opacity:1}
+@media(max-width:620px){.toolhead .tech{display:none}.tidx .t button{font-size:16px}.tidx .r{font-size:15px}}
+@media(min-width:1000px){.qs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}}
+/* ---------- my building: the short way in, then everything ---------- */
+#tool-bld .toolhead{position:relative;top:0;min-height:0}
+.easy{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:16px;align-items:start;margin-bottom:28px} .easy .card,.easy .viz{margin:0;border-radius:18px;padding:22px}
+.easy .field{grid-template-columns:minmax(0,1fr) 118px 46px;padding:10px 0} .easy .field .hint{display:none} .easy .field:has(>select){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)} .easy .field:has(>select) select{grid-column:2;margin:0} .easy .field:has(>select) .hint{grid-column:1/-1}
+.easy h3{font-size:19px;margin-bottom:8px} .glq{border-top:1px solid var(--line-2);padding-top:12px} .glq .seg{margin:8px 0 0} .glq .seg button{min-height:44px}
+.say{font-size:clamp(20px,2vw,25px);line-height:1.34;letter-spacing:-.012em;font-weight:400;margin:0} .say b{font-weight:600}
+.saynote{margin:10px 0 0;color:var(--muted);font-size:15px} .flag{display:flex;gap:10px;align-items:baseline;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--warn-l);color:var(--ink);font-size:15px;border:0;width:100%;text-align:left} .flag.bad{background:var(--bad-l)} .flag u{margin-left:auto;text-underline-offset:3px;white-space:nowrap}
+.parts{list-style:none;margin:16px 0 0;padding:0} .parts button{display:grid;grid-template-columns:10px 1fr auto 9px;gap:3px 12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line-2);background:none;padding:12px 0;text-align:left} .parts button:hover b{color:var(--link)} .parts i{width:10px;height:10px;border-radius:50%} .parts b{font-weight:600;font-size:16px} .parts strong{font-weight:600;font-size:16px;text-align:right} .parts span{grid-column:2/4;color:var(--muted);font-size:14.5px;line-height:1.35} .parts svg{grid-column:4;grid-row:1;color:var(--faint)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.dot.cold{background:#4B8DFF}.dot.air{background:#A9DDE6}.dot.heat{background:#FF7A33} .parts .dot.air{background:#5DB3C4}
+.easyacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px} .easyacts .btn{border-radius:999px;min-height:50px;padding:0 22px;font-size:16px}
+.eng{border-top:1px solid var(--line);padding-top:6px} .eng>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:16px 2px;font-weight:600;font-size:19px} .eng>summary::-webkit-details-marker{display:none} .eng>summary span{display:block;font-weight:400;font-size:15px;color:var(--muted)} .eng>summary::after{content:"";width:10px;height:10px;margin-left:auto;margin-right:6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .4s var(--spring)} .eng[open]>summary::after{transform:rotate(225deg)}
+.eng .totower{display:none}
+@media(max-width:900px){.easy{grid-template-columns:minmax(0,1fr)}.easy .card,.easy .viz{padding:18px 16px}}
+/* ---------- look inside: the tower fills the window, and the buttons float on it ---------- */
+#tool-viz3d.active{position:fixed;inset:0;z-index:100;background:#15171B}
+body[data-tool=viz3d]{overflow:hidden}
+.glwrap{--hot:#FF9A4D;position:absolute;inset:0;background:#1B1D24 url(tower/out-l.webp) 50% 42%/cover;overflow:hidden;color:#F8F6F2;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:var(--font)}
+@media (orientation:portrait){.glwrap{background-image:url(tower/out-p.webp)}}
+.glwrap canvas{position:absolute;inset:0;width:100%;height:100%;outline:0;cursor:grab;touch-action:none;opacity:0;transition:opacity .7s} .glwrap canvas.in{opacity:1} .glwrap canvas:active{cursor:grabbing}
 .glwrap canvas:focus-visible{box-shadow:inset 0 0 0 2px #FF9A4D}
-.glwrap.full{position:fixed;inset:0;z-index:90;height:100dvh;border-radius:0}
-.glfullpage,.glfullpage body{overflow:hidden}
-.glwrap:not(.live)>:not(.glfallback){display:none}
-.glfallback{position:absolute;inset:auto 0 0;display:block;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(12,13,16,.86));color:#fff;text-align:left}.glfallback[hidden]{display:none}.glfallback p{margin:0;max-width:46ch}
-.glgo{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;gap:2px;padding:10px 12px 26px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(rgba(12,13,16,.62),transparent)}.glgo::-webkit-scrollbar{display:none}
-.glgo button,.glbtns button{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#F1EFEB;font:500 15px/1 inherit;font-family:inherit;white-space:nowrap}
-.glgo button:hover,.glbtns button:hover{background:rgba(255,255,255,.14)}
-.glgo button[aria-pressed=true]{box-shadow:inset 0 -2px #FF9A4D;border-radius:8px 8px 0 0}
-.glbtns{position:absolute;z-index:4;right:12px;top:62px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
-.glbtns button{background:rgba(18,19,23,.66);backdrop-filter:blur(8px)}
-.glbtns button[aria-pressed=true]{background:#FF9A4D;color:#1A1206}
-.glwrap button:focus-visible{outline:2px solid #FF9A4D;outline-offset:2px}
-.glwhere{position:absolute;z-index:3;left:16px;top:64px;margin:0;font-size:15px;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.7);pointer-events:none}
+.glpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glwrap button{font-family:inherit;cursor:pointer}
+.glwrap:not(.live)>:is(.gltags,.gltop,.glhint,.glwhere,.glstick,.gllift,.glfree){display:none}
+.glfallback{position:absolute;z-index:2;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:16px;width:min(88%,380px);text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.9);font-size:17px}.glfallback[hidden],.touring .glfallback{display:none}.glfallback p{margin:0}
+.glfallback .cta{text-shadow:none}
+/* the three ways to look */
+.gltop{position:absolute;z-index:5;left:0;right:0;top:max(12px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 12px;pointer-events:none;transition:opacity .3s,transform .6s var(--spring)} .gltop>*{pointer-events:auto}
+.glseg{display:grid;grid-template-columns:repeat(3,1fr);flex:1;max-width:330px;padding:4px;border-radius:999px} .glseg button{position:relative;z-index:1;min-height:44px;padding:0 16px;border:0;background:none;color:var(--g-dim);font-weight:500;font-size:16px;border-radius:999px;transition:color .2s} .glseg button[aria-pressed=true]{color:var(--g-ink);font-weight:600}
+.round{width:52px;height:52px;border:0;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .5s var(--spring)}
+.glgo{flex-basis:100%;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px}.glgo::-webkit-scrollbar{display:none}
+.glgo button{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(18,20,25,.58);color:var(--g-ink);font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,color .2s} .glgo button:hover{background:rgba(50,54,62,.72)} .glgo button[aria-pressed=true]{background:#F8F6F2;color:#17191D;font-weight:600}
+.glhint,.glwhere{position:absolute;z-index:3;margin:0;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.9);transition:opacity .5s}
+.glhint{left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:78%;text-align:center;font-size:15px;line-height:1.4}.glhint.gone,.picked .glhint{opacity:0}.glhint span{display:none}.glhint[data-w=turn] .a,.glhint[data-w=move] .k{display:inline}
+.glwhere{display:none;left:0;right:0;text-align:center;top:calc(126px + env(safe-area-inset-top));font-size:14px;font-variant-numeric:tabular-nums}.walk .glwhere{display:block}
 .gltags{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.gltag{position:absolute;left:0;top:0;pointer-events:auto;min-height:32px;padding:5px 11px;border:0;border-radius:8px;background:rgba(18,19,23,.74);color:#F1EFEB;font:500 14px/1.3 inherit;font-family:inherit;white-space:nowrap;box-shadow:inset 2px 0 #FF9A4D}
+.gltag{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:5px 13px;border:0;border-radius:999px;background:rgba(18,20,25,.74);color:#F8F6F2;font-weight:500;font-size:14px;line-height:1.3;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .gltag b{font-weight:600;font-variant-numeric:tabular-nums}
-.glhint{position:absolute;z-index:3;left:50%;bottom:20px;right:auto;transform:translateX(-50%);margin:0;width:max-content;max-width:min(88%,46ch);text-align:center;color:#fff;font-size:15px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.8);transition:opacity .5s;pointer-events:none}.glhint.gone{opacity:0}.glhint .t{display:none}
-.glpick{position:absolute;z-index:4;left:16px;bottom:16px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;max-width:min(560px,calc(100% - 120px));padding:10px 12px 10px 16px;border-radius:12px;background:rgba(18,19,23,.80);backdrop-filter:blur(10px);font-size:15px}.glpick[hidden]{display:none}
-.glpick b{font-weight:600}.glpick span{font-variant-numeric:tabular-nums}.glpick button{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#FF9A4D;color:#1A1206;font:600 14px/1 inherit;font-family:inherit}
-.glstick,.gllift{position:absolute;z-index:4;touch-action:none;-webkit-touch-callout:none}
-.glstick{display:none;left:18px;bottom:18px;width:112px;height:112px;border-radius:50%;background:rgba(18,19,23,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}
-.glstick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(255,255,255,.88)}
-.gllift{right:14px;bottom:18px;display:flex;flex-direction:column;gap:8px}
-.gllift button{width:50px;height:50px;border:0;border-radius:50%;background:rgba(18,19,23,.60);color:#fff;font:500 21px/1 inherit;font-family:inherit;touch-action:none}
-.glcaption{margin:12px 2px 0}.glnums{margin:2px 2px 16px;color:var(--muted);font-size:14px}
+/* one part, in plain words */
+.glpick{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:430px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;padding:18px 18px 16px 20px;border-radius:28px;animation:up .55s var(--spring)}.glpick[hidden]{display:none}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.gp b{display:block;font-weight:600;font-size:19px;letter-spacing:-.01em}.gp p{margin:3px 0 0;color:var(--g-dim);font-size:15.5px;line-height:1.38}.glpick strong{grid-column:1/-1;font-weight:600;font-size:21px;font-variant-numeric:tabular-nums}
+.gp-x,#tourX,#tourHold{display:grid;place-items:center;width:44px;height:44px;margin:-9px -9px 0 0;border:0;border-radius:50%;background:none;color:var(--g-dim);grid-column:2;grid-row:1}.gp-x:hover,#tourX:hover,#tourHold:hover{color:#fff;background:var(--g-fill)}
+.gp-go{grid-column:1/-1;min-height:46px;margin-top:4px;border:0;border-radius:999px;background:var(--g-fill);color:var(--g-ink);font-weight:600;font-size:15.5px}.gp-go:hover{background:rgba(255,255,255,.26)}
+/* walking */
+.glstick,.gllift,.glfree{position:absolute;z-index:4;touch-action:none;-webkit-touch-callout:none;transition:opacity .3s,transform .5s var(--spring)}
+.glstick{display:none;left:18px;bottom:calc(96px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;background:rgba(18,20,25,.40);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}
+.glstick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:rgba(255,255,255,.88)}
+.gllift{display:none;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));flex-direction:column;gap:10px}.walk .gllift{display:flex}
+.gllift button{width:52px;height:52px;border:0;border-radius:50%;font-weight:500;font-size:21px;touch-action:none}
+.glfree{right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 116px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 13px;border:0;border-radius:999px;font-weight:500;font-size:15px}[data-m=in] .glfree{display:none!important}
+.picked .glstick,.picked .gllift{opacity:0;pointer-events:none}
+@media (pointer:coarse),(max-width:760px){.walk .glstick{display:block}.glhint[data-w=move]{bottom:calc(224px + env(safe-area-inset-bottom))}.glhint[data-w=move] .k{display:none}.glhint[data-w=move] .t{display:inline}}
+@media (min-width:900px){.gltop{top:auto;bottom:22px;flex-direction:column-reverse;align-items:center;flex-wrap:nowrap}.glseg{flex:none;width:340px}.gltop .round{position:fixed;right:20px;top:12px;width:46px;height:46px}.glgo{flex-basis:auto;padding-bottom:0}.glhint{bottom:134px}.glpick{left:auto;right:22px;bottom:22px;width:380px;margin:0}.glfree{right:auto;left:22px;top:auto;bottom:24px}.glwhere{top:74px}.walk .gllift{bottom:24px;right:22px;flex-direction:row}.picked .gllift{opacity:0}.glstick{left:22px;bottom:84px}}
+/* ---------- the tour ---------- */
+.touring .gltop,.touring .glfree,.touring .glstick,.touring .gllift,.touring .glhint,.touring .glwhere,.touring .glpick{opacity:0;visibility:hidden;pointer-events:none}
+.tour{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:14px 18px 16px 20px;border-radius:32px;animation:up .6s var(--spring)}.tour[hidden]{display:none}
+.tr-top{display:flex;align-items:center;gap:14px}.tr-dots{display:flex;gap:5px;flex:1}.tr-dots i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.26);overflow:hidden;position:relative}.tr-dots i::after{content:"";position:absolute;inset:0;border-radius:4px;background:#F8F6F2;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease-out}.tr-dots i.on::after{transform:none}
+#tourX{margin:-4px -9px -4px 0}#tourHold{margin:-4px -14px -4px 0}#tourHold .pl,#tour.held #tourHold .pa{display:none}#tour.held #tourHold .pl{display:block}.tr-dots i.now::after{transform:scaleX(var(--f,0));transition:none}
+.tour h3{margin:6px 0 0;font-weight:600;font-size:23px;line-height:1.16;letter-spacing:-.018em}.tour p{margin:7px 0 0;font-size:17px;line-height:1.42;color:rgba(248,246,242,.9)}.tour .tr-n{margin-top:10px;font-size:16px;color:var(--g-dim)}.tr-n b{display:inline-block;margin-right:7px;font-weight:600;font-size:21px;letter-spacing:-.01em;color:#FFB27A;font-variant-numeric:tabular-nums}.tr-n:empty{display:none}
+#tourBody.in>*{animation:rise .45s var(--spring) both}#tourBody.in>:nth-child(2){animation-delay:.05s}#tourBody.in>:nth-child(3){animation-delay:.1s}
+.tr-acts{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px}.tr-acts .quiet[hidden]+.cta{grid-column:1/-1}
+@media (min-width:900px){.tour{left:36px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:400px;padding:20px 24px 24px;animation-name:side}.tour h3{font-size:28px;margin-top:12px}.tr-acts{margin-top:22px}}
+@keyframes side{from{opacity:0;transform:translate(-24px,-50%)}}
+@media (max-height:520px) and (min-width:600px){.tour{left:auto;right:12px;top:auto;transform:none;width:360px;bottom:12px;padding:10px 16px 12px}.tour h3{font-size:19px}.tour p{font-size:15px}.tr-acts{margin-top:10px}.tr-acts button{min-height:44px}}
+/* ---------- the rest of the controls, for engineers ---------- */
+.glsheet{position:absolute;z-index:20;left:0;right:0;bottom:0;max-height:82%;overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -12px 50px rgba(0,0,0,.5);animation:up .5s var(--spring)}.glsheet[hidden]{display:none}
+.sh-h{position:sticky;top:-14px;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:-14px -16px 0;padding:14px 16px 10px;background:var(--bg)}.sh-h h3{font-size:21px;font-weight:600}.sh-h .btn{border-radius:999px}
+.glcaption{margin:0 0 2px}.glnums{margin:2px 0 14px;color:var(--muted);font-size:14px}
 #bimLevel{margin-top:10px}#bimLevel[hidden]{display:none}
-@media (pointer:coarse),(max-width:760px){.glstick{display:block}.glhint{bottom:150px}.glhint .t{display:inline}.glhint .k{display:none}.glpick{left:12px;right:12px;bottom:146px;max-width:none;justify-content:space-between}}
-@media (max-width:760px){.glwrap{height:76vh;margin-inline:-16px;border-radius:0}.glgo{padding-inline:8px}.glbtns{right:8px}.glwhere{left:14px}}
-@media (pointer:coarse) and (max-height:480px){.glwrap.full .glpick{left:150px;right:80px;bottom:14px}}
+@media (min-width:900px){.glsheet{left:auto;right:14px;top:70px;bottom:14px;width:420px;max-height:none;border-radius:26px}.glsheet .ctl{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.glpick,.tour,.glsheet,#tourBody.in>*,.gltop{animation:none;transition:none}}
 .bin .bmore{margin:22px 0 2px} .bin details.method{margin:10px 0 0} .bin .method-body{padding-top:0} .bin .method-body .field:first-child{border-top:0}
 .bsys h3{font-size:16px;font-weight:600;margin:18px 0 8px} .bsys .results{margin-bottom:0} .bsys .stat{display:flex;flex-direction:column;align-items:flex-start} .bsys .stat .linkbtn{margin-top:auto;padding-top:8px;text-align:left;font-size:14px}
 #tool-bld .acts>.acts{margin:0;display:contents} #tool-bld .totower{margin:18px 0}
@@ -508,12 +598,18 @@ body.in-tower{overflow:hidden}
   </div>
   <div class="tw-shade"></div>
   <div id="twTags"></div>
-  <header class="tw-top"><b>MEP Suits</b><button class="tw-all" id="twAll" type="button">All calculators</button></header>
-  <nav class="tw-nav" id="twNav" aria-label="Stops in the tower"></nav>
-  <div class="tw-panel tw-list" data-s="out"><h2>Fly to a system</h2><p class="tw-what">Each one shows the size your building needs.</p><div id="twList"></div><div class="tw-two"><button type="button" class="tw-row tw-live" id="twBld">Enter your building</button><button type="button" class="tw-row tw-live" id="twLive">Move round it in 3D</button></div></div>
+  <header class="tw-top"><b>MEP Suits</b></header>
+  <nav class="tw-nav glass" id="twNav" aria-label="Stops in the tower"></nav>
+  <div class="tw-panel tw-hello" data-s="out"><h2>See how a building stays cool</h2><p>Look through the walls of this 44 floor tower, then find out what your own building needs.</p><div class="tw-two"><button type="button" class="cta" data-tour>Start the tour</button><button type="button" class="quiet glass" data-look>Look inside</button></div></div>
   <div id="twPanels"></div>
   <p class="tw-wait" id="twWait" role="status"></p>
 </section>
+<nav id="tabs" class="glass" aria-label="Main"><i class="glider"></i>
+  <button type="button" data-t="tower"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 20V4.5Q11 1 15 4.5V20M4 20h14M10 8h2M10 12h2M10 16h2"/></svg>Tower</button>
+  <button type="button" data-t="viz3d"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 11q9-12 18 0-9 12-18 0Z"/><circle cx="11" cy="11" r="2.8"/></svg>Look inside</button>
+  <button type="button" data-t="bld"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 20V9l8-6 8 6v11ZM8.5 20v-6h5v6"/></svg>My building</button>
+  <button type="button" data-t="home"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2.5" width="14" height="17" rx="3"/><path d="M8 7h6M8 11.5h.01M11 11.5h.01M14 11.5h.01M8 15.5h.01M11 15.5h.01M14 15.5h.01"/></svg>Calculators</button>
+</nav>
 
 <div class="shell">
 <aside class="rail" id="rail">
@@ -551,6 +647,7 @@ body.in-tower{overflow:hidden}
 <div class="page">
 <header class="topbar">
   <button class="icon" id="menuBtn" type="button" aria-label="Open the tool list" aria-expanded="false" aria-controls="rail"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="backbtn" id="calcBack" type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Calculators</button>
   <button class="projbtn" type="button" data-go="qa"><b id="projName">Untitled project</b><span id="projState" role="status">Not saved yet</span></button>
   <button class="icon" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 3a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </header>
@@ -559,9 +656,8 @@ body.in-tower{overflow:hidden}
 
 <!-- ============ OVERVIEW ============ -->
 <section class="tool active" id="tool-home">
-  <div class="home-h"><h2>Size it like you&rsquo;ll be the one running it.</h2><p id="homeNote">The numbers below are an example. Open any part of the system and enter your own.</p></div>
-  <button class="totower" type="button" data-tower><span>Back to the tower</span></button>
-  <div class="card" style="padding:4px 0 4px"><table class="tidx"><tbody id="homeCards"></tbody></table></div>
+  <div class="home-h"><h2>What do you want to work out?</h2><p id="homeNote">The numbers below are an example. Open any part of the system and enter your own.</p></div>
+  <div class="qs" id="homeCards"></div>
   <details class="method"><summary>Standards &amp; method</summary><div class="method-body">
       <div class="tablewrap"><table class="data words"><tbody>
       <tr><td>Ventilation</td><td>ASHRAE 62.1 Ventilation Rate Procedure, Tables 6.1 and 6.2</td></tr>
@@ -577,7 +673,7 @@ body.in-tower{overflow:hidden}
 
 <!-- ============ PROJECT AND CALCULATION RECORD ============ -->
 <section class="tool" id="tool-qa">
-  <div class="toolhead"><div><h2>Project &amp; record</h2><p>Your paper trail for a design review: inputs, formulas, working and results for every calculation you add.</p></div>
+  <div class="toolhead"><div><h2>Project &amp; record</h2><p class="plain">Keep your work, and print it with every input, formula and result.</p><p class="tech">Your paper trail for a design review: inputs, formulas, working and results for every calculation you add.</p></div>
     <div class="stat hero"><div class="k">Calculations in this record</div><div class="v" id="recCount">0</div><div class="sub" id="recSub"></div></div></div>
   <div class="cols">
     <div>
@@ -608,11 +704,19 @@ body.in-tower{overflow:hidden}
 
 <!-- ============ WHOLE BUILDING ============ -->
 <section class="tool" id="tool-bld">
-  <div class="toolhead"><div><h2>Whole Building</h2><p>Enter the building once and get a first size for every cooling and air system in it.</p></div><div class="stat hero"><div class="k">Cooling plant, design-stage estimate</div><div class="v" id="bTot">—</div><div class="sub" id="bTotS"></div></div></div>
+  <div class="toolhead"><div><h2>My building</h2><p class="plain">Describe it in four answers, and see what it takes to keep it cool.</p></div><div class="stat hero"><div class="k">Cooling plant, design-stage estimate</div><div class="v" id="bTot">—</div><div class="sub" id="bTotS"></div></div></div>
+  <div class="easy">
+    <div class="card bin" id="bEasy"><h3>Your building</h3><div class="field"><label for="bCity">Where is it?</label><select id="bCity"><option value="0">Jakarta</option><option value="1">Surabaya</option><option value="2">Denpasar</option><option value="3">Singapore</option><option value="4">Kuala Lumpur</option><option value="5">Manila</option><option value="6">Bangkok</option><option value="7">Ho Chi Minh City</option><option value="8">Another place, enter the weather</option></select><div class="hint">Sets the sun, the weather and the facade check.</div></div><div class="field"><label for="bFl">How many floors? <span class="unit">floors</span></label><input type="number" id="bFl" value="36" step="1"><div class="hint">Example, like the tower: 36 office floors.</div></div><div class="field"><label for="bA">How big is each floor? <span class="unit">m²</span></label><input type="number" id="bA" value="1660" step="10"><div class="hint">Example. Inside the outer walls, core included.</div></div>
+      <div class="glq"><div id="bGlL">How much of the outside wall is glass?</div><div class="seg" id="bGl" role="group" aria-labelledby="bGlL"><button type="button" data-v="25">A little</button><button type="button" data-v="50">About half</button><button type="button" data-v="75">Mostly glass</button></div></div></div>
+    <div class="viz" aria-live="polite"><p class="say" id="bSay"></p><p class="saynote" id="bSayN"></p><button type="button" class="flag" id="bFlag" hidden></button>
+      <ul class="parts" id="bLines"></ul>
+      <div class="easyacts"><button class="btn" type="button" id="bSee">See it in the tower</button><button class="btn sec" id="bPdf" type="button">Download the report</button></div></div>
+  </div>
+  <details class="eng" id="bEng"><summary><div>For engineers<span>Every input with its source, all sizes, checks and working</span></div></summary>
   <div class="grid">
-    <div class="card bin"><h3>The building</h3><div class="field"><label for="bCity">City</label><select id="bCity"><option value="0">Jakarta</option><option value="1">Surabaya</option><option value="2">Denpasar</option><option value="3">Singapore</option><option value="4">Kuala Lumpur</option><option value="5">Manila</option><option value="6">Bangkok</option><option value="7">Ho Chi Minh City</option><option value="8">Another place, enter the weather</option></select><div class="hint">Sets the sun, the design day and the facade check.</div></div><div class="field"><label for="bFl">Office floors <span class="unit">floors</span></label><input type="number" id="bFl" value="36" step="1"><div class="hint">Example, like the tower: 36 office floors.</div></div><div class="field"><label for="bA">Floor area, each floor <span class="unit">m²</span></label><input type="number" id="bA" value="1660" step="10"><div class="hint">Example. Inside the outer walls, core included.</div></div><div class="field"><label for="bPpl">Space for each person <span class="unit">m²</span></label><input type="number" id="bPpl" value="12" step="0.5"><div class="hint">Assumed. Dense offices use 8 to 10, ASHRAE 62.1 starts at 20.</div></div><div class="field"><label for="bWWR">Glass share of the outside wall <span class="unit">%</span></label><input type="number" id="bWWR" value="50" step="1"><div class="hint">Example. Measure it from the facade drawing.</div></div><div class="field"><label for="bSH">Glass SHGC</label><input type="number" id="bSH" value="0.3" step="0.01"><div class="hint">Assumed, for a solar control double glazed unit. Take it from the glass data sheet.</div></div><h3 class="bmore">The other 55 numbers</h3><p class="hint">Each one says where it comes from. Anything marked assumed is a starting point, so replace it as the design firms up.</p><details class="method"><summary>Shape of the building</summary><div class="method-body"><div class="field"><label for="bNet">Share with air conditioning <span class="unit">%</span></label><input type="number" id="bNet" value="80" step="1"><div class="hint">Assumed. The rest is core, stairs, shafts and toilets.</div></div><div class="field"><label for="bH">Floor to floor height <span class="unit">m</span></label><input type="number" id="bH" value="4.2" step="0.05"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bCl">Ceiling height <span class="unit">m</span></label><input type="number" id="bCl" value="2.8" step="0.1"><div class="hint">Assumed. Sets the air volume for leakage.</div></div><div class="field"><label for="bAR">Length divided by width</label><input type="number" id="bAR" value="1.0" step="0.1"><div class="hint">Example. 1 is a square plan.</div></div><div class="field"><label for="bFace">Long sides face</label><select id="bFace"><option value="0">North and south</option><option value="1">North-east and south-west</option><option value="2">East and west</option><option value="3">South-east and north-west</option></select><div class="hint">Example.</div></div></div></details><details class="method"><summary>Weather and room</summary><div class="method-body"><div class="field"><label for="bLat">Latitude, south is negative <span class="unit">°</span></label><input type="number" id="bLat" value="-6.13" step="0.01"><div class="hint">City position. Sets the path of the sun.</div></div><div class="field"><label for="bOT">Outdoor dry bulb <span class="unit">°C</span></label><input type="number" id="bOT" value="34" step="0.1"><div class="hint">ASHRAE 2021 Fundamentals, 0.4 % cooling day, for the city above.</div></div><div class="field"><label for="bWB">Wet bulb at the same hour <span class="unit">°C</span></label><input type="number" id="bWB" value="25.4" step="0.1"><div class="hint">ASHRAE 2021 Fundamentals, 0.4 % cooling day, for the city above.</div></div><div class="field"><label for="bDR">Day to night swing <span class="unit">K</span></label><input type="number" id="bDR" value="8" step="0.5"><div class="hint">Assumed. Check it against a local weather file.</div></div><div class="field"><label for="bPW">Highest wet bulb, for the cooling towers <span class="unit">°C</span></label><input type="number" id="bPW" value="28" step="0.1"><div class="hint">Assumed. Take the 0.4 % evaporation wet bulb from the weather data.</div></div><div class="field"><label for="bHum">Size the plant for</label><select id="bHum"><option value="0">The hottest hour</option><option value="1">The hottest hour, with the most humid fresh air</option></select><div class="hint">The second is on the high side, because the two rarely meet.</div></div><div class="field"><label for="bIT">Room temperature <span class="unit">°C</span></label><input type="number" id="bIT" value="25" step="0.5"><div class="hint">SNI 03-6572-2001: 25 ± 1 °C.</div></div><div class="field"><label for="bRH">Room humidity <span class="unit">% RH</span></label><input type="number" id="bRH" value="55" step="1"><div class="hint">SNI 03-6572-2001: 55 ± 10 %.</div></div></div></details><details class="method"><summary>Glass, walls and roof</summary><div class="method-body"><div class="field"><label for="bSd">Sun let past blinds and fins <span class="unit">%</span></label><input type="number" id="bSd" value="85" step="1"><div class="hint">Assumed. 100 means no shading at all.</div></div><div class="field"><label for="bUg">Glass U-value <span class="unit">W/m²K</span></label><input type="number" id="bUg" value="1.8" step="0.1"><div class="hint">Assumed, for a double glazed unit in a metal frame.</div></div><div class="field"><label for="bUw">Wall U-value <span class="unit">W/m²K</span></label><input type="number" id="bUw" value="0.6" step="0.05"><div class="hint">Assumed, for an insulated spandrel.</div></div><div class="field"><label for="bUr">Roof U-value <span class="unit">W/m²K</span></label><input type="number" id="bUr" value="0.4" step="0.05"><div class="hint">Assumed, for an insulated concrete roof.</div></div><div class="field"><label for="bAb">Sun absorbed by walls and roof <span class="unit">%</span></label><input type="number" id="bAb" value="60" step="5"><div class="hint">Assumed, for a mid tone finish.</div></div><div class="field"><label for="bInf">Air leakage <span class="unit">changes/h</span></label><input type="number" id="bInf" value="0.1" step="0.05"><div class="hint">Assumed, for a building kept slightly above outdoor pressure.</div></div></div></details><details class="method"><summary>People, lights and equipment</summary><div class="method-body"><div class="field"><label for="bPs">Sensible heat, each person <span class="unit">W</span></label><input type="number" id="bPs" value="75" step="1"><div class="hint">ASHRAE Fundamentals, moderately active office work.</div></div><div class="field"><label for="bPl">Latent heat, each person <span class="unit">W</span></label><input type="number" id="bPl" value="55" step="1"><div class="hint">ASHRAE Fundamentals, moderately active office work.</div></div><div class="field"><label for="bLt">Lighting <span class="unit">W/m²</span></label><input type="number" id="bLt" value="8" step="0.5"><div class="hint">Assumed. Use the lighting design when there is one.</div></div><div class="field"><label for="bEq">Equipment <span class="unit">W/m²</span></label><input type="number" id="bEq" value="15" step="1"><div class="hint">CIBSE TM37, general office.</div></div><div class="field"><label for="bUse">People in at the same time <span class="unit">%</span></label><input type="number" id="bUse" value="90" step="1"><div class="hint">Assumed, for the plant only. Each floor is sized for everyone.</div></div><div class="field"><label for="bOn">Lights and equipment on together <span class="unit">%</span></label><input type="number" id="bOn" value="90" step="1"><div class="hint">Assumed, for the plant only. Each floor is sized for all of it.</div></div></div></details><details class="method"><summary>Fresh air and supply air</summary><div class="method-body"><div class="field"><label for="bRp">Fresh air, each person <span class="unit">L/s</span></label><input type="number" id="bRp" value="2.5" step="0.1"><div class="hint">ASHRAE 62.1 Table 6.1, office space.</div></div><div class="field"><label for="bRa">Fresh air for the floor area <span class="unit">L/s·m²</span></label><input type="number" id="bRa" value="0.3" step="0.05"><div class="hint">ASHRAE 62.1 Table 6.1, office space.</div></div><div class="field"><label for="bEv">System ventilation efficiency</label><input type="number" id="bEv" value="1" step="0.05"><div class="hint">Assumed. 1 when a separate fresh air system feeds every floor. Lower for recirculating systems.</div></div><div class="field"><label for="bER">Energy recovered from exhaust air <span class="unit">%</span></label><input type="number" id="bER" value="0" step="5"><div class="hint">Example. 0 means no recovery wheel.</div></div><div class="field"><label for="bTs">Supply air temperature <span class="unit">°C</span></label><input type="number" id="bTs" value="14" step="0.5"><div class="hint">Assumed, at the room.</div></div><div class="field"><label for="bMn">Main ducts on each floor <span class="unit">ducts</span></label><input type="number" id="bMn" value="4" step="1"><div class="hint">Example. Each carries an equal share.</div></div><div class="field"><label for="bDf">Duct friction limit <span class="unit">Pa/m</span></label><input type="number" id="bDf" value="0.8" step="0.1"><div class="hint">Assumed. Common practice is about 1 Pa/m or less.</div></div><div class="field"><label for="bDv">Duct velocity limit <span class="unit">m/s</span></label><input type="number" id="bDv" value="7.5" step="0.5"><div class="hint">Assumed, for a main duct above an office ceiling.</div></div><div class="field"><label for="bDl">Length of each main duct <span class="unit">m</span></label><input type="number" id="bDl" value="30" step="1"><div class="hint">Assumed, from the riser to the far end of the floor.</div></div><div class="field"><label for="bDk">Fittings on each main duct, sum of ζ</label><input type="number" id="bDk" value="3.5" step="0.5"><div class="hint">Assumed: a few bends, a damper and the take-offs.</div></div><div class="field"><label for="bFp">Floor fan pressure <span class="unit">Pa</span></label><input type="number" id="bFp" value="500" step="50"><div class="hint">Assumed, total. Replace it with the Run Builder result.</div></div><div class="field"><label for="bOp">Fresh air fan pressure <span class="unit">Pa</span></label><input type="number" id="bOp" value="900" step="50"><div class="hint">Assumed, total, with filters and the long riser.</div></div><div class="field"><label for="bFe">Fan efficiency, motor included <span class="unit">%</span></label><input type="number" id="bFe" value="60" step="1"><div class="hint">Assumed.</div></div></div></details><details class="method"><summary>Plant, pipes and pumps</summary><div class="method-body"><div class="field"><label for="bMs">Margin on sensible load <span class="unit">%</span></label><input type="number" id="bMs" value="5" step="1"><div class="hint">Kept low because this method already runs high. Abu Dhabi cooling load guide allows up to 10 %.</div></div><div class="field"><label for="bMl">Margin on latent load <span class="unit">%</span></label><input type="number" id="bMl" value="5" step="1"><div class="hint">Abu Dhabi cooling load guide allows up to 5 %. Applied once, never again further on.</div></div><div class="field"><label for="bCh">Chillers running at the peak</label><input type="number" id="bCh" value="3" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bSb">Spare chillers</label><input type="number" id="bSb" value="1" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bCop">Chiller COP at full load</label><input type="number" id="bCop" value="6.05" step="0.05"><div class="hint">SNI 6390:2011 minimum for a water cooled centrifugal chiller above 300 TR.</div></div><div class="field"><label for="bCs">Chilled water leaving <span class="unit">°C</span></label><input type="number" id="bCs" value="6" step="0.5"><div class="hint">Same as Water and Coil Loads.</div></div><div class="field"><label for="bCr">Chilled water returning <span class="unit">°C</span></label><input type="number" id="bCr" value="12" step="0.5"><div class="hint">Same as Water and Coil Loads.</div></div><div class="field"><label for="bTo">Condenser water from the towers <span class="unit">°C</span></label><input type="number" id="bTo" value="32" step="0.5"><div class="hint">Assumed, 4 K above the highest wet bulb.</div></div><div class="field"><label for="bTi">Condenser water to the towers <span class="unit">°C</span></label><input type="number" id="bTi" value="37" step="0.5"><div class="hint">Assumed.</div></div><div class="field"><label for="bCe">Cooling tower cells</label><input type="number" id="bCe" value="8" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bPf">Pipe friction limit <span class="unit">Pa/m</span></label><input type="number" id="bPf" value="250" step="10"><div class="hint">Assumed, inside the 100 to 350 Pa/m band in Pipe Hydraulics.</div></div><div class="field"><label for="bPv">Pipe velocity limit <span class="unit">m/s</span></label><input type="number" id="bPv" value="2.4" step="0.1"><div class="hint">Assumed, same band as Pipe Hydraulics.</div></div><div class="field"><label for="bRun">Level pipe run, one way <span class="unit">m</span></label><input type="number" id="bRun" value="60" step="5"><div class="hint">Assumed. The height is added for you.</div></div><div class="field"><label for="bFt">Added for fittings <span class="unit">%</span></label><input type="number" id="bFt" value="50" step="5"><div class="hint">Assumed, on top of straight pipe friction.</div></div><div class="field"><label for="bCx">Chilled water equipment loss <span class="unit">kPa</span></label><input type="number" id="bCx" value="150" step="5"><div class="hint">Assumed: chiller, coil, strainer and valves.</div></div><div class="field"><label for="bWx">Condenser water equipment loss <span class="unit">kPa</span></label><input type="number" id="bWx" value="150" step="5"><div class="hint">Assumed: condenser, strainer, valves and the lift at the tower.</div></div><div class="field"><label for="bPe">Pump efficiency, motor included <span class="unit">%</span></label><input type="number" id="bPe" value="72" step="1"><div class="hint">Assumed.</div></div></div></details></div>
+    <div class="card bin"><h3>People and glass</h3><div class="field"><label for="bPpl">Space for each person <span class="unit">m²</span></label><input type="number" id="bPpl" value="12" step="0.5"><div class="hint">Assumed. Dense offices use 8 to 10, ASHRAE 62.1 starts at 20.</div></div><div class="field"><label for="bWWR">Glass share of the outside wall <span class="unit">%</span></label><input type="number" id="bWWR" value="50" step="1"><div class="hint">Example. Measure it from the facade drawing.</div></div><div class="field"><label for="bSH">Glass SHGC</label><input type="number" id="bSH" value="0.3" step="0.01"><div class="hint">Assumed, for a solar control double glazed unit. Take it from the glass data sheet.</div></div><h3 class="bmore">The other 55 numbers</h3><p class="hint">Each one says where it comes from. Anything marked assumed is a starting point, so replace it as the design firms up.</p><details class="method"><summary>Shape of the building</summary><div class="method-body"><div class="field"><label for="bNet">Share with air conditioning <span class="unit">%</span></label><input type="number" id="bNet" value="80" step="1"><div class="hint">Assumed. The rest is core, stairs, shafts and toilets.</div></div><div class="field"><label for="bH">Floor to floor height <span class="unit">m</span></label><input type="number" id="bH" value="4.2" step="0.05"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bCl">Ceiling height <span class="unit">m</span></label><input type="number" id="bCl" value="2.8" step="0.1"><div class="hint">Assumed. Sets the air volume for leakage.</div></div><div class="field"><label for="bAR">Length divided by width</label><input type="number" id="bAR" value="1.0" step="0.1"><div class="hint">Example. 1 is a square plan.</div></div><div class="field"><label for="bFace">Long sides face</label><select id="bFace"><option value="0">North and south</option><option value="1">North-east and south-west</option><option value="2">East and west</option><option value="3">South-east and north-west</option></select><div class="hint">Example.</div></div></div></details><details class="method"><summary>Weather and room</summary><div class="method-body"><div class="field"><label for="bLat">Latitude, south is negative <span class="unit">°</span></label><input type="number" id="bLat" value="-6.13" step="0.01"><div class="hint">City position. Sets the path of the sun.</div></div><div class="field"><label for="bOT">Outdoor dry bulb <span class="unit">°C</span></label><input type="number" id="bOT" value="34" step="0.1"><div class="hint">ASHRAE 2021 Fundamentals, 0.4 % cooling day, for the city above.</div></div><div class="field"><label for="bWB">Wet bulb at the same hour <span class="unit">°C</span></label><input type="number" id="bWB" value="25.4" step="0.1"><div class="hint">ASHRAE 2021 Fundamentals, 0.4 % cooling day, for the city above.</div></div><div class="field"><label for="bDR">Day to night swing <span class="unit">K</span></label><input type="number" id="bDR" value="8" step="0.5"><div class="hint">Assumed. Check it against a local weather file.</div></div><div class="field"><label for="bPW">Highest wet bulb, for the cooling towers <span class="unit">°C</span></label><input type="number" id="bPW" value="28" step="0.1"><div class="hint">Assumed. Take the 0.4 % evaporation wet bulb from the weather data.</div></div><div class="field"><label for="bHum">Size the plant for</label><select id="bHum"><option value="0">The hottest hour</option><option value="1">The hottest hour, with the most humid fresh air</option></select><div class="hint">The second is on the high side, because the two rarely meet.</div></div><div class="field"><label for="bIT">Room temperature <span class="unit">°C</span></label><input type="number" id="bIT" value="25" step="0.5"><div class="hint">SNI 03-6572-2001: 25 ± 1 °C.</div></div><div class="field"><label for="bRH">Room humidity <span class="unit">% RH</span></label><input type="number" id="bRH" value="55" step="1"><div class="hint">SNI 03-6572-2001: 55 ± 10 %.</div></div></div></details><details class="method"><summary>Glass, walls and roof</summary><div class="method-body"><div class="field"><label for="bSd">Sun let past blinds and fins <span class="unit">%</span></label><input type="number" id="bSd" value="85" step="1"><div class="hint">Assumed. 100 means no shading at all.</div></div><div class="field"><label for="bUg">Glass U-value <span class="unit">W/m²K</span></label><input type="number" id="bUg" value="1.8" step="0.1"><div class="hint">Assumed, for a double glazed unit in a metal frame.</div></div><div class="field"><label for="bUw">Wall U-value <span class="unit">W/m²K</span></label><input type="number" id="bUw" value="0.6" step="0.05"><div class="hint">Assumed, for an insulated spandrel.</div></div><div class="field"><label for="bUr">Roof U-value <span class="unit">W/m²K</span></label><input type="number" id="bUr" value="0.4" step="0.05"><div class="hint">Assumed, for an insulated concrete roof.</div></div><div class="field"><label for="bAb">Sun absorbed by walls and roof <span class="unit">%</span></label><input type="number" id="bAb" value="60" step="5"><div class="hint">Assumed, for a mid tone finish.</div></div><div class="field"><label for="bInf">Air leakage <span class="unit">changes/h</span></label><input type="number" id="bInf" value="0.1" step="0.05"><div class="hint">Assumed, for a building kept slightly above outdoor pressure.</div></div></div></details><details class="method"><summary>People, lights and equipment</summary><div class="method-body"><div class="field"><label for="bPs">Sensible heat, each person <span class="unit">W</span></label><input type="number" id="bPs" value="75" step="1"><div class="hint">ASHRAE Fundamentals, moderately active office work.</div></div><div class="field"><label for="bPl">Latent heat, each person <span class="unit">W</span></label><input type="number" id="bPl" value="55" step="1"><div class="hint">ASHRAE Fundamentals, moderately active office work.</div></div><div class="field"><label for="bLt">Lighting <span class="unit">W/m²</span></label><input type="number" id="bLt" value="8" step="0.5"><div class="hint">Assumed. Use the lighting design when there is one.</div></div><div class="field"><label for="bEq">Equipment <span class="unit">W/m²</span></label><input type="number" id="bEq" value="15" step="1"><div class="hint">CIBSE TM37, general office.</div></div><div class="field"><label for="bUse">People in at the same time <span class="unit">%</span></label><input type="number" id="bUse" value="90" step="1"><div class="hint">Assumed, for the plant only. Each floor is sized for everyone.</div></div><div class="field"><label for="bOn">Lights and equipment on together <span class="unit">%</span></label><input type="number" id="bOn" value="90" step="1"><div class="hint">Assumed, for the plant only. Each floor is sized for all of it.</div></div></div></details><details class="method"><summary>Fresh air and supply air</summary><div class="method-body"><div class="field"><label for="bRp">Fresh air, each person <span class="unit">L/s</span></label><input type="number" id="bRp" value="2.5" step="0.1"><div class="hint">ASHRAE 62.1 Table 6.1, office space.</div></div><div class="field"><label for="bRa">Fresh air for the floor area <span class="unit">L/s·m²</span></label><input type="number" id="bRa" value="0.3" step="0.05"><div class="hint">ASHRAE 62.1 Table 6.1, office space.</div></div><div class="field"><label for="bEv">System ventilation efficiency</label><input type="number" id="bEv" value="1" step="0.05"><div class="hint">Assumed. 1 when a separate fresh air system feeds every floor. Lower for recirculating systems.</div></div><div class="field"><label for="bER">Energy recovered from exhaust air <span class="unit">%</span></label><input type="number" id="bER" value="0" step="5"><div class="hint">Example. 0 means no recovery wheel.</div></div><div class="field"><label for="bTs">Supply air temperature <span class="unit">°C</span></label><input type="number" id="bTs" value="14" step="0.5"><div class="hint">Assumed, at the room.</div></div><div class="field"><label for="bMn">Main ducts on each floor <span class="unit">ducts</span></label><input type="number" id="bMn" value="4" step="1"><div class="hint">Example. Each carries an equal share.</div></div><div class="field"><label for="bDf">Duct friction limit <span class="unit">Pa/m</span></label><input type="number" id="bDf" value="0.8" step="0.1"><div class="hint">Assumed. Common practice is about 1 Pa/m or less.</div></div><div class="field"><label for="bDv">Duct velocity limit <span class="unit">m/s</span></label><input type="number" id="bDv" value="7.5" step="0.5"><div class="hint">Assumed, for a main duct above an office ceiling.</div></div><div class="field"><label for="bDl">Length of each main duct <span class="unit">m</span></label><input type="number" id="bDl" value="30" step="1"><div class="hint">Assumed, from the riser to the far end of the floor.</div></div><div class="field"><label for="bDk">Fittings on each main duct, sum of ζ</label><input type="number" id="bDk" value="3.5" step="0.5"><div class="hint">Assumed: a few bends, a damper and the take-offs.</div></div><div class="field"><label for="bFp">Floor fan pressure <span class="unit">Pa</span></label><input type="number" id="bFp" value="500" step="50"><div class="hint">Assumed, total. Replace it with the Run Builder result.</div></div><div class="field"><label for="bOp">Fresh air fan pressure <span class="unit">Pa</span></label><input type="number" id="bOp" value="900" step="50"><div class="hint">Assumed, total, with filters and the long riser.</div></div><div class="field"><label for="bFe">Fan efficiency, motor included <span class="unit">%</span></label><input type="number" id="bFe" value="60" step="1"><div class="hint">Assumed.</div></div></div></details><details class="method"><summary>Plant, pipes and pumps</summary><div class="method-body"><div class="field"><label for="bMs">Margin on sensible load <span class="unit">%</span></label><input type="number" id="bMs" value="5" step="1"><div class="hint">Kept low because this method already runs high. Abu Dhabi cooling load guide allows up to 10 %.</div></div><div class="field"><label for="bMl">Margin on latent load <span class="unit">%</span></label><input type="number" id="bMl" value="5" step="1"><div class="hint">Abu Dhabi cooling load guide allows up to 5 %. Applied once, never again further on.</div></div><div class="field"><label for="bCh">Chillers running at the peak</label><input type="number" id="bCh" value="3" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bSb">Spare chillers</label><input type="number" id="bSb" value="1" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bCop">Chiller COP at full load</label><input type="number" id="bCop" value="6.05" step="0.05"><div class="hint">SNI 6390:2011 minimum for a water cooled centrifugal chiller above 300 TR.</div></div><div class="field"><label for="bCs">Chilled water leaving <span class="unit">°C</span></label><input type="number" id="bCs" value="6" step="0.5"><div class="hint">Same as Water and Coil Loads.</div></div><div class="field"><label for="bCr">Chilled water returning <span class="unit">°C</span></label><input type="number" id="bCr" value="12" step="0.5"><div class="hint">Same as Water and Coil Loads.</div></div><div class="field"><label for="bTo">Condenser water from the towers <span class="unit">°C</span></label><input type="number" id="bTo" value="32" step="0.5"><div class="hint">Assumed, 4 K above the highest wet bulb.</div></div><div class="field"><label for="bTi">Condenser water to the towers <span class="unit">°C</span></label><input type="number" id="bTi" value="37" step="0.5"><div class="hint">Assumed.</div></div><div class="field"><label for="bCe">Cooling tower cells</label><input type="number" id="bCe" value="8" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bPf">Pipe friction limit <span class="unit">Pa/m</span></label><input type="number" id="bPf" value="250" step="10"><div class="hint">Assumed, inside the 100 to 350 Pa/m band in Pipe Hydraulics.</div></div><div class="field"><label for="bPv">Pipe velocity limit <span class="unit">m/s</span></label><input type="number" id="bPv" value="2.4" step="0.1"><div class="hint">Assumed, same band as Pipe Hydraulics.</div></div><div class="field"><label for="bRun">Level pipe run, one way <span class="unit">m</span></label><input type="number" id="bRun" value="60" step="5"><div class="hint">Assumed. The height is added for you.</div></div><div class="field"><label for="bFt">Added for fittings <span class="unit">%</span></label><input type="number" id="bFt" value="50" step="5"><div class="hint">Assumed, on top of straight pipe friction.</div></div><div class="field"><label for="bCx">Chilled water equipment loss <span class="unit">kPa</span></label><input type="number" id="bCx" value="150" step="5"><div class="hint">Assumed: chiller, coil, strainer and valves.</div></div><div class="field"><label for="bWx">Condenser water equipment loss <span class="unit">kPa</span></label><input type="number" id="bWx" value="150" step="5"><div class="hint">Assumed: condenser, strainer, valves and the lift at the tower.</div></div><div class="field"><label for="bPe">Pump efficiency, motor included <span class="unit">%</span></label><input type="number" id="bPe" value="72" step="1"><div class="hint">Assumed.</div></div></div></details></div>
     <div>
-      <div class="acts"><span data-acts="bld" class="acts"></span><button class="btn sec" id="bUseAll" type="button">Use these in every calculator</button><button class="btn sec" id="bPdf" type="button">Download the report</button></div>
+      <div class="acts"><span data-acts="bld" class="acts"></span><button class="btn sec" id="bUseAll" type="button">Use these in every calculator</button></div>
       <div class="bsys">
         <h3>Roof</h3><div class="results">
           <div class="stat"><div class="k">Cooling towers</div><div class="v" id="bRejV">—</div><div class="sub" id="bRejVS"></div><button class="linkbtn" type="button" data-use="water">Use in Water and Coil Loads</button></div>
@@ -658,12 +762,12 @@ Ducts and pipes = the smallest standard size inside both limits, Darcy–Weisbac
 OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, with TDEk 12 K and ΔT 5 K</div>
       <p>This is a design-stage estimate. It gives every gain to the air in the hour it arrives, with no credit for heat soaked up by floors and walls, so the sun reads high. It treats every floor as the same. Lobbies, shops, kitchens, lifts, data rooms and car parks are not in it. Cooling tower fans are not in the power. Air is taken at sea level. Run a full hourly model before you buy plant.</p></div></details>
     </div>
-  </div>
+  </div></details>
 </section>
 
 <!-- ============ 3D VIEWER USE CASES ============ -->
 <section class="tool" id="tool-usecases">
-  <div class="toolhead"><div><h2>What the 3D view is for</h2><p>Four jobs, each opening the viewer already set up.</p></div></div>
+  <div class="toolhead"><div><h2>What the 3D view is for</h2><p class="plain">Four everyday jobs, each opening the tower already set up.</p><p class="tech">Four jobs, each opening the viewer already set up.</p></div></div>
   <div class="jobs">
     <div class="card">
       <h3>Fit check: will it fit the void?</h3>
@@ -697,7 +801,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
   </div>
 </section>
 <section class="tool" id="tool-duct" data-sys="air">
-  <div class="toolhead"><div><h2>Duct Sizer</h2><p>Equal-friction or velocity sizing for round and rectangular duct.</p></div><div class="stat hero"><div class="k">Total pressure drop</div><div class="v" id="dTot">—</div><div class="sub" id="dTotSub"></div></div></div>
+  <div class="toolhead"><div><h2>Duct Sizer</h2><p class="plain">Finds a duct that carries the air quietly without wasting fan power.</p><p class="tech">Equal-friction or velocity sizing for round and rectangular duct.</p></div><div class="stat hero"><div class="k">Total pressure drop</div><div class="v" id="dTot">—</div><div class="sub" id="dTotSub"></div></div></div>
   <div class="grid">
     <div class="card">
       <h3>Inputs</h3>
@@ -750,7 +854,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ VOID FIT ============ -->
 <section class="tool" id="tool-void" data-sys="air">
-  <div class="toolhead"><div><h2>Void Fit Check</h2><p>Duct sections that fit the ceiling void, with insulation, flanges and hangers counted.</p></div><div class="stat hero"><div class="k">Section that fits</div><div class="v" id="zBest">—</div><div class="sub" id="zBestSub"></div></div></div>
+  <div class="toolhead"><div><h2>Void Fit Check</h2><p class="plain">Checks whether the duct, its insulation and its hangers fit above the ceiling.</p><p class="tech">Duct sections that fit the ceiling void, with insulation, flanges and hangers counted.</p></div><div class="stat hero"><div class="k">Section that fits</div><div class="v" id="zBest">—</div><div class="sub" id="zBestSub"></div></div></div>
   <div class="grid">
     <div class="card">
       <h3>Inputs</h3>
@@ -797,7 +901,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ PSYCH ============ -->
 <section class="tool" id="tool-psych" data-sys="air">
-  <div class="toolhead"><div><h2>Psychrometrics</h2><p>Air state from dry-bulb plus humidity, wet-bulb, or dew point.</p></div><div class="stat hero"><div class="k">Enthalpy</div><div class="v" id="pH">—</div><div class="sub">kJ per kg dry air</div></div></div>
+  <div class="toolhead"><div><h2>Psychrometrics</h2><p class="plain">Tells you how much heat and moisture the air is holding.</p><p class="tech">Air state from dry-bulb plus humidity, wet-bulb, or dew point.</p></div><div class="stat hero"><div class="k">Enthalpy</div><div class="v" id="pH">—</div><div class="sub">kJ per kg dry air</div></div></div>
   <div class="grid">
     <div class="card">
       <h3>Inputs</h3>
@@ -840,7 +944,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ VENT ============ -->
 <section class="tool" id="tool-vent" data-sys="air">
-  <div class="toolhead"><div><h2>Ventilation 62.1</h2><p>Breathing-zone outdoor air to ASHRAE 62.1.</p></div><div class="stat hero"><div class="k">Zone outdoor airflow Voz</div><div class="v" id="vVoz">—</div><div class="sub" id="vVozSub"></div></div></div>
+  <div class="toolhead"><div><h2>Ventilation 62.1</h2><p class="plain">Works out how much outdoor air people in a room need.</p><p class="tech">Breathing-zone outdoor air to ASHRAE 62.1.</p></div><div class="stat hero"><div class="k">Zone outdoor airflow Voz</div><div class="v" id="vVoz">—</div><div class="sub" id="vVozSub"></div></div></div>
   <div class="grid">
     <div class="card">
       <h3>Inputs</h3>
@@ -884,7 +988,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ PIPE ============ -->
 <section class="tool" id="tool-pipe" data-sys="water">
-  <div class="toolhead"><div><h2>Pipe Hydraulics</h2><p>Darcy–Weisbach pipe sizing with a Hazen–Williams cross-check.</p></div><div class="stat hero"><div class="k">Pump duty head</div><div class="v" id="wHead">—</div><div class="sub" id="wHeadSub"></div></div></div>
+  <div class="toolhead"><div><h2>Pipe Hydraulics</h2><p class="plain">Finds a pipe size, and how hard the pump has to push.</p><p class="tech">Darcy–Weisbach pipe sizing with a Hazen–Williams cross-check.</p></div><div class="stat hero"><div class="k">Pump duty head</div><div class="v" id="wHead">—</div><div class="sub" id="wHeadSub"></div></div></div>
   <div class="grid">
     <div class="card">
       <h3>Inputs</h3>
@@ -927,7 +1031,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ WATER / COIL ============ -->
 <section class="tool" id="tool-water" data-sys="water">
-  <div class="toolhead"><div><h2>Water &amp; Coil Loads</h2><p>Flow from load, coil duty, and COP ↔ EER ↔ kW/ton.</p></div><div class="stat hero"><div class="k">Required flow</div><div class="v" id="cFlow">—</div><div class="sub" id="cFlowSub"></div></div></div>
+  <div class="toolhead"><div><h2>Water &amp; Coil Loads</h2><p class="plain">Turns a cooling load into the water flow that carries it.</p><p class="tech">Flow from load, coil duty, and COP ↔ EER ↔ kW/ton.</p></div><div class="stat hero"><div class="k">Required flow</div><div class="v" id="cFlow">—</div><div class="sub" id="cFlowSub"></div></div></div>
   <div class="grid">
     <div style="display:flex;flex-direction:column;gap:16px">
       <div class="card"><h3>Water side</h3>
@@ -986,7 +1090,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ RUN BUILDER ============ -->
 <section class="tool" id="tool-run" data-sys="air">
-  <div class="toolhead"><div><h2>Run Builder</h2><p>Build the whole index run, section by section, and get the fan or pump duty.</p></div>
+  <div class="toolhead"><div><h2>Run Builder</h2><p class="plain">Adds up a whole duct or pipe route, piece by piece, to size the fan or pump.</p><p class="tech">Build the whole index run, section by section, and get the fan or pump duty.</p></div>
     <div class="stat hero"><div class="k" id="rTotK">Fan total pressure</div><div class="v" id="rTot">—</div><div class="sub" id="rTotSub"></div></div></div>
   <div class="grid">
     <div class="card">
@@ -1019,7 +1123,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ FAN ============ -->
 <section class="tool" id="tool-fan" data-sys="air">
-  <div class="toolhead"><div><h2>Fan Laws &amp; Power</h2><p>Affinity laws for speed, flow, pressure, and power.</p></div><div class="stat hero"><div class="k">Shaft power at speed 2</div><div class="v" id="fPow2">—</div><div class="sub" id="fPow2Sub"></div></div></div>
+  <div class="toolhead"><div><h2>Fan Laws &amp; Power</h2><p class="plain">Shows how much power you save when a fan slows down.</p><p class="tech">Affinity laws for speed, flow, pressure, and power.</p></div><div class="stat hero"><div class="k">Shaft power at speed 2</div><div class="v" id="fPow2">—</div><div class="sub" id="fPow2Sub"></div></div></div>
   <div class="grid">
     <div class="card"><h3>Inputs</h3>
       <div class="row2">
@@ -1057,7 +1161,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ LOAD ============ -->
 <section class="tool" id="tool-load" data-sys="heat">
-  <div class="toolhead"><div><h2>Room Load Estimator</h2><p>Room cooling load build-up, every gain editable.</p></div><div class="stat hero"><div class="k">Total cooling load</div><div class="v" id="lTot">—</div><div class="sub" id="lTotSub"></div></div></div>
+  <div class="toolhead"><div><h2>Room Load Estimator</h2><p class="plain">Adds up the heat in one room, from the sun, people, lights and equipment.</p><p class="tech">Room cooling load build-up, every gain editable.</p></div><div class="stat hero"><div class="k">Total cooling load</div><div class="v" id="lTot">—</div><div class="sub" id="lTotSub"></div></div></div>
   <div class="grid">
     <div class="card"><h3>Inputs</h3>
       <div class="row2">
@@ -1114,14 +1218,14 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ CONVERTER ============ -->
 <section class="tool" id="tool-conv">
-  <div class="toolhead"><div><h2>Unit Converter</h2><p>Exact factors between SI and IP units.</p></div></div>
+  <div class="toolhead"><div><h2>Unit Converter</h2><p class="plain">Type a number once and read it in every unit.</p><p class="tech">Exact factors between SI and IP units.</p></div></div>
   <div class="refgrid" id="convGroups"></div>
   <p class="foot"><b>The exact factors I used — no rounded “close enough”:</b> 1 in = 25.4 mm · 1 ft³/min = 0.471947 L/s · 1 BTU/h = 0.293071 W · 1 ton refrig. = 12,000 BTU/h = 3.51685 kW · 1 psi = 6.89476 kPa · 1 in w.g. = 248.84 Pa (water at 60 °F / 15.6 °C) · 1 US gal = 3.78541 L.</p>
 </section>
 
 <!-- ============ REFERENCE ============ -->
 <section class="tool" id="tool-ref">
-  <div class="toolhead"><div><h2>Properties &amp; Data</h2><p>The property tables the calculators stand on.</p></div></div>
+  <div class="toolhead"><div><h2>Properties &amp; Data</h2><p class="plain">Look up air, water, pipe and duct data.</p><p class="tech">The property tables the calculators stand on.</p></div></div>
   <div class="refgrid">
     <div class="card"><h3>Water, saturated liquid</h3><div class="tablewrap"><table class="data"><thead><tr><th>°C</th><th>ρ kg/m³</th><th>cp kJ/kgK</th><th>ν ×10⁻⁶ m²/s</th></tr></thead><tbody id="refWater"></tbody></table></div></div>
     <div class="card"><h3>Dry air at 101.325 kPa</h3><div class="tablewrap"><table class="data"><thead><tr><th>°C</th><th>ρ kg/m³</th><th>cp kJ/kgK</th><th>ν ×10⁻⁶ m²/s</th></tr></thead><tbody id="refAir"></tbody></table></div></div>
@@ -1145,28 +1249,41 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 
 <!-- ============ 3D VIEWER ============ -->
 <section class="tool" id="tool-viz3d">
-  <div class="toolhead"><div><h2>3D System Viewer</h2><p>Move up to the tower, go round it, take the walls off and see what serves it.</p></div></div>
-  <div class="glwrap" id="glWrap">
+  <h2 class="sr">Look inside the tower</h2>
+  <div class="glwrap" id="glWrap" data-m="out">
+    <img class="glpic" id="glPic" alt="" hidden/>
     <div class="glfallback" id="glFallback"><p id="glLoad">Loading the tower</p></div>
-    <div class="glgo" id="glGo" role="group" aria-label="Go to"></div>
     <div class="gltags" id="glTags"></div>
-    <div class="glbtns"><button type="button" id="glWalls" aria-pressed="false">Walls off</button><button type="button" id="glTurn" aria-pressed="false">Go round</button><button type="button" id="glFull">Full screen</button></div>
+    <div class="gltop">
+      <div class="glseg glass" id="glMode" role="group" aria-label="How to look at the tower"><i class="glider"></i><button type="button" data-m="out" aria-pressed="true">Outside</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="in" aria-pressed="false">Inside</button></div>
+      <button type="button" class="round glass" id="glMore" aria-label="More ways to look, for engineers"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h9m5 0h2M2 14h2m5 0h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.5" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="14" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <div class="glgo" id="glGo" role="group" aria-label="Go to"></div>
+    </div>
+    <p class="glhint" id="glHint" data-w="turn"><span class="a">Drag to go round. Pinch or scroll to come closer.</span><span class="t">Push the stick to walk. Drag to look around.</span><span class="k">Drag to look. W A S D moves you, E and Q go up and down.</span></p>
     <p class="glwhere" id="glWhere"></p>
-    <p class="glhint" id="glHint"><span class="t">Push the stick to move. Drag to look.</span><span class="k">Drag to look. W A S D or the arrow keys move you, E and Q go up and down, Shift is faster.</span></p>
-    <div class="glpick" id="glPick" hidden></div>
+    <div class="glpick glass" id="glPick" hidden></div>
     <div class="glstick" id="glStick" aria-hidden="true"><i></i></div>
-    <div class="gllift"><button type="button" id="glUp" aria-label="Up">↑</button><button type="button" id="glDown" aria-label="Down">↓</button></div>
+    <div class="gllift"><button type="button" class="glass" id="glUp" aria-label="Up">↑</button><button type="button" class="glass" id="glDown" aria-label="Down">↓</button></div>
+    <button type="button" class="glfree glass" id="glFree" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5v15M1.5 9h15M9 1.5L6.8 3.9M9 1.5l2.2 2.4M9 16.5l-2.2-2.4M9 16.5l2.2-2.4M1.5 9l2.4-2.2M1.5 9l2.4 2.2M16.5 9l-2.4-2.2M16.5 9l-2.4 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Move freely</span></button>
+    <div class="tour glass" id="tour" role="dialog" aria-labelledby="tourH" hidden>
+      <div class="tr-top"><div class="tr-dots" id="tourDots" aria-hidden="true"></div><button type="button" id="tourHold" aria-label="Pause the tour"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="pa" d="M6 4v10M12 4v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="pl" d="M5.5 3.5v11l9-5.5Z" fill="currentColor"/></svg></button><button type="button" id="tourX" aria-label="Close the tour"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <div id="tourBody" aria-live="polite"><h3 id="tourH"></h3><p id="tourP"></p><p class="tr-n" id="tourN"></p></div>
+      <div class="tr-acts"><button type="button" class="quiet" id="tourBack">Back</button><button type="button" class="cta" id="tourNext">Next</button></div>
+    </div>
   </div>
-  <p class="glcaption" id="glCaption" role="status">Tap a part, or one of its labels, for its numbers.</p>
-  <p class="glnums" id="glNums"></p>
+  <div class="glsheet" id="glSheet" role="dialog" aria-labelledby="glSheetH" hidden>
+    <div class="sh-h"><h3 id="glSheetH">More ways to look</h3><button type="button" class="btn sec" id="glShut">Done</button></div>
+    <p class="glcaption" id="glCaption" role="status">Plans, sections, drawing styles and a switch for each system.</p>
+    <p class="glnums" id="glNums"></p>
   <div class="ctl">
-    <div class="card"><h3>View</h3><div class="seg" id="bimView"><button data-v="3d" class="on">3D</button><button data-v="plan">Plan</button><button data-v="section">Section</button><button data-v="elevation">Elevation</button></div>
-      <div class="field" id="bimLevel" hidden><label for="bimFloor">Floor</label><select id="bimFloor"></select></div>
-      <div class="bimsec">Style</div><div class="seg" id="bimStyle"><button data-v="shaded">Shaded</button><button data-v="realistic" class="on">Realistic</button><button data-v="hiddenline">Hidden line</button><button data-v="wireframe">Wireframe</button></div><div class="bimsec">Detail</div><div class="seg" id="bimDetail"><button data-v="coarse">Coarse</button><button data-v="medium" class="on">Medium</button><button data-v="fine">Fine</button></div></div>
-    <div class="card"><h3>Show</h3><div class="tglrow"><div>Air system</div><button class="tgl on" id="tglSysAir" aria-label="Air system">On</button></div><div class="tglrow"><div>Moving air</div><button class="tgl on" id="tglAir" aria-label="Moving air">On</button></div><div class="tglrow"><div>Water system</div><button class="tgl on" id="tglSysWater" aria-label="Water system">On</button></div><div class="tglrow"><div>Moving water</div><button class="tgl on" id="tglWater" aria-label="Moving water">On</button></div><div class="tglrow"><div>Hangers</div><button class="tgl on" id="tglSupports" aria-label="Hangers">On</button></div><div class="tglrow"><div>Pipe insulation</div><button class="tgl" id="tglInsulP" aria-label="Pipe insulation">Off</button></div><div class="tglrow"><div>Duct insulation</div><button class="tgl" id="tglInsulD" aria-label="Duct insulation">Off</button></div></div>
-    <div class="card"><h3>Selected part</h3><div class="bimprops" id="bimProps">Tap a part in the view, or one of its labels.</div></div>
-  </div>
+      <div class="card"><h3>View</h3><div class="seg" id="bimView"><button data-v="3d" class="on">3D</button><button data-v="plan">Plan</button><button data-v="section">Section</button><button data-v="elevation">Elevation</button></div>
+        <div class="field" id="bimLevel" hidden><label for="bimFloor">Floor</label><select id="bimFloor"></select></div>
+        <div class="bimsec">Style</div><div class="seg" id="bimStyle"><button data-v="shaded">Shaded</button><button data-v="realistic" class="on">Realistic</button><button data-v="hiddenline">Hidden line</button><button data-v="wireframe">Wireframe</button></div><div class="bimsec">Detail</div><div class="seg" id="bimDetail"><button data-v="coarse">Coarse</button><button data-v="medium" class="on">Medium</button><button data-v="fine">Fine</button></div></div>
+      <div class="card"><h3>Show</h3><div class="tglrow"><div>Air system</div><button class="tgl on" id="tglSysAir" aria-label="Air system">On</button></div><div class="tglrow"><div>Moving air</div><button class="tgl on" id="tglAir" aria-label="Moving air">On</button></div><div class="tglrow"><div>Water system</div><button class="tgl on" id="tglSysWater" aria-label="Water system">On</button></div><div class="tglrow"><div>Moving water</div><button class="tgl on" id="tglWater" aria-label="Moving water">On</button></div><div class="tglrow"><div>Hangers</div><button class="tgl on" id="tglSupports" aria-label="Hangers">On</button></div><div class="tglrow"><div>Pipe insulation</div><button class="tgl" id="tglInsulP" aria-label="Pipe insulation">Off</button></div><div class="tglrow"><div>Duct insulation</div><button class="tgl" id="tglInsulD" aria-label="Duct insulation">Off</button></div></div>
+      <div class="card"><h3>Selected part</h3><div class="bimprops" id="bimProps">Tap a part in the view, or one of its labels.</div></div>
+    </div>
   <p class="foot">The tower is a picture of how the parts sit together, not a design. The ducts on every office floor follow your Duct Sizer section, and the floor pipes follow your Pipe Hydraulics bore. Main risers, plant and heat exchangers are drawn at a fixed size. The moving dots go at the speed your calculators give. Take numbers from the calculators, never from the picture.</p>
+  </div>
 </section>
 
 <footer class="sitefoot"><b>Design aid.</b> MEP Suits is a design-stage aid — do not issue anything for construction until a qualified engineer has checked it against the project spec, local code, and the manufacturer’s real data. Uncontrolled when printed.<p class="credit">Made by Darren Labs · Built by Darren Lieu (Tri Adi S.) · <a href="https://saweria.co/darren111" target="_blank" rel="noopener">Support on Saweria</a> · <a href="https://mepsuits.pages.dev">mepsuits.pages.dev</a></p></footer>
@@ -2095,14 +2212,17 @@ function recalcAll(){ calcDuct(); calcPsych(); calcVent(); calcPipe(); calcWater
 ventSyncType(); recalcAll();
 </script>
 <script>
-/* ---------- 3D SYSTEM VIEWER: the code and the model load the first time the page is opened ---------- */
+/* ---------- LOOK INSIDE: the live tower loads the first time it is opened, or quietly beforehand ---------- */
+const PICS_READY=["plant-p", "roof-p"];
 (function(){
   "use strict";
-  const sec=$("tool-viz3d"); let asked=false;
+  const sec=$("tool-viz3d"); let asked=false, warm=false;
   const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=4";
   const go=()=>{ if(asked||!sec.classList.contains("active"))return; asked=true;
-    load("vendor/three.min.js?v=20261020b").then(()=>load("tower/live.js?v=3")).then(()=>MEPViewer.start())
-      .catch(()=>{ $("glLoad").textContent="The live view did not load. Check your connection and reload. Every calculator still works."; }); };
+    load(LIB).then(()=>load(LIVE)).then(()=>{ if(window.__look){ MEPViewer.mode(window.__look); window.__look=""; } MEPViewer.start(); })
+      .catch(()=>{ $("glLoad").textContent="The 3D tower did not load. Check your connection and reload. Every calculator still works."; }); };
+  window.MEPLoad=()=>{ if(asked||warm||!self.fetch)return; warm=true; [LIB,LIVE,"tower/live.bin?v=2","tower/live-sky.webp?v=2","tower/live-g1.webp?v=2","tower/live-g2.webp?v=2","tower/live-trees.webp?v=2"].reduce((p,u)=>p.then(()=>fetch(u)).then(r=>r.blob()),Promise.resolve()).catch(()=>{}); };
   new MutationObserver(go).observe(sec,{attributes:true,attributeFilter:["class"]}); go();
 })();
 </script>
@@ -2347,8 +2467,11 @@ ventSyncType(); recalcAll();
   });
 
   /* ----- everything that follows the numbers ----- */
-  const HOME_D={bld:"Every cooling and air system in a building, from one entry",duct:"Size round or rectangular duct by friction or velocity",void:"Find the sections that fit the ceiling void",psych:"Moist air state, chart and process loads",vent:"Outdoor air to ASHRAE 62.1",fan:"What a speed change does to flow, pressure and power",pipe:"Pipe size, pressure drop and pump duty",water:"Water flow, chiller efficiency and coil duty",run:"Add up a whole duct run or pipe circuit",load:"Every gain in the room, one by one"};
-  $("homeCards").innerHTML=Object.keys(RECORDS).map(t=>'<tr data-row="'+t+'" data-sys="'+sysOf(t)+'"><td class="t"><button type="button">'+esc(RECORDS[t])+'</button></td><td class="d">'+HOME_D[t]+'</td><td class="r"></td><td class="s"></td></tr>').join("");
+  const ASK=[["Air",[["duct","How big should this duct be?"],["void","Will the duct fit above the ceiling?"],["vent","How much fresh air does a room need?"],["psych","How warm and humid is this air?"],["fan","What happens if a fan runs slower?"]]],
+    ["Water",[["pipe","How big should this pipe be?"],["water","How much water carries this much cooling?"]]],
+    ["Rooms and whole systems",[["load","How much cooling does one room need?"],["run","How strong must the fan or pump be?"],["bld","What does a whole building need?"]]],
+    ["Project and help",[["qa","Save a project and print its record","Project and record"],["conv","Change one unit into another","Unit Converter"],["ref","Look up air, water and pipe data","Properties and Data"],["usecases","What the 3D tower is for","3D help"]]]];
+  $("homeCards").innerHTML=ASK.map(g=>'<div><h3>'+g[0]+'</h3><div class="card"><table class="tidx"><tbody>'+g[1].map(q=>'<tr data-row="'+q[0]+'"><td class="t"><button type="button">'+q[1]+'</button><span>'+(q[2]||esc(RECORDS[q[0]]))+'</span></td><td class="r"></td><td class="s"></td></tr>').join("")+"</tbody></table></div></div>").join("");
   $("homeCards").addEventListener("click",e=>{ const r=e.target.closest("[data-row]"); if(r)showTool(r.dataset.row); });
   const MARK={ok:["✓","Checks pass"],warn:["!","Something to check"],bad:["×","A problem to resolve"]};
   function refresh(){
@@ -2423,55 +2546,53 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const waterRun=()=>document.querySelector('#runMode [data-v="water"]').click();
   const rej=()=>LAST.water.cap+LAST.water.pin, cdw=()=>{ const w=waterProps(32.5); return rej()/(w.cp*5)/w.rho*1000; };
   const S=[
-    {id:"roof",nav:"Roof",row:"Roof, cooling towers",h:"Cooling towers, roof",par:"out",n:118,tool:"water",open:"Open Water and Coil Loads",alt:"Eight cooling towers on the roof inside the open crown, with the city at dusk behind",
+    {id:"roof",o:"Heat goes out",ph:"The heat goes out through the roof",pt:"Fans in these towers blow the heat of the whole building into the sky.",nav:"Roof",row:"Roof, cooling towers",h:"Cooling towers, roof",par:"out",n:118,tool:"water",open:"Open Water and Coil Loads",alt:"Eight cooling towers on the roof inside the open crown, with the city at dusk behind",
      bld:"towers",use:"water",list:()=>F(rej(),0)+" kW",big:()=>sm(F(rej(),0),"kW"),what:()=>"of heat to reject for each chiller",
      facts:()=>[["Chiller COP",LAST.water.okCop?F(LAST.water.cop,2):"?"],["Condenser water",F(cdw(),1)+" L/s"],["Against cooling","× "+F(rej()/LAST.water.cap,2)]],
      ctl:[{t:"range",l:"Cooling",i:"cCap",a:100,b:4000,s:10,u:"kW"},{t:"range",l:"Compressor",i:"cPin",a:10,b:800,s:1,u:"kW"}],
      check:()=>["Cooling plus compressor power goes to the towers. Condenser water here at 35 to 30 °C.",""],
      tags:{l:[["Fan outlet, level with the crown",[1024,410]]],p:[["Fan outlet",[591,690]]]}},
-    {id:"duct",nav:"Level 30",row:"Level 30, supply duct",h:"Supply duct, Level 30",par:"out",n:132,tool:"duct",open:"Open the Duct Sizer",alt:"An office floor with an exposed spiral supply duct",
+    {id:"duct",o:"Cool air",ph:"Cool air for the desks",pt:"This round pipe is a duct. It carries cool air above the desks, slowly enough to stay quiet.",nav:"Level 30",row:"Level 30, supply duct",h:"Supply duct, Level 30",par:"out",n:132,tool:"duct",open:"Open the Duct Sizer",alt:"An office floor with an exposed spiral supply duct",
      bld:"duct",use:"duct",list:()=>F(LAST.duct.tot,0)+" Pa",big:()=>sm(F(LAST.duct.tot,0),"Pa"),what:()=>"lost over "+F(LAST.duct.L,0)+" m of duct and its fittings",
      facts:()=>[["Velocity",LAST.duct.V.toFixed(1)+" m/s"],["Friction",F(LAST.duct.rate,2)+" Pa/m"],["Air power",F(LAST.duct.Q*LAST.duct.tot,0)+" W"]],
      ctl:[{t:"range",l:"Airflow",i:"dQ",a:500,b:6000,s:50,u:"L/s"},{t:"seg",l:"Diameter, mm",o:DIAS.map(d=>[d,d]),get:()=>LAST.duct.rect?null:Math.round(LAST.duct.De*1000),set:v=>{ if(LAST.duct.rect)document.querySelector('#ductShape [data-v="round"]').click(); set("dD",v); }}],
      check:()=>worst("dVerdict"),tags:{l:[[()=>ductSize()+" mm",[520,413]]],p:[[()=>ductSize()+" mm",[339,748]]]}},
-    {id:"plant",nav:"Plant",row:"Levels 22 and 23, air handling",h:"Air handling, Levels 22 and 23",par:"out",n:120,tool:"fan",open:"Open Fan Laws",alt:"Air handling units stacked on a steel frame behind the curved louvres",
+    {id:"plant",o:"Fresh air",ph:"Fresh air comes in halfway up",pt:"These machines clean and cool outdoor air, then send it to every floor.",nav:"Plant",row:"Levels 22 and 23, air handling",h:"Air handling, Levels 22 and 23",par:"out",n:120,tool:"fan",open:"Open Fan Laws",alt:"Air handling units stacked on a steel frame behind the curved louvres",
      bld:"ahu",use:"fan",list:()=>F(LAST.fan.s2,2)+" kW",big:()=>sm(F(LAST.fan.s2,2),"kW"),what:()=>"at the fan shaft, at "+F(LAST.fan.r*100,0)+" % speed",
      facts:()=>[["Airflow",F(LAST.fan.Q2,0)+" L/s"],["Pressure",F(LAST.fan.P2,0)+" Pa"],["In a year",F(LAST.fan.s2*LAST.fan.hrs,0)+" kWh"]],
      ctl:[{t:"range",l:"Speed",i:"fN2",a:400,b:1450,s:10,u:"rpm"},{t:"range",l:"Full airflow",i:"fQ1",a:1000,b:60000,s:100,u:"L/s"}],
      check:()=>{ const f=LAST.fan, d=(1-f.s2/f.s1)*100; return d>=0?["Uses "+F(d,0)+" % less power than at "+F(f.N1,0)+" rpm.",""]:["Uses "+F(-d,0)+" % more power than at "+F(f.N1,0)+" rpm. Check the motor.","warn"]; },
      tags:{l:[["Air handling unit",[719,151]]],p:[["Air handling unit",[416,411]]]}},
-    {id:"riser",nav:"Riser",row:"Riser, pipe circuit",h:"Pipe riser, basement to Level 22",par:"base",n:62,tool:"run",pre:waterRun,open:"Open the Run Builder",alt:"Looking up the riser shaft, with chilled water pipes on the left and condenser water pipes on the right",
+    {id:"riser",o:"Cold water",ph:"Cold water climbs the tower",pt:"Pumps push cold water up these pipes. It comes back warmer, and goes round again.",nav:"Riser",row:"Riser, pipe circuit",h:"Pipe riser, basement to Level 22",par:"base",n:62,tool:"run",pre:waterRun,open:"Open the Run Builder",alt:"Looking up the riser shaft, with chilled water pipes on the left and condenser water pipes on the right",
      bld:"chw",use:"run",list:()=>{ const r=riser(); return r.good?F(r.head,1)+" m":"Check it"; },big:()=>{ const r=riser(); return r.good?sm(F(r.head,1),"m"):"?"; },what:()=>"of pump head for the whole pipe run",
      facts:()=>{ const r=riser(); return r.good?[["Flow",F(r.Q,1)+" L/s"],["In the riser",r.res[0].V.toFixed(2)+" m/s"],["Pump power",F(r.pow,2)+" kW"]]:[["Flow","?"],["In the riser","?"],["Pump power","?"]]; },
      ctl:[{t:"num",l:"Flow",a:1,b:400,s:.5,u:"L/s",get:()=>run.water.length?run.water[0].q:0,set:v=>{ if(run.water.length){ run.water[0].q=+v; waterRun(); } }},
           {t:"seg",l:"Riser pipe",o:[8,10,12,13,14,15].map(i=>[i,PIPES[i][0].split(" ")[0]]),get:()=>run.water.length?run.water[0].size:null,set:v=>{ if(run.water.length){ run.water[0].size=+v; waterRun(); } }}],
      check:()=>{ const r=riser(); if(!r.good)return ["The pipe run has a blank section. Open the Run Builder to fix it.","bad"]; const v=r.res[0].V; return v>3?["Over 3 m/s in the riser. Go up a size.","bad"]:v>2.4?["Brisk in the riser. Watch noise and wear on bends.","warn"]:v<.5?["Very slow in the riser. A smaller pipe would do.","warn"]:["Height adds no pump head in a closed loop, but the pipe at the foot holds about 10.2 bar.",""]; },
      tags:{l:[["Chilled water",[514,519]],["Condenser water",[1078,489]]],p:[["Chilled water",[254,847]],["Condenser water",[641,826]]]}},
-    {id:"base",nav:"Basement",row:"Basement, chillers",h:"Chillers, basement",par:"out",n:134,tool:"water",open:"Open Water and Coil Loads",alt:"A row of chillers and their pipework in the basement plant room",
+    {id:"base",o:"Cold starts here",ph:"Cold is made in the basement",pt:"These machines are chillers. They work like the back of a very large fridge.",nav:"Basement",row:"Basement, chillers",h:"Chillers, basement",par:"out",n:134,tool:"water",open:"Open Water and Coil Loads",alt:"A row of chillers and their pipework in the basement plant room",
      bld:"chillers",use:"water",list:()=>LAST.water.noDT?"Check it":F(LAST.water.flow,2)+" L/s",big:()=>LAST.water.noDT?"?":sm(F(LAST.water.flow,2),"L/s"),what:()=>"of chilled water for a "+F(LAST.water.load,0)+" kW load",
      facts:()=>[["Load",F(LAST.water.load/3.51685,1)+" TR"],["Flow and return",F(val("cTF",6),1)+" / "+F(val("cTR",12),1)+" °C"],["Mass flow",LAST.water.noDT?"?":F(LAST.water.mdot,2)+" kg/s"]],
      ctl:[{t:"range",l:"Load",i:"cLoad",a:20,b:12000,s:10,u:"kW"},{t:"seg",l:"Temperature difference, K",o:[5,6,7,8,10].map(d=>[d,d]),get:()=>Math.round(LAST.water.dT*10)/10,set:v=>set("cTR",val("cTF",6)+ +v)}],
      check:()=>worst("cVerdict"),tags:{l:[["Chiller",[1135,458]]],p:[["Chiller",[677,700]]]}}];
-  const LIVE=["duct"], live=id=>id==="out"||LIVE.includes(id);      // stops whose pictures are in tower/; the others open their calculator
+  const FILMS={p:["roof","duct","plant"],l:["duct"]}, LIVE=()=>FILMS[up.matches?"p":"l"], live=id=>id==="out"||LIVE().includes(id);      // stops with a film for this shape of screen; the others open in the live tower
   const BY={}; S.forEach(s=>BY[s.id]=s);
   // where each label meets the tower in the opening picture
   const OUT={l:{roof:[798,82],duct:[810,318],plant:[813,426],riser:[812,613],base:[812,769]},p:{roof:[504,410],duct:[517,660],plant:[520,775],riser:[519,975],base:[520,1139]}};
   let side="", at="out", front=$("twInA"), rear=$("twInB"), shown="", busy=false, trip=0;
   const esc2=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"), show=(el,on)=>el.classList.toggle("show",on), pic=id=>id==="duct"?"in-"+side+"-"+near():id+"-"+side, txt=x=>typeof x==="function"?x():x;
   /* ----- build the panels once ----- */
-  $("twNav").innerHTML=S.filter(s=>live(s.id)).map(s=>'<button type="button" data-go="'+s.id+'">'+s.nav+"</button>").join("");
-  $("twList").innerHTML=S.map(s=>'<button type="button" class="tw-row" data-go="'+s.id+'"><span>'+s.row+'</span><b data-v="'+s.id+'"></b></button>').join("");
-  $("twPanels").innerHTML=S.map(s=>'<div class="tw-panel" data-s="'+s.id+'"><h2>'+s.h+'</h2><p class="tw-big" aria-live="polite"></p><p class="tw-what"></p><dl class="tw-facts"></dl>'+s.ctl.map((c,i)=>{ const id="tw_"+s.id+i;
+  const nav=()=>{ const l=LIVE(); $("twNav").hidden=l.length<2; $("twNav").innerHTML=S.filter(s=>l.includes(s.id)).map(s=>'<button type="button" data-go="'+s.id+'">'+s.nav+"</button>").join(""); };
+  $("twPanels").innerHTML=S.map(s=>'<div class="tw-panel tw-stop glass" data-s="'+s.id+'"><h2>'+s.ph+'</h2><p class="tw-what">'+s.pt+'</p><p class="tw-big" aria-live="polite"></p><p class="tw-un"></p><details class="tw-more"><summary>Change the numbers</summary><dl class="tw-facts"></dl>'+s.ctl.map((c,i)=>{ const id="tw_"+s.id+i;
     return c.t==="seg"?'<div class="tw-dl" id="'+id+'">'+c.l+'</div><div class="tw-dia" data-c="'+i+'" role="group" aria-labelledby="'+id+'">'+c.o.map(o=>'<button type="button" data-d="'+o[0]+'">'+o[1]+"</button>").join("")+"</div>"
       :'<div class="tw-air"><label for="'+id+'">'+c.l+'</label><output for="'+id+'"></output><input id="'+id+'" data-c="'+i+'" type="range" min="'+c.a+'" max="'+c.b+'" step="'+c.s+'"/></div>'; }).join("")+
-    '<p class="tw-check"></p><p class="tw-need"> <button type="button" data-take="'+s.use+'">Use its numbers</button></p><div class="tw-acts"><button class="tw-go" type="button" data-open="'+s.id+'">'+s.open+'</button><button class="tw-back" type="button" data-go="out">Back outside</button></div></div>').join("");
-  $("twTags").innerHTML=S.map(s=>'<button type="button" class="tw-tag" data-s="out" data-o="'+s.id+'" data-go="'+s.id+'" tabindex="-1" aria-hidden="true">'+s.nav+"</button>"+s.tags.l.map((t,i)=>'<div class="tw-tag tw-pin" data-s="'+s.id+'" data-i="'+i+'"></div>').join("")).join("");
-  if(LIVE.length<S.length)T.querySelector(".tw-list .tw-what").textContent="Level 30 flies. The rest open your building for now.";
+    '<p class="tw-check"></p><p class="tw-need"> <button type="button" data-take="'+s.use+'">Use its numbers</button></p><button class="tw-go" type="button" data-open="'+s.id+'">'+s.open+'</button></details><button class="tw-back" type="button" data-go="out">Back to the tower</button></div>').join("");
+  $("twTags").innerHTML=S.map(s=>'<button type="button" class="tw-tag" data-s="out" data-o="'+s.id+'" data-go="'+s.id+'">'+s.o+"</button>"+s.tags.l.map((t,i)=>'<div class="tw-tag tw-pin" data-s="'+s.id+'" data-i="'+i+'"></div>').join("")).join("");
   const panel=id=>T.querySelector('.tw-panel[data-s="'+id+'"]');
   /* ----- the numbers, always the calculator's own ----- */
   function numbers(){
     S.forEach(s=>{
-      const p=panel(s.id); T.querySelector('[data-v="'+s.id+'"]').textContent=(bldFor(s.bld)||{v:s.list()}).v; p.querySelector(".tw-big").innerHTML=s.big(); p.querySelector(".tw-what").textContent=s.what();
+      const p=panel(s.id); p.querySelector(".tw-big").innerHTML=s.big(); p.querySelector(".tw-un").textContent=s.what();
       p.querySelector(".tw-facts").innerHTML=s.facts().map(f=>"<div><dt>"+f[0]+"</dt><dd>"+esc2(f[1])+"</dd></div>").join("");
       s.ctl.forEach((c,i)=>{ const e=p.querySelector('[data-c="'+i+'"]');
         if(c.t==="seg"){ const v=c.get(); [...e.children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===v)); return; }
@@ -2497,7 +2618,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     next.src="tower/"+n+".webp";
   }
   function setSide(){
-    const s=up.matches?"p":"l"; if(s!==side){ side=s; $("twOut").src="tower/out-"+s+".webp"; shown=""; if(at!=="out")inside(at); numbers(); warm(); }
+    const s=up.matches?"p":"l"; if(s!==side){ side=s; nav(); if(at!=="out"&&!live(at))at="out"; $("twOut").src="tower/out-"+s+".webp"; shown=""; if(at!=="out")inside(at); numbers(); warm(); }
     place();
   }
   /* ----- flights: fetched once, so they start and turn round without a wait ----- */
@@ -2525,36 +2646,131 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     return o;
   }
   function settle(id){
-    at=id; busy=false; T.dataset.at=id; mark(); $("twWait").textContent=""; show($("twOut"),id==="out"); show(front,id!=="out"); if(id!=="out"&&shown!==pic(id))inside(id);
+    at=id; busy=false; T.dataset.at=id; document.body.classList.toggle("in-stop",id!=="out"&&!T.hidden); mark(); $("twWait").textContent=""; show($("twOut"),id==="out"); show(front,id!=="out"); if(id!=="out"&&shown!==pic(id))inside(id);
     setTimeout(()=>{ if(!busy)vids.forEach(v=>{ show(v,false); v.pause(); }); },id==="out"?60:460); warm();
   }
   const mark=()=>T.querySelectorAll("[data-s]").forEach(e=>e.classList.toggle("on",e.dataset.s===at&&!busy))||$("twNav").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===at));
   async function fly(id){
     if(busy||at===id)return; const s=BY[id], mine=++trip; if(s&&s.pre&&run.mode!=="water")s.pre(); numbers();
     if(id!=="out")inside(id); if(still.matches)return settle(id);
-    busy=true; const from=at, slow=setTimeout(()=>{ $("twWait").textContent="Getting the flight ready"; },350), ready=()=>{ clearTimeout(slow); $("twWait").textContent=""; if(at!==""){ at=""; T.dataset.at="move"; mark(); } };
+    busy=true; const from=at, slow=setTimeout(()=>{ $("twWait").textContent="Getting the flight ready"; },350), ready=()=>{ clearTimeout(slow); $("twWait").textContent=""; if(at!==""){ at=""; T.dataset.at="move"; document.body.classList.add("in-stop"); mark(); } };
     $("twNav").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===id));
     try{ for(const l of legs(from,id)){ await wait(20000,leg(l,mine,ready)); if(mine!==trip)return; } }catch(e){}
     clearTimeout(slow); if(mine===trip)settle(id);
   }
   /* ----- ways to move ----- */
-  T.addEventListener("click",e=>{ const t=e.target.closest("[data-take]"); if(t){ useBuilding(t.dataset.take); numbers(); return; } const b=e.target.closest("[data-go]"); if(b)return live(b.dataset.go)?fly(b.dataset.go):showTool("bld"); const o=e.target.closest("[data-open]"); if(o)showTool(BY[o.dataset.open].tool); });
-  const order=["out"].concat(LIVE), step=d=>{ const i=order.indexOf(at)+d; if(at&&i>=0&&i<order.length)fly(order[i]); };
+  T.addEventListener("click",e=>{ const t=e.target.closest("[data-take]"); if(t){ useBuilding(t.dataset.take); numbers(); return; } const b=e.target.closest("[data-go]"); if(b)return live(b.dataset.go)?fly(b.dataset.go):startTour(b.dataset.go); const o=e.target.closest("[data-open]"); if(o)showTool(BY[o.dataset.open].tool); });
+  const step=d=>{ const order=["out"].concat(LIVE()), i=order.indexOf(at)+d; if(at&&i>=0&&i<order.length)fly(order[i]); };
   let rest0=0; T.addEventListener("wheel",e=>{ if(Math.abs(e.deltaY)>12&&e.timeStamp-rest0>700&&!busy){ rest0=e.timeStamp; step(e.deltaY>0?1:-1); } },{passive:true});
   T.addEventListener("keydown",e=>{ if(/INPUT/.test(e.target.tagName))return; if(e.key==="ArrowDown"||e.key==="PageDown")step(1); else if(e.key==="ArrowUp"||e.key==="PageUp")step(-1); else if(e.key==="Escape")fly("out"); });
-  let y0=null; T.addEventListener("pointerdown",e=>{ y0=e.target.closest(".tw-panel,.tw-top,.tw-nav")?null:e.clientY; }); T.addEventListener("pointerup",e=>{ if(y0!==null&&Math.abs(e.clientY-y0)>50)step(e.clientY<y0?1:-1); y0=null; });
+  let y0=null; T.addEventListener("pointerdown",e=>{ y0=e.target.closest(".tw-stop,.tw-top,.tw-nav,button")?null:e.clientY; }); T.addEventListener("pointerup",e=>{ if(y0!==null&&Math.abs(e.clientY-y0)>50)step(e.clientY<y0?1:-1); y0=null; });
   /* ----- in and out of the calculators ----- */
-  const rest=()=>[...document.body.children].filter(x=>x!==T&&!/SCRIPT|STYLE/.test(x.tagName));
-  function open(){ T.hidden=false; document.body.classList.add("in-tower"); rest().forEach(x=>x.inert=true); setSide(); numbers(); mark(); }
-  function close(){ if(T.hidden)return; T.hidden=true; document.body.classList.remove("in-tower"); rest().forEach(x=>x.inert=false); }
+  const rest=()=>[...document.body.children].filter(x=>x!==T&&x.id!=="tabs"&&!/SCRIPT|STYLE/.test(x.tagName));
+  function open(){ T.hidden=false; document.body.classList.add("in-tower","over"); document.body.dataset.tool="tower"; document.body.classList.toggle("in-stop",at!=="out"); rest().forEach(x=>x.inert=true); if(window.tabsAt)tabsAt("tower"); setSide(); numbers(); mark(); }
+  function close(){ if(T.hidden)return; T.hidden=true; document.body.classList.remove("in-tower","in-stop"); rest().forEach(x=>x.inert=false); }
   const tool=showTool; showTool=function(n,h){ close(); tool(n,h); };
-  $("twAll").addEventListener("click",()=>showTool("home")); $("twLive").addEventListener("click",()=>showTool("viz3d")); $("twBld").addEventListener("click",()=>showTool("bld"));
-  const enterTower=()=>{ try{ history.pushState(null,"","#tower"); }catch(e){} open(); };
+  const enterTower=window.enterTower=()=>{ if(!T.hidden){ if(at!=="out")fly("out"); return; } try{ history.pushState(null,"","#tower"); }catch(e){} open(); };
   document.querySelectorAll("[data-tower]").forEach(b=>b.addEventListener("click",enterTower));
   const here=()=>/^#?(tower)?$/.test(location.hash);
   addEventListener("popstate",()=>{ if(here())open(); });
   addEventListener("resize",()=>{ if(!T.hidden)setSide(); });
   if(here())open();
+})();
+</script>
+<script>
+/* ---------- one bar, one tour, and my building in plain words ---------- */
+(function(){
+  "use strict";
+  const all=q=>[...document.querySelectorAll(q)], tabs=$("tabs"), calm=matchMedia("(prefers-reduced-motion: reduce)"), body=document.body;
+  /* ----- the highlight glides to whatever is chosen ----- */
+  window.glide=box=>{ const i=box.querySelector(".glider"), on=box.querySelector("[aria-current=page],[aria-pressed=true]"); if(!i)return; if(!on||!on.offsetWidth){ i.style.opacity=0; return; } const first=!i.style.width; if(first)i.style.transition="none"; i.style.opacity=1; i.style.width=on.offsetWidth+"px"; i.style.height=on.offsetHeight+"px"; i.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)"; if(first){ void i.offsetWidth; i.style.transition=""; } };
+  const TAB={tower:"tower",viz3d:"viz3d",usecases:"home",bld:"bld"};
+  window.tabsAt=n=>{ body.dataset.tool=n; body.classList.toggle("over",n==="tower"||n==="viz3d"); const t=TAB[n]||"home"; tabs.querySelectorAll("button").forEach(b=>b.dataset.t===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); glide(tabs); };
+  const tool=showTool; showTool=function(n,h){ tool(n,h); tabsAt(n); };
+  tabs.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; const t=b.dataset.t; if(t==="tower")enterTower(); else if(body.dataset.tool!==t)showTool(t); else scrollTo({top:0,behavior:calm.matches?"auto":"smooth"}); });
+  addEventListener("resize",()=>{ glide(tabs); glide($("glMode")); lens(); }); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>glide(tabs));
+  $("calcBack").addEventListener("click",()=>showTool("home"));
+  /* ----- the edge of the bar bends what is behind it, on computers whose browser can do it ----- */
+  let bent="";
+  function lens(){
+    if(!/Chrome\//.test(navigator.userAgent)||!matchMedia("(pointer: fine) and (min-width: 900px)").matches||!self.CSS||!CSS.supports("backdrop-filter","url(#a)"))return;
+    const w=tabs.offsetWidth,h=tabs.offsetHeight; if(!w||bent===w+"x"+h)return; bent=w+"x"+h; const r=h/2, k=13;
+    const map="<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"'><defs><linearGradient id='x'><stop stop-color='#f00'/><stop offset='1' stop-color='#000'/></linearGradient><linearGradient id='y' x2='0' y2='1'><stop stop-color='#0f0'/><stop offset='1' stop-color='#000'/></linearGradient><filter id='b'><feGaussianBlur stdDeviation='"+k*.55+"'/></filter></defs><rect width='100%' height='100%' fill='#000'/><rect width='100%' height='100%' rx='"+r+"' fill='url(#x)'/><rect width='100%' height='100%' rx='"+r+"' fill='url(#y)' style='mix-blend-mode:screen'/><rect x='"+k+"' y='"+k+"' width='"+(w-2*k)+"' height='"+(h-2*k)+"' rx='"+(r-k)+"' fill='#808000' filter='url(#b)'/></svg>";
+    let s=$("lensDefs"); if(!s){ s=document.createElement("div"); s.id="lensDefs"; s.setAttribute("aria-hidden","true"); s.style.cssText="position:absolute;width:0;height:0;overflow:hidden"; body.appendChild(s); }
+    s.innerHTML='<svg width="0" height="0"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,'+encodeURIComponent(map)+'" x="0" y="0" width="'+w+'" height="'+h+'" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+    tabs.style.backdropFilter="blur(5px) url(#lens) blur(3px) saturate(1.7)";
+  }
+  setTimeout(lens,300);
+
+  /* ----- my building, said the way you would say it ----- */
+  const PK=2.64;   // kW of cooling from a 9,000 BTU/h room unit, sold in Indonesia as 1 PK
+  const about=x=>F(x>=1000?Math.round(x/100)*100:x>=100?Math.round(x/10)*10:Math.round(x),0), plural=(n,a,b)=>F(n,0)+" "+(n===1?a:b);
+  window.plainBuilding=()=>{ const r=LAST.bld; if(!r||r.stop)return null; const o=r.o, d=r.main&&r.main.d, p=r.chw.p; return {r:r,o:o,city:$("bCity").value==="8"?"the place you entered":$("bCity").selectedOptions[0].text,
+    pk:about(r.plant/PK), pkEach:about(r.each/PK), chillers:plural(o.Ch||Math.round(r.plant/r.each),"chiller","chillers"), duct:d, pipe:p, people:r.people*o.fl}; };
+  const LINES=[
+    ["roof","heat","Heat thrown out at the roof","Cooling towers blow it into the sky.",b=>F(b.r.rej,0)+" kW"],
+    ["l30","air","Cool air for each floor",b=>"Carried above the desks in "+plural(b.o.Mn,"main duct","main ducts")+(b.duct?", each "+F(b.duct/10,0)+" cm wide.":"."),b=>F(b.r.airFloor*1000,0)+" L/s"],
+    ["plant","air","Fresh air from outside",b=>"Cleaned and cooled for "+F(b.people,0)+" people.",b=>F(b.r.oa*1000,0)+" L/s"],
+    ["riser","cold","Cold water going up",b=>b.pipe?"Through "+(b.pipe.n>1?plural(b.pipe.n,"pipe","pipes")+", each ":"a pipe ")+"about "+F(PIPES[b.pipe.i][1]/10,0)+" cm wide.":"No standard pipe is big enough. See the checks.",b=>F(b.r.chw.Q*1000,0)+" L/s"],
+    ["base","cold","Machines that make the cold",b=>"Each does the work of about "+b.pkEach+" home air conditioners.",b=>b.chillers]];
+  const say=x=>typeof x==="function"?x:()=>x;
+  $("bLines").innerHTML=LINES.map(l=>'<li><button type="button" data-step="'+l[0]+'"><i class="dot '+l[1]+'"></i><b>'+l[2]+'</b><strong></strong><svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></li>').join("");
+  function easy(){
+    const b=plainBuilding(), g=val("bWWR",50); all("#bGl button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===g)), all("#bGl button").forEach(x=>x.classList.toggle("on",+x.dataset.v===g));
+    $("bLines").hidden=!b; $("bSee").disabled=$("bPdf").disabled=!b;
+    if(!b){ $("bSay").textContent=(LAST.bld&&LAST.bld.stop)||""; $("bSayN").textContent="Open For engineers below to change it."; $("bFlag").hidden=true; return; }
+    $("bSay").innerHTML="A "+F(b.o.fl,0)+" floor office building in "+b.city+" needs about <b>"+F(b.r.plant,0)+" kW of cooling</b>.";
+    $("bSayN").textContent="That is like "+b.pk+" home air conditioners (1 PK) running at the same time. It is an early estimate, for planning only.";
+    [...$("bLines").children].forEach((li,i)=>{ li.querySelector("strong").textContent=LINES[i][4](b); li.querySelector("span").textContent=say(LINES[i][3])(b); });
+    const v=[...$("bVerdict").children], bad=v.filter(x=>x.classList.contains("bad")).length, warn=v.filter(x=>x.classList.contains("warn")).length, f=$("bFlag"); f.hidden=!(bad+warn); f.classList.toggle("bad",bad>0); f.innerHTML="<span>"+(bad?plural(bad,"thing needs","things need")+" fixing":plural(warn,"thing is","things are")+" worth checking")+"</span><u>Show me</u>";
+  }
+  const calc=calcBld; calcBld=function(){ calc.apply(this,arguments); easy(); }; easy();
+  $("bGl").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; const i=$("bWWR"); i.value=b.dataset.v; i.dispatchEvent(new Event("input",{bubbles:true})); easy(); });
+  $("bFlag").addEventListener("click",()=>{ $("bEng").open=true; $("bVerdict").scrollIntoView({block:"center",behavior:calm.matches?"auto":"smooth"}); });
+  $("bLines").addEventListener("click",e=>{ const b=e.target.closest("[data-step]"); if(b)startTour(b.dataset.step,true); });
+  $("bSee").addEventListener("click",()=>{ showTool("viz3d"); MEPLook("xray"); });
+
+  /* ----- the tour: it plays by itself, and any button takes over ----- */
+  const num=(v,t)=>"<b>"+v+"</b>"+t, W=b=>b;
+  const STEPS=[
+    {id:"all",at:"xall",pic:"out",h:"Behind the walls",p:"Three things keep these floors cool. Blue is cold water, pale green is air, and orange is heat on its way out.",n:b=>num(b.pk,"home air conditioners would do the same job")},
+    {id:"base",at:"base",pic:"base",h:"Cold starts in the basement",p:"These big machines are chillers. They work like the back of a fridge, and make cold water for the whole building.",n:b=>num(b.chillers,"running on the hottest day")},
+    {id:"riser",at:"pipes",pic:"riser",h:"Cold water climbs the tower",p:"Pumps push it up to every floor. It soaks up the warmth there and comes back down to be cooled again.",n:b=>num(F(b.r.chw.Q*1000,0)+" litres","every second")},
+    {id:"plant",at:"plant",pic:"plant",h:"Fresh air comes in halfway up",p:"People need clean air too. These machines filter and cool outdoor air, then send it to the floors above and below.",n:b=>num(F(b.people,0)+" people","to breathe for")},
+    {id:"l30",at:"l30",pic:"duct",h:"Cool air reaches the desks",p:"The round metal pipe is a duct. It spreads cool air above the office, slowly enough that nobody hears it.",n:b=>b.duct?num(F(b.duct/10,0)+" cm wide","so the air stays quiet"):""},
+    {id:"roof",at:"roof",pic:"roof",h:"The heat leaves at the roof",p:"All the warmth from people, computers and the sun ends up here. Fans blow it into the sky.",n:b=>num(F(b.r.rej,0)+" kW","of heat, every hour of the hottest afternoon").replace(", every hour of the hottest afternoon"," on the hottest afternoon")},
+    {id:"end",at:"tower",pic:"out",h:"Now try your own building",p:"Choose a city and a size. Every number you just saw changes to match.",n:()=>"",next:"Size my building",back:"Look around"}];
+  const wrap=$("glWrap"), T=$("tour"), LONG=9500; let at=-1, held=false, from="", t0=0, acc=0, raf=0, one=false;
+  $("tourDots").innerHTML=STEPS.slice(0,-1).map(()=>"<i></i>").join("");
+  const look=()=>window.MEPViewer, shown=()=>look()&&look().view;
+  const shot=p=>{ const up=matchMedia("(orientation: portrait)").matches, n=p==="duct"?"in-"+(up?"p":"l")+"-630":p+"-"+(up?"p":"l"); return "tower/"+(PICS_READY.includes(n)||p==="duct"||p==="out"?n:"out-"+(up?"p":"l"))+".webp"; };
+  window.MEPLook=m=>{ const go=()=>look().mode(m); if(look())go(); else window.__look=m; };
+  addEventListener("mep3d",()=>{ if(at>=0)scene(); else if(window.__look&&shown())look().mode(window.__look); window.__look=""; });
+  function scene(){ const s=STEPS[at], g=$("glPic"); if(shown()){ g.hidden=true; look().go(s.at); } else { g.hidden=false; const u=shot(s.pic); if(g.getAttribute("src")!==u)g.src=u; } }
+  function show(i){
+    at=i; acc=0; t0=performance.now(); const s=STEPS[i], b=plainBuilding(), last=i===STEPS.length-1;
+    $("tourH").textContent=s.h; $("tourP").textContent=s.p; $("tourN").innerHTML=b?s.n(b):""; const y=$("tourBody"); y.classList.remove("in"); void y.offsetWidth; y.classList.add("in");
+    [...$("tourDots").children].forEach((d,j)=>{ d.classList.toggle("on",j<i); d.classList.toggle("now",j===i); d.style.setProperty("--f",0); });
+    $("tourBack").textContent=s.back||"Back"; $("tourBack").hidden=i===0; $("tourNext").textContent=s.next||"Next"; $("tourHold").hidden=last||calm.matches; scene(); requestAnimationFrame(()=>look()&&look().pads());
+  }
+  function run(now){ raf=0; if(at<0)return; const last=at===STEPS.length-1; if(!held&&!last&&!calm.matches&&!document.hidden){ if(now-t0<400)acc+=now-t0; const d=$("tourDots").children[at], f=Math.min(1,acc/LONG); d.style.setProperty("--f",f.toFixed(3)); if(f>=1)show(at+1); } t0=now; raf=requestAnimationFrame(run); }
+  const hold=h=>{ held=h; T.classList.toggle("held",h); $("tourHold").setAttribute("aria-label",h?"Play the tour":"Pause the tour"); };
+  window.startTour=(id,stay)=>{
+    const i=Math.max(0,STEPS.findIndex(s=>s.id===({duct:"l30"}[id]||id))); from=body.dataset.tool||"tower"; if(from==="viz3d")from=""; if(from!=="")showTool("viz3d");
+    T.hidden=false; wrap.classList.add("touring"); body.classList.add("touring"); hold(!!stay||!!id||calm.matches); show(i); if(!raf)raf=requestAnimationFrame(run); $("tourNext").focus({preventScroll:true});
+  };
+  function stop(go){ if(at<0)return; at=-1; T.hidden=true; $("glPic").hidden=true; wrap.classList.remove("touring"); body.classList.remove("touring"); if(look()&&shown())look().mode("out"); if(go==="tower")enterTower(); else if(go)showTool(go); }
+  $("tourNext").addEventListener("click",()=>{ if(at===STEPS.length-1)stop("bld"); else show(at+1); });
+  $("tourBack").addEventListener("click",()=>{ if(at===STEPS.length-1)stop(); else show(at-1); });
+  $("tourHold").addEventListener("click",()=>hold(!held)); $("tourX").addEventListener("click",()=>stop(from||"")); T.addEventListener("pointerdown",e=>{ if(!e.target.closest("button"))hold(true); });
+  wrap.addEventListener("pointerdown",e=>{ if(at>=0&&e.target.tagName==="CANVAS")hold(true); });
+  addEventListener("keydown",e=>{ if(at<0)return; if(e.key==="Escape")stop(from||""); else if(e.key==="ArrowRight"&&at<STEPS.length-1)show(at+1); else if(e.key==="ArrowLeft"&&at>0)show(at-1); else return; e.preventDefault(); e.stopPropagation(); },true);
+  new MutationObserver(()=>{ if(at>=0&&!$("tool-viz3d").classList.contains("active"))stop(); }).observe($("tool-viz3d"),{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("click",e=>{ if(e.target.closest("[data-tour]"))startTour(); else if(e.target.closest("[data-look]"))showTool("viz3d"); });
+  tabsAt(!$("tower").hidden?"tower":(document.querySelector(".tool.active")||{id:"tool-home"}).id.slice(5));
+  if(location.hash==="#tour")startTour();
+  // the live tower is fetched quietly while the first page is read, so looking inside starts at once
+  const net=navigator.connection; if(self.fetch&&!(net&&(net.saveData||/2g|3g/.test(net.effectiveType||""))))setTimeout(()=>{ if(window.MEPLoad)MEPLoad(true); },3500);
 })();
 </script>
 </body>
