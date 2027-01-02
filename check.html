@@ -581,6 +581,7 @@ body[data-tool=viz3d]{overflow:hidden}
 #bimLevel{margin-top:10px}#bimLevel[hidden]{display:none}
 @media (min-width:900px){.glsheet{left:auto;right:14px;top:70px;bottom:14px;width:420px;max-height:none;border-radius:26px}.glsheet .ctl{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.glpick,.tour,.glsheet,#tourBody.in>*,.gltop{animation:none;transition:none}}
+.nogl~.glsheet h4:first-of-type,.nogl~.glsheet .glin{display:none}
 .bin .bmore{margin:22px 0 2px} .bin details.method{margin:10px 0 0} .bin .method-body{padding-top:0} .bin .method-body .field:first-child{border-top:0}
 .bsys h3{font-size:16px;font-weight:600;margin:18px 0 8px} .bsys .results{margin-bottom:0} .bsys .stat{display:flex;flex-direction:column;align-items:flex-start} .bsys .stat .linkbtn{margin-top:auto;padding-top:8px;text-align:left;font-size:14px}
 #tool-bld .acts>.acts{margin:0;display:contents} #tool-bld .totower{margin:18px 0}
@@ -2832,6 +2833,11 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   $("plFit").addEventListener("click",()=>{ D.mine=false; air(); range(); all(); });
   P.tap=h=>{ if(h.k==="duct"){ choose("duct"); return true; } if(h.wall&&at==="floors"){ choose("glass",true); return true; } return false; };
   P.home=()=>{ choose(at,true); };
+  /* ----- the menu works even where the tower can't be drawn ----- */
+  P.sheet=o=>{ const s=$("glSheet"); if(s.hidden===!o)return; s.hidden=!o; document.body.classList.toggle("sheet",o); (o?$("glShut"):$("glMore")).focus({preventScroll:true}); };
+  $("glMore").addEventListener("click",()=>P.sheet(true)); $("glShut").addEventListener("click",()=>P.sheet(false)); addEventListener("keydown",e=>{ if(e.key==="Escape")P.sheet(false); });
+  wrap.addEventListener("pointerdown",()=>P.sheet(false));
+  $("tool-viz3d").addEventListener("click",e=>{ const x=e.target.closest("[data-open]"); if(x){ P.sheet(false); showTool(x.dataset.open); } else if(e.target.closest("[data-film]"))P.sheet(false); });
   /* ----- keep up with everything else ----- */
   const calc=calcBld; calcBld=function(){ calc.apply(this,arguments); P.refresh(); };
   const tool=showTool; showTool=function(n,h){ if(n==="duct"&&$("tool-viz3d").classList.contains("active")&&b){ $("ductShape").querySelector('[data-v="round"]').click(); [["dQ",Math.round(D.q*10000)/10],["dD",D.d]].forEach(x=>{ $(x[0]).value=x[1]; $(x[0]).dispatchEvent(new Event("input",{bubbles:true})); }); } tool(n,h); if(n==="viz3d"){ P.refresh(); requestAnimationFrame(()=>glide($("plT"))); } };

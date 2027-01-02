@@ -378,11 +378,10 @@ function goto(k,now){ if(k==="free"){ here=k; if(mode==="xray"||L.xray||!L.insid
 function bind(){
   el("glGo").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b)goto(b.dataset.p); });
 on("glX",function(){ goto(here!=="xall"?"xall":window.Play&&Play.at()==="duct"?"cut":"tower"); }); on("glHome",function(){ home(); });
-  el("tool-viz3d").addEventListener("click",function(e){ if(e.target.closest("[data-x]")){ unpick(); return; } var b=e.target.closest("[data-open]"); if(b){ sheet(false); showTool(b.dataset.open); } });
+  el("tool-viz3d").addEventListener("click",function(e){ if(e.target.closest("[data-x]")){ unpick(); } });
   el("glTags").innerHTML=TAGS.map(function(t){ return '<button type="button" class="gltag" data-k="'+t[0]+'"></button>'; }).join("");
   el("glTags").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b)pick(b.dataset.k); });
   el("glFrom").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ sheet(false); goto(b.dataset.p); } });
-  on("glMore",function(){ sheet(true); }); on("glShut",function(){ sheet(false); });
   var S=function(id,f){ el(id).addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b)return; seg(id,b.dataset.v); f(b.dataset.v); }); };
   S("bimView",function(v){ unpick(); L.setView(v); L.orb=null; here=""; mode=L.inside?"in":"out"; chips(); walkText(); sheet(false); el("bimLevel").hidden=v!=="plan"; size(); say({"3d":"Free view.",plan:"Cut just above the floor you pick.",section:"Cut through the middle, so the plant and the risers show.",elevation:"Straight on."}[v]); });
   S("bimStyle",function(v){ L.setStyle(v); }); S("bimDetail",function(v){ cap={coarse:1,medium:1.5,fine:2.5}[v]; q=1; L.trees&&(L.trees.visible=v!=="coarse"); size(); });
@@ -397,7 +396,7 @@ on("glX",function(){ goto(here!=="xall"?"xall":window.Play&&Play.at()==="duct"?"
   cv.addEventListener("wheel",function(e){ e.preventDefault(); L.spin=L.drift=0; L.push(-clamp(e.deltaY,-120,120)*.0028*L.pace()); hint(); },{passive:false});
   var K={KeyW:"f",ArrowUp:"f",KeyS:"b",ArrowDown:"b",KeyA:"l",ArrowLeft:"l",KeyD:"r",ArrowRight:"r",KeyE:"u",Space:"u",KeyQ:"d",ShiftLeft:"s",ShiftRight:"s"};
   cv.addEventListener("keydown",function(e){ if(K[e.code]&&!e.ctrlKey&&!e.metaKey){ L.keys[K[e.code]]=1; L.spin=L.drift=0; e.preventDefault(); hint(); } });
-  addEventListener("keyup",function(e){ if(K[e.code])L.keys[K[e.code]]=0; }); cv.addEventListener("blur",function(){ L.keys={}; }); addEventListener("keydown",function(e){ if(e.key==="Escape"&&!el("glSheet").hidden)sheet(false); });
+  addEventListener("keyup",function(e){ if(K[e.code])L.keys[K[e.code]]=0; }); cv.addEventListener("blur",function(){ L.keys={}; });
   var st=el("glStick"), nub=st.firstElementChild, id=null, mv=function(e){ var r=st.getBoundingClientRect(), x=(e.clientX-r.left-r.width/2)/(r.width*.36), y=(e.clientY-r.top-r.height/2)/(r.height*.36), m=Math.hypot(x,y); if(m>1){ x/=m; y/=m; } nub.style.transform="translate("+x*34+"px,"+y*34+"px)"; var d=function(v){ return Math.abs(v)<.12?0:v; }; L.joy=[d(x),d(y)]; };
   st.addEventListener("pointerdown",function(e){ id=e.pointerId; st.setPointerCapture(id); mv(e); hint(); mark(""); e.preventDefault(); }); st.addEventListener("pointermove",function(e){ if(e.pointerId===id)mv(e); }); var off=function(e){ if(e.pointerId!==id)return; id=null; L.joy=[0,0]; nub.style.transform=""; }; st.addEventListener("pointerup",off); st.addEventListener("pointercancel",off);
   [["glUp",1],["glDown",-1]].forEach(function(b){ var n=el(b[0]), s=function(v){ return function(e){ L.lift=v; if(v){ n.setPointerCapture(e.pointerId); hint(); mark(""); } e.preventDefault(); }; }; n.addEventListener("pointerdown",s(b[1])); n.addEventListener("pointerup",s(0)); n.addEventListener("pointercancel",s(0)); n.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" ")L.push(0,0,b[1]*L.pace()*.3); }); n.addEventListener("contextmenu",function(e){ e.preventDefault(); }); });
@@ -406,7 +405,7 @@ function home(){ unpick(); if(window.Play&&Play.at()!=="duct"){ goto("tower"); P
 function hint(){ el("glHint").classList.add("gone"); }
 function hintFor(){ var h=el("glHint"); h.classList.remove("gone"); h.dataset.w=L.mode==="turn"||L.then?"turn":"move"; }
 function tap(e){ if(wrap.classList.contains("touring"))return; var r=cv.getBoundingClientRect(), h=L.ray((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2); if(h&&wrap.dataset.play==="1"&&window.Play&&Play.tap(h))return; if(!h||!h.k){ unpick(); return; } pick(h.k); say(PARTS[h.k].n+". Its numbers are under Selected part."); }
-function sheet(o){ var s=el("glSheet"); if(s.hidden===!o)return; s.hidden=!o; document.body.classList.toggle("sheet",o); (o?el("glShut"):el("glMore")).focus({preventScroll:true}); }
+function sheet(o){ if(window.Play)Play.sheet(o); }
 function size(){ if(!L)return; var w=wrap.clientWidth,h=wrap.clientHeight; if(!w||!h)return; R.setPixelRatio(Math.min(window.devicePixelRatio||1,cap)*q); R.setSize(w,h,false); L.h=h; L.lens(w,h); L.u.uPx.value=R.domElement.height/(2*Math.tan(L.cam.fov*Math.PI/360)); L.need=true; }
 var TP=null;
 function tags(){ if(!TP)TP=new THREE.Vector3(); var box=el("glTags").children, w=wrap.clientWidth,h=wrap.clientHeight, used=[], op=L.open()&&!wrap.classList.contains("touring"); TAGS.forEach(function(t,i){ var b=box[i], p=t[1], far=Math.hypot(L.pos.x,L.pos.z); TP.set(p[0],L.rise(p[2]),18-p[1]); var d=TP.distanceTo(L.pos); TP.project(L.cam); var x=(TP.x+1)/2*w,y=(1-TP.y)/2*h, ok=op&&TP.z<1&&x>30&&x<w-30&&y>124&&y<h-(wrap.dataset.play==="1"?L.padB+20:100)&&d>6&&here!=="cut"&&here!=="tower"&&d<520&&far>0&&L.lit(t[0])&&!(t[0]==="duct"&&L.view==="plan"&&L.level!==30); used.forEach(function(u){ if(Math.abs(u[0]-x)<150&&Math.abs(u[1]-y)<30)ok=false; }); b.style.display=ok?"":"none"; if(!ok)return; used.push([x,y]); var s=PARTS[t[0]].n+" "+value(t[0]); if(b._s!==s){ b._s=s; b.innerHTML=esc(PARTS[t[0]].n)+" <b>"+esc(value(t[0]))+"</b>"; } b.style.transform="translate("+clamp(x,b.offsetWidth/2+6,w-b.offsetWidth/2-6).toFixed(1)+"px,"+y.toFixed(1)+"px) translate(-50%,-50%)"; });
