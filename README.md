@@ -33,7 +33,11 @@ The building is a picture of how the parts sit together. It is not a design: lou
 
 ## 3D System Viewer
 
-The viewer builds a plant room in Three.js from your own numbers: the duct network follows the Duct Sizer section, the pipe pair follows the Pipe Hydraulics bore, and both rebuild when an input changes. It has 3D, plan, section and elevation views, three detail levels and four visual styles. Ducts above 1400 × 1000 mm or Ø 1100 mm are drawn at that limit, and the viewer says so. Build notes are in [README-V3.md](README-V3.md) and [README-V4.md](README-V4.md). Earlier versions used downloaded CC0 models, which are still in `models/` and credited in [ASSETS.md](ASSETS.md).
+The same tower, drawn live in Three.js, to move through by hand: a stick and two buttons on a phone, the mouse and W A S D on a computer. You can fly round it, step up to the garden, go up to the cooling towers, or take the walls off and go through the floors, the plant levels, the riser and the basement. The ducts on every office floor follow the Duct Sizer section and the floor pipes follow the Pipe Hydraulics bore, and both change when an input changes. Main risers and plant are drawn at a fixed size. Tapping a part shows its live numbers and opens its calculator. It has 3D, plan, section and elevation views, a plan of any floor, three detail levels, four visual styles, and switches for each system.
+
+`tower/live.js` is the viewer and loads only when the page is opened. `tower/live.bin` holds the tower and the city with the dusk light already worked out for every corner, and `tower/live-*.webp` are the sky, the ground and the trees. All of it comes from the same original model as the film. The view lowers its sharpness by itself when a device is slow. Without WebGL the page shows a still picture and every calculator keeps working.
+
+[README-V3.md](README-V3.md) and [README-V4.md](README-V4.md) describe the earlier plant room, which the tower replaced. The CC0 models it once used are still in `models/` and credited in [ASSETS.md](ASSETS.md).
 
 ## Use
 
