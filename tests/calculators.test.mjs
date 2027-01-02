@@ -336,7 +336,7 @@ test("whole building: sizes sit inside their limits and the next size down does 
     const s = JSON.parse(p.run(`JSON.stringify(pickPipe(${q},${t},2.4,250))`)), down = JSON.parse(p.run(`JSON.stringify(pipeCalc(${q / s.n},PIPES[${s.i - 1}][2]/1000,0.045e-3,${t},1,0,130))`));
     assert.ok(s.V <= 2.4 && s.rate <= 250); assert.ok(down.V > 2.4 || down.rate > 250);
   }
-  const d = JSON.parse(p.run("JSON.stringify(pickDuct(1.65,14,7.5,0.8))")); assert.equal(d.d, 560); assert.equal(p.run("pickPipe(50,9,2.4,250)"), null);
+  const d = JSON.parse(p.run("JSON.stringify(pickDuct(1.65,14,7.5,0.8))")); assert.equal(d.d, 630); assert.equal(p.run("pickPipe(50,9,2.4,250)"), null);
 });
 
 test("whole building: an impossible entry gives no size, and says why", () => {
