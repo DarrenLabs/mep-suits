@@ -451,11 +451,13 @@ body.in-tower{overflow:hidden}
 @media (orientation:landscape) and (max-height:640px){ #tower .tw-hello{top:50%;bottom:auto;transform:translateY(-50%);width:42vw} .tw-hello h2{font-size:30px!important} .tw-hello p{font-size:16px;margin-top:8px} #tower .tw-two{margin-top:14px} }
 .totower{display:block;width:100%;height:150px;margin:0;border:0;border-radius:12px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--font);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden} .totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
 @media (orientation:landscape){ .tw-shade{background:linear-gradient(90deg,rgba(12,14,19,.74),rgba(12,14,19,.50) 24%,rgba(12,14,19,0) 46%),linear-gradient(0deg,rgba(10,12,16,.46),rgba(10,12,16,0) 30%)} #tower:not([data-at=out]) .tw-shade{opacity:.35} .tw-hello :is(h2,p){text-shadow:0 1px 18px rgba(0,0,0,.35)} }
+.tw-calc{margin:0 0 4px;color:var(--dim)} .tw-calc b{font-weight:600;font-size:22px;color:var(--on);font-variant-numeric:tabular-nums} .tw-calc small{font-size:16px;margin-left:3px}
 
 /* ---------- glass: only on things you press that float over a picture, never on a page of text ---------- */
 :root{--spring:cubic-bezier(.3,1.25,.4,1);--g-bg:rgba(52,56,68,.40);--g-solid:rgba(27,29,35,.93);--g-ink:#F8F6F2;--g-dim:rgba(248,246,242,.74);--g-rim:rgba(255,255,255,.55);--g-hi:rgba(255,255,255,.16);--g-fill:rgba(255,255,255,.17)}
 @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0.000,0.038,0.129,0.247,0.375,0.499,0.612,0.710,0.792,0.859,0.910,0.949,0.977,0.996,1.009,1.016,1.019,1.020,1.019,1.017,1.015,1.012,1.010,1.008,1.000)}}
-.glass{position:relative;color:var(--g-ink);background:var(--g-bg);-webkit-backdrop-filter:blur(18px) saturate(1.75);backdrop-filter:blur(18px) saturate(1.75);box-shadow:inset 0 1px 1px var(--g-hi),inset 0 -6px 14px -10px rgba(255,255,255,.22),0 10px 32px rgba(0,0,0,.30)}
+.glseg,.round,.gllift button{position:relative}
+.glass{color:var(--g-ink);background:var(--g-bg);-webkit-backdrop-filter:blur(18px) saturate(1.75);backdrop-filter:blur(18px) saturate(1.75);box-shadow:inset 0 1px 1px var(--g-hi),inset 0 -6px 14px -10px rgba(255,255,255,.22),0 10px 32px rgba(0,0,0,.30)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--g-rim),rgba(255,255,255,.10) 32%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.30));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--g-solid)}}
 .flat .glass{background:var(--g-solid);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -2559,6 +2561,8 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
      facts:()=>[["Load",F(LAST.water.load/3.51685,1)+" TR"],["Flow and return",F(val("cTF",6),1)+" / "+F(val("cTR",12),1)+" °C"],["Mass flow",LAST.water.noDT?"?":F(LAST.water.mdot,2)+" kg/s"]],
      ctl:[{t:"range",l:"Load",i:"cLoad",a:20,b:12000,s:10,u:"kW"},{t:"seg",l:"Temperature difference, K",o:[5,6,7,8,10].map(d=>[d,d]),get:()=>Math.round(LAST.water.dT*10)/10,set:v=>set("cTR",val("cTF",6)+ +v)}],
      check:()=>worst("cVerdict"),tags:{l:[["Chiller",[1135,458]]],p:[["Chiller",[677,700]]]}}];
+  // the one number on each stop, for the whole building
+  const HIS={roof:b=>[sm(F(b.r.rej,0),"kW"),"of heat on the hottest afternoon"],duct:b=>b.duct?[sm(F(b.duct/10,0),"cm wide"),"with "+b.o.Mn+" like it on every floor"]:["?","No standard duct fits. Check your building."],plant:b=>[sm(F(b.people,0),"people"),"to breathe for"],riser:b=>[sm(F(b.r.chw.Q*1000,0),"litres"),"of cold water every second"],base:b=>[sm(F(b.o.Ch,0),b.o.Ch===1?"chiller":"chillers"),"running on the hottest day"]};
   const FILMS={p:["roof","duct","plant"],l:["duct"]}, LIVE=()=>FILMS[up.matches?"p":"l"], live=id=>id==="out"||LIVE().includes(id);      // stops with a film for this shape of screen; the others open in the live tower
   const BY={}; S.forEach(s=>BY[s.id]=s);
   // where each label meets the tower in the opening picture
@@ -2567,7 +2571,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const esc2=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"), show=(el,on)=>el.classList.toggle("show",on), pic=id=>id==="duct"?"in-"+side+"-"+near():id+"-"+side, txt=x=>typeof x==="function"?x():x;
   /* ----- build the panels once ----- */
   const nav=()=>{ const l=LIVE(); $("twNav").hidden=l.length<2; $("twNav").innerHTML=S.filter(s=>l.includes(s.id)).map(s=>'<button type="button" data-go="'+s.id+'">'+s.nav+"</button>").join(""); };
-  $("twPanels").innerHTML=S.map(s=>'<div class="tw-panel tw-stop glass" data-s="'+s.id+'"><h2>'+s.ph+'</h2><p class="tw-what">'+s.pt+'</p><p class="tw-big" aria-live="polite"></p><p class="tw-un"></p><details class="tw-more"><summary>Change the numbers</summary><dl class="tw-facts"></dl>'+s.ctl.map((c,i)=>{ const id="tw_"+s.id+i;
+  $("twPanels").innerHTML=S.map(s=>'<div class="tw-panel tw-stop glass" data-s="'+s.id+'"><h2>'+s.ph+'</h2><p class="tw-what">'+s.pt+'</p><p class="tw-big"></p><p class="tw-un"></p><details class="tw-more"><summary>Change the numbers</summary><p class="tw-calc" aria-live="polite"><b></b> <span></span></p><dl class="tw-facts"></dl>'+s.ctl.map((c,i)=>{ const id="tw_"+s.id+i;
     return c.t==="seg"?'<div class="tw-dl" id="'+id+'">'+c.l+'</div><div class="tw-dia" data-c="'+i+'" role="group" aria-labelledby="'+id+'">'+c.o.map(o=>'<button type="button" data-d="'+o[0]+'">'+o[1]+"</button>").join("")+"</div>"
       :'<div class="tw-air"><label for="'+id+'">'+c.l+'</label><output for="'+id+'"></output><input id="'+id+'" data-c="'+i+'" type="range" min="'+c.a+'" max="'+c.b+'" step="'+c.s+'"/></div>'; }).join("")+
     '<p class="tw-check"></p><p class="tw-need"> <button type="button" data-take="'+s.use+'">Use its numbers</button></p><button class="tw-go" type="button" data-open="'+s.id+'">'+s.open+'</button></details><button class="tw-back" type="button" data-go="out">Back to the tower</button></div>').join("");
@@ -2576,7 +2580,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   /* ----- the numbers, always the calculator's own ----- */
   function numbers(){
     S.forEach(s=>{
-      const p=panel(s.id); p.querySelector(".tw-big").innerHTML=s.big(); p.querySelector(".tw-un").textContent=s.what();
+      const p=panel(s.id); const pb=window.plainBuilding&&plainBuilding(), big=pb?HIS[s.id](pb):[s.big(),s.what()]; p.querySelector(".tw-big").innerHTML=big[0]; p.querySelector(".tw-un").textContent=big[1]; p.querySelector(".tw-calc b").innerHTML=s.big(); p.querySelector(".tw-calc span").textContent=s.what();
       p.querySelector(".tw-facts").innerHTML=s.facts().map(f=>"<div><dt>"+f[0]+"</dt><dd>"+esc2(f[1])+"</dd></div>").join("");
       s.ctl.forEach((c,i)=>{ const e=p.querySelector('[data-c="'+i+'"]');
         if(c.t==="seg"){ const v=c.get(); [...e.children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===v)); return; }
@@ -2653,6 +2657,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   function open(){ T.hidden=false; document.body.classList.add("in-tower","over"); document.body.dataset.tool="tower"; document.body.classList.toggle("in-stop",at!=="out"); rest().forEach(x=>x.inert=true); if(window.tabsAt)tabsAt("tower"); setSide(); numbers(); mark(); }
   function close(){ if(T.hidden)return; T.hidden=true; document.body.classList.remove("in-tower","in-stop"); rest().forEach(x=>x.inert=false); }
   const tool=showTool; showTool=function(n,h){ close(); tool(n,h); };
+  window.twNumbers=numbers;
   const enterTower=window.enterTower=()=>{ if(!T.hidden){ if(at!=="out")fly("out"); return; } try{ history.pushState(null,"","#tower"); }catch(e){} open(); };
   document.querySelectorAll("[data-tower]").forEach(b=>b.addEventListener("click",enterTower));
   const here=()=>/^#?(tower)?$/.test(location.hash);
@@ -2672,6 +2677,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   window.tabsAt=n=>{ body.dataset.tool=n; body.classList.toggle("over",n==="tower"||n==="viz3d"); const t=TAB[n]||"home"; tabs.querySelectorAll("button").forEach(b=>b.dataset.t===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); glide(tabs); };
   const tool=showTool; showTool=function(n,h){ tool(n,h); tabsAt(n); };
   tabs.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; const t=b.dataset.t; if(t==="tower")enterTower(); else if(body.dataset.tool!==t)showTool(t); else scrollTo({top:0,behavior:calm.matches?"auto":"smooth"}); });
+  setTimeout(()=>window.twNumbers&&twNumbers(),0);
   addEventListener("resize",()=>{ glide(tabs); glide($("glMode")); lens(); }); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>glide(tabs));
   $("calcBack").addEventListener("click",()=>showTool("home"));
   /* ----- the edge of the bar bends what is behind it, on computers whose browser can do it ----- */
