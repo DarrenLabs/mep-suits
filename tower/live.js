@@ -333,13 +333,13 @@ function pick(k,quiet){ var p=PARTS[k], b=el("bimProps"); L.select(k); if(!p){ b
 function on(id,f){ el(id).addEventListener("click",f); }
 function mark(k){ [].forEach.call(el("glGo").children,function(b){ b.setAttribute("aria-pressed",b.dataset.p===k); }); }
 function seg(id,v){ [].forEach.call(el(id).querySelectorAll("button"),function(b){ var o=b.dataset.v===v; b.classList.toggle("on",o); b.setAttribute("aria-pressed",o); }); }
-var MODES={out:["tower","street","garden","sky"],xray:["xall","xcold","xair","xheat"],"in":["l30","plant","riser","base","roof"]}, mode="out", here="tower", DOT={xcold:"cold",xair:"air",xheat:"heat"};
-function modeOf(k){ for(var m in MODES)if(MODES[m].indexOf(k)>=0)return m; return L.PLACES[k]&&L.PLACES[k].xray?"xray":"in"; }
-function chips(){ if(el("glGo")._m!==mode){ el("glGo")._m=mode; el("glGo").innerHTML=MODES[mode].map(function(k){ return '<button type="button" data-p="'+k+'" aria-pressed="false">'+(DOT[k]?'<i class="dot '+DOT[k]+'"></i>':"")+L.PLACES[k].n+"</button>"; }).join(""); el("glGo").scrollLeft=0; } mark(here); [].forEach.call(el("glMode").querySelectorAll("button"),function(b){ b.setAttribute("aria-pressed",b.dataset.m===mode); }); if(window.glide)glide(el("glMode")); }
-function walkText(){ if(!L)return; var w=L.mode!=="turn"&&!L.then; wrap.classList.toggle("walk",w); wrap.dataset.m=mode; var b=el("glFree"); b.setAttribute("aria-pressed",w); b.lastElementChild.textContent=w?"Go round it":"Move freely"; }
+var MODES={out:["tower","free"],xray:["xall","xcold","xair","xheat"],"in":["l30","plant","riser","base","roof"]}, mode="out", here="tower", DOT={xcold:"cold",xair:"air",xheat:"heat"};
+function modeOf(k){ if(/^(street|garden|sky)$/.test(k))return "out"; for(var m in MODES)if(MODES[m].indexOf(k)>=0)return m; return L.PLACES[k]&&L.PLACES[k].xray?"xray":"in"; }
+function chips(){ if(el("glGo")._m!==mode){ el("glGo")._m=mode; el("glGo").innerHTML=MODES[mode].map(function(k){ return '<button type="button" data-p="'+k+'" aria-pressed="false">'+(DOT[k]?'<i class="dot '+DOT[k]+'"></i>':"")+(k==="free"?"Move freely":k==="tower"?"Go round":L.PLACES[k].n)+"</button>"; }).join(""); el("glGo").scrollLeft=0; } mark(here); [].forEach.call(el("glMode").querySelectorAll("button"),function(b){ b.setAttribute("aria-pressed",b.dataset.m===mode); }); if(window.glide)glide(el("glMode")); }
+function walkText(){ if(!L)return; var w=L.mode!=="turn"&&!L.then; wrap.classList.toggle("walk",w); wrap.dataset.m=mode; if(mode==="out"){ here=w?"free":L.view==="3d"?"tower":""; mark(here); } }
 function pads(){ if(!L||!wrap.clientHeight)return; var W=wrap.clientWidth,H=wrap.clientHeight,t=0,b=0,x=0, c=el("tour"); if(wrap.classList.contains("touring")){ var r=c.getBoundingClientRect(); if(r.width>W*.6)b=Math.max(0,H-r.top); else x=r.right; t=10; } else { t=W<900?118:70; b=W<900?84:130; } L.pad(t,b,x); }
-function goto(k,now){ var q=L.PLACES[k], was=mode, tour=wrap.classList.contains("touring"); mode=modeOf(k); here=k; pads();
-  if(q.xray&&was==="xray"&&L.xray&&L.mode==="turn"&&!L.fly&&!tour)L.setFocus(q.focus||""); else { L.place(k,now); L.spin=still?0:.045; L.drift=tour&&!still?9:0; }
+function goto(k,now){ if(k==="free"){ L.then=null; L.fly=null; L.mode="move"; L.spin=L.drift=0; unpick(); walkText(); hintFor(); return; } var q=L.PLACES[k], was=mode, tour=wrap.classList.contains("touring"); mode=modeOf(k); here=k; pads();
+  if(q.xray&&was==="xray"&&L.xray&&L.mode==="turn"&&!L.fly&&!tour)L.setFocus(q.focus||""); else { L.place(k,now); hintFor(); L.spin=still?0:.045; L.drift=tour&&!still?9:0; }
   seg("bimView","3d"); el("bimLevel").hidden=true; if(q.sel&&!tour)pick(q.sel,1); else unpick(); el("glPick").hidden=true; wrap.classList.remove("picked"); chips(); walkText(); size(); }
 function bind(){
   el("glGo").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b)goto(b.dataset.p); });
@@ -347,7 +347,7 @@ function bind(){
   el("tool-viz3d").addEventListener("click",function(e){ if(e.target.closest("[data-x]")){ unpick(); return; } var b=e.target.closest("[data-open]"); if(b){ sheet(false); showTool(b.dataset.open); } });
   el("glTags").innerHTML=TAGS.map(function(t){ return '<button type="button" class="gltag" data-k="'+t[0]+'"></button>'; }).join("");
   el("glTags").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b)pick(b.dataset.k); });
-  on("glFree",function(){ if(L.mode==="turn"||L.then){ L.then=null; L.fly=null; L.mode="move"; L.spin=L.drift=0; } else { goto(mode==="xray"?"xall":"tower"); } walkText(); hintFor(); });
+  el("glFrom").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ sheet(false); goto(b.dataset.p); } });
   on("glMore",function(){ sheet(true); }); on("glShut",function(){ sheet(false); });
   var S=function(id,f){ el(id).addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b)return; seg(id,b.dataset.v); f(b.dataset.v); }); };
   S("bimView",function(v){ unpick(); L.setView(v); L.orb=null; here=""; mode=L.inside?"in":"out"; chips(); walkText(); el("bimLevel").hidden=v!=="plan"; size(); say({"3d":"Free view.",plan:"Cut just above the floor you pick.",section:"Cut through the middle, so the plant and the risers show.",elevation:"Straight on."}[v]); });
