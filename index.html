@@ -3141,6 +3141,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
       :'<div class="tw-air"><label for="'+id+'">'+c.l+'</label><output for="'+id+'"></output><input id="'+id+'" data-c="'+i+'" type="range" min="'+c.a+'" max="'+c.b+'" step="'+c.s+'"/></div>'; }).join("")+
     '<p class="tw-check"></p><div class="tw-acts"><button class="tw-go" type="button" data-open="'+s.id+'">'+s.open+'</button><button class="tw-back" type="button" data-go="out">Back outside</button></div></div>').join("");
   $("twTags").innerHTML=S.map(s=>'<button type="button" class="tw-tag" data-s="out" data-o="'+s.id+'" data-go="'+s.id+'" tabindex="-1" aria-hidden="true">'+s.nav+"</button>"+s.tags.l.map((t,i)=>'<div class="tw-tag tw-pin" data-s="'+s.id+'" data-i="'+i+'"></div>').join("")).join("");
+  if(LIVE.length<S.length)T.querySelector(".tw-list .tw-what").textContent="Level 30 flies. The other four open their calculators for now.";
   const panel=id=>T.querySelector('.tw-panel[data-s="'+id+'"]');
   /* ----- the numbers, always the calculator's own ----- */
   function numbers(){
