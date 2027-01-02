@@ -8,7 +8,7 @@
 
 MEP Suits is a browser-based toolkit for building services mechanical engineering, built by an engineer for the plant room. It pairs 10 HVAC calculators with property and reference data, a calculation record for QA that exports to PDF, and a 3D System Viewer. It runs as a single page with no backend, and no data leaves the browser.
 
-The way in is a 44 level tower at dusk. The camera flies from the harbour to the main supply duct on Level 30, where the airflow and the duct size can be changed and every number comes from the Duct Sizer. All calculators are one press away, and the address of a calculator opens it directly. Colour carries meaning throughout: blue is air, green is water, red is heat. It follows the light or dark setting of the device and works on a phone.
+The way in is a 44 level tower at dusk, with five stops: the cooling towers on the roof, the supply duct on Level 30, the air handling units on Levels 22 and 23, the pipe riser and the chillers in the basement. The camera flies to each one, and its panel shows the live result, lets the main inputs be changed and opens the calculator. Every number comes from the calculators. All of them are one press away, and the address of a calculator opens it directly. Colour carries meaning throughout: blue is air, green is water, red is heat. It follows the light or dark setting of the device and works on a phone.
 
 ## The 10 calculators
 
@@ -27,7 +27,9 @@ Every tool shows its method, its formula and the working with your own numbers, 
 
 ## The tower
 
-The tower, the city, the office floor and the plant are an original model, built and rendered in Blender for this project, so the pictures and clips in `tower/` need no third-party credit. `out-*` is the opening view, `fly-*` and `back-*` are the two flights, and `in-*` shows the duct at each diameter. `p` is for an upright screen and `l` for a wide one. With reduced motion set on the device, the stills are shown and nothing flies.
+The tower, the city, the office floor and the plant rooms are an original model, built and rendered in Blender for this project, so the pictures and clips in `tower/` need no third-party credit. `out-*` is the opening view and `fly-*` and `back-*` are the flights to and from each stop. `roof`, `plant`, `riser` and `base` are the stills at those stops, and `in-*` shows the Level 30 duct at each diameter. `p` is for an upright screen and `l` for a wide one. The flights outside share their first frames, so a move between two stops turns round in the air. With reduced motion set on the device, the stills are shown and nothing flies.
+
+The building is a picture of how the parts sit together. It is not a design: louvre areas, cooling tower airflow and pipe pressures were only checked with hand estimates.
 
 ## 3D System Viewer
 
