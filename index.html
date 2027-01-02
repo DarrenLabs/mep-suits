@@ -7,7 +7,9 @@
 <meta name="referrer" content="no-referrer"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='7' fill='%230D2024'/%3E%3Cpath d='M5 11h13a8 8 0 0 1 8 8v14' fill='none' stroke='%236AA5F4' stroke-width='9'/%3E%3Cpath d='M5 27h7a5 5 0 0 1 5 5v1' fill='none' stroke='%233FB8A8' stroke-width='5'/%3E%3C/svg%3E"/>
-<title>MEP Suits: Building Services Mechanical Toolkit</title>
+<title>MEP Suits: drag a building, see what it needs</title>
+<meta name="description" content="Drag an office tower and watch its ducts, pipes, fans and cooling size themselves. Free, in the browser, with every formula one tap away."/>
+<meta property="og:type" content="website"/><meta property="og:title" content="MEP Suits: drag a building, see what it needs"/><meta property="og:description" content="Drag an office tower and watch its ducts, pipes, fans and cooling size themselves."/><meta property="og:image" content="https://mep-suits.pages.dev/tower/card.jpg"/><meta property="og:url" content="https://mep-suits.pages.dev/"/><meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap"/>
@@ -584,6 +586,21 @@ body[data-tool=viz3d]{overflow:hidden}
 .nogl~.glsheet h4:first-of-type,.nogl~.glsheet .glin{display:none}
 .pw-r{margin:4px 0 0} .pw-r div{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-top:1px solid var(--line-2)} .pw-r div:first-child{border-top:0} .pw-r dt{color:var(--muted)} .pw-r dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .pw-w{margin:0;padding:0;list-style:none} .pw-w li{padding:9px 2px;border-top:1px solid var(--line-2);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:anywhere} .pw-w li:first-child{border-top:0} .pw-o{width:100%;min-height:50px;margin:16px 0 4px;border-radius:999px;font-size:16px}
+
+/* the promise, until the first touch */
+.glhead{position:absolute;z-index:4;left:0;right:0;top:calc(76px + env(safe-area-inset-top));margin:0;text-align:center;font-weight:600;font-size:clamp(17px,5.4vw,27px);line-height:1.2;letter-spacing:-.02em;color:#FCFAF6;text-shadow:0 1px 18px rgba(16,18,30,.55);pointer-events:none;transition:opacity .5s,translate .7s var(--spring)}
+.glwrap:not(.intro) .glhead{opacity:0;translate:0 -14px} .intro .glfps{opacity:0} .touring .glhead{opacity:0}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px} .sh-two .btn{border-radius:999px;min-height:50px;padding:0 10px}
+.pw-o+.pw-o{margin-top:8px}
+@media (min-width:900px){.glhead{left:36px;right:auto;top:84px;text-align:left;font-size:44px}}
+@media (max-width:899px){.glhead br{display:none}}
+@media (max-height:640px) and (max-width:899px){.glhead{display:none}}
+/* how it was made */
+.story.active{display:block;max-width:760px;margin:0 auto;padding-bottom:30px} .story h2{font-size:clamp(34px,8.4vw,54px);line-height:1.04;letter-spacing:-.032em;font-weight:600;text-wrap:balance;margin:12px 0 16px}
+.st-lead{font-size:19px;line-height:1.5;color:var(--muted);margin:0} .st-acts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 34px} .st-acts .btn{border-radius:999px;min-height:50px;padding:0 22px;font-size:16px}
+.st-wide{display:block;width:100%;height:auto;border-radius:24px} .st-t{margin:44px 0 0} .st-t h3{font-size:25px;font-weight:600;letter-spacing:-.018em;margin:0 0 10px} .st-t p,.st-t li{font-size:17.5px;line-height:1.58;margin:0 0 12px;text-wrap:pretty} .st-t ul{margin:0;padding:0 0 0 20px}
+.st-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:30px 0 0} .st-pics figure{margin:0} .st-pics img{display:block;width:100%;height:auto;border-radius:18px} .st-pics figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:var(--muted)}
+.story .st-acts:last-child{margin-top:44px}
 .bin .bmore{margin:22px 0 2px} .bin details.method{margin:10px 0 0} .bin .method-body{padding-top:0} .bin .method-body .field:first-child{border-top:0}
 .bsys h3{font-size:16px;font-weight:600;margin:18px 0 8px} .bsys .results{margin-bottom:0} .bsys .stat{display:flex;flex-direction:column;align-items:flex-start} .bsys .stat .linkbtn{margin-top:auto;padding-top:8px;text-align:left;font-size:14px}
 #tool-bld .acts>.acts{margin:0;display:contents} #tool-bld .totower{margin:18px 0}
@@ -636,6 +653,7 @@ body[data-tool=viz3d]{overflow:hidden}
     <button class="navbtn" data-tool="ref"><span class="dot"></span><span class="nm">Properties &amp; Data</span></button>
     <div class="navlabel">3D</div>
     <button class="navbtn" data-tool="viz3d"><span class="dot"></span><span class="nm">3D System Viewer</span></button>
+    <button class="navbtn" data-tool="about"><span class="dot"></span><span class="nm">How it was made</span></button>
     <button class="navbtn" data-tool="usecases"><span class="dot"></span><span class="nm">What the 3D view is for</span></button>
   </nav>
 </aside>
@@ -1246,6 +1264,20 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
 </section>
 
 <!-- ============ 3D VIEWER ============ -->
+<section class="tool story" id="tool-about">
+  <h2>Drag a building. See what it needs.</h2>
+  <p class="st-lead">MEP Suits sizes the air, the water and the cooling of an office tower while you drag it. It runs in your browser, with no sign-up, and nothing you type leaves your device.</p>
+  <div class="st-acts"><button type="button" class="btn" data-open="viz3d">Open the tower</button><a class="btn sec" href="https://darrenlabs.pages.dev/company.html#contact" target="_blank" rel="noopener">Contact Darren</a></div>
+  <img class="st-wide" src="tower/out-l.webp" alt="An office tower at dusk with a planted garden cut into its side" loading="lazy" width="1600" height="900"/>
+  <div class="st-t"><h3>The problem</h3><p>Floors, glass and people decide how big a building's ducts, pipes and machines have to be. Those sizes usually come from separate calculators, so one change to the building means typing the same numbers in again. And a page of numbers says little to anyone who isn't an engineer.</p></div>
+  <div class="st-t"><h3>The design</h3><p>One screen and one large number. Every part of the tower is its own control: pull the roof, squeeze a duct, slow a fan down. All of them change the same calculation, so a taller tower also needs more water, bigger pumps and more air.</p><p>The picture shows what the number means. A duct that no longer fits turns orange. A room with too little fresh air goes stale. The formulas wait one tap behind the number, for whoever wants them.</p></div>
+  <div class="st-pics"><figure><img src="tower/story-ceiling.webp" alt="An orange duct pushing through an office ceiling" loading="lazy" width="800" height="640"/><figcaption>Lift the ceiling until the duct no longer fits.</figcaption></figure><figure><img src="tower/story-pump.webp" alt="A pump with a see-through case and a turning wheel" loading="lazy" width="800" height="640"/><figcaption>Slow a pump to half speed and it needs an eighth of the power.</figcaption></figure><figure><img src="tower/story-chiller.webp" alt="A see-through chiller with cold and warm water inside" loading="lazy" width="800" height="640"/><figcaption>Blue water goes to the offices. Orange water carries the heat away.</figcaption></figure><figure><img src="tower/story-roof.webp" alt="Cooling towers on the roof with steam rising" loading="lazy" width="800" height="640"/><figcaption>On the roof, the heat leaves the building.</figcaption></figure></div>
+  <div class="st-t"><h3>How the numbers were checked</h3>
+    <ul><li>33 automatic checks run on the calculations. They compare them with worked examples, published tables and each other.</li><li>The cooling for the whole building is worked out hour by hour, then compared with a second calculation that was written separately.</li><li>Pipe sizes follow ASME B36.10M. Air follows ASHRAE chart values. Fresh air follows ASHRAE 62.1.</li><li>Every starting value shows its source, or says that it is assumed.</li></ul></div>
+  <div class="st-t"><h3>What it is not</h3><p>It is a first estimate for the early stage of a design. It leaves out the heat that floors and walls store, so the sun reads high. The tower is a drawing of how the parts sit together and not a design to build from. A qualified engineer has to check anything before it is used.</p></div>
+  <div class="st-t"><h3>How it is made</h3><p>One web page in plain JavaScript, with no server behind it. Three.js draws the live view. The tower, the city and the machines are original models, and the tower was shaped and lit in Blender.</p></div>
+  <div class="st-acts"><button type="button" class="btn" data-open="viz3d">Open the tower</button><a class="btn sec" href="https://darrenlabs.pages.dev/company.html#contact" target="_blank" rel="noopener">Contact Darren</a></div>
+</section>
 <section class="tool" id="tool-viz3d">
   <h2 class="sr">Look inside the tower</h2>
   <div class="glwrap" id="glWrap" data-m="out">
@@ -1258,6 +1290,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
       <button type="button" class="round glass" id="glMore" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
       <div class="glgo" id="glGo" role="group" aria-label="Go to"></div>
     </div>
+    <h1 class="glhead" id="glHead">Drag a building. <br/>See what it needs.</h1>
     <p class="glfps" id="glFps" hidden></p>
     <div class="glgrab" id="glGrab" aria-hidden="true" hidden><svg width="14" height="24" viewBox="0 0 14 24"><path d="M2.5 8L7 3.2 11.5 8M2.5 16L7 20.8 11.5 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="glGrabN"></span></div>
     <div class="play glass" id="play" aria-label="Change the building">
@@ -1286,14 +1319,18 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
     <h4>How we got this</h4>
     <ol class="pw-w" id="pwW"></ol>
     <button type="button" class="btn pw-o" id="pwO"></button>
+    <button type="button" class="btn sec pw-o" id="pwP">Save the whole building as a PDF</button>
     <p class="foot">A design-stage aid. Have a qualified engineer check it before anything is built.</p>
   </div>
   <div class="glsheet" id="glSheet" role="dialog" aria-labelledby="glSheetH" hidden>
     <div class="sh-h"><h3 id="glSheetH">Menu</h3><button type="button" class="btn sec" id="glShut">Done</button></div>
-    <h4>Step inside</h4>
+    <div class="sh-two"><button type="button" class="btn" id="glShare">Share this building</button><a class="btn sec" href="https://darrenlabs.pages.dev/company.html#contact" target="_blank" rel="noopener">Contact Darren</a></div>
+    <h4 class="inh">Step inside</h4>
     <div class="glin" id="glFrom"><button type="button" data-p="l30">Office</button><button type="button" data-p="plant">Fresh air</button><button type="button" data-p="riser">Pipes</button><button type="button" data-p="base">Basement</button><button type="button" data-p="roof">Roof</button><button type="button" data-p="free">Walk freely</button></div>
     <h4>For engineers</h4>
-    <div class="glrows"><button type="button" data-open="bld"><b>Building inputs and report</b><span>Every input with its source, all sizes, checks and a PDF</span></button><button type="button" data-open="home"><b>All calculators</b><span>Ducts, pipes, fans, pumps, air and water</span></button><button type="button" data-film><b>Watch the film</b><span>A flight to the roof, a duct and the plant floors</span></button></div>
+    <div class="glrows"><button type="button" data-open="bld"><b>Building inputs and report</b><span>Every input with its source, all sizes, checks and a PDF</span></button><button type="button" data-open="home"><b>All calculators</b><span>Every duct, pipe, fan and room on its own</span></button><button type="button" data-open="conv"><b>Unit converter</b><span>Pressure, flow, power, temperature and more</span></button><button type="button" data-film><b>Watch the film</b><span>A flight to the roof, a duct and the plant floors</span></button></div>
+    <h4>This project</h4>
+    <div class="glrows"><button type="button" data-open="about"><b>How it was made</b><span>The problem, the design and how the numbers were checked</span></button></div>
     <details class="glviews"><summary>Plans, sections and drawing styles</summary>
     <p class="glcaption" id="glCaption" role="status">A switch for each system, too.</p>
     <p class="glnums" id="glNums"></p>
@@ -2242,7 +2279,7 @@ const PICS_READY=["plant-p", "roof-p"];
   "use strict";
   const sec=$("tool-viz3d"); let asked=false, warm=false;
   const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
-  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=7";
+  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=8";
   const go=()=>{ if(asked||!sec.classList.contains("active"))return; asked=true;
     load(LIB).then(()=>load(LIVE)).then(()=>{ if(window.__look){ MEPViewer.mode(window.__look); window.__look=""; } MEPViewer.start(); })
       .catch(()=>{ $("glLoad").textContent="The 3D tower did not load. Check your connection and reload. Every calculator still works."; }); };
@@ -2479,6 +2516,13 @@ const PICS_READY=["plant-p", "roof-p"];
   function useIn(list){ if(LAST.bld.stop)return toast("Fix the marked number first."); const was=getState(); list.forEach(carry); recalcAll(); drawRun(); refresh(); save();
     toast(list.length>1?"Every calculator now carries the building's numbers":RECORDS[list[0]]+" now carries the building's numbers","Undo",()=>{ setState(was); refresh(); save(); }); }
   useBuilding=t=>useIn([t]);
+  /* ----- a building in a link: only what differs from the example, and it stays in the address, never on a server ----- */
+  const NUMS=bldIds;
+  window.shareLink=()=>{ const q=[]; NUMS.forEach(id=>{ const e=$(id); if(!e)return; const sel=e.tagName==="SELECT", v=sel?e.selectedIndex:e.value, w=FRESH.v[id]; if(v!==""&&String(v)!==String(w))q.push(id+"="+encodeURIComponent(v)); }); const p=window.Play?Play.pack():{}; Object.keys(p).forEach(k=>q.push(k+"="+encodeURIComponent(p[k]))); return location.origin+location.pathname+"#b"+q.map(x=>"&"+x).join(""); };
+  window.openShared=()=>{ if(!/^#b(&|$)/.test(location.hash))return null; const q=new URLSearchParams(location.hash.slice(2)), v={}, rest={}; q.forEach((x,k)=>{ const n=parseFloat(x); if(NUMS.indexOf(k)>=0){ if(!isFinite(n))return; const e=$(k); if(e.tagName==="SELECT"){ if(n>=0&&n<e.options.length)v[k]=Math.round(n); } else { const L=LIMITS[k]; v[k]=String(L?Math.min(L[1],Math.max(L[0],n)):n); } } else if(/^[a-z]{1,2}$/.test(k))rest[k]=x; });
+    const kept=proj.record.length||JSON.stringify(getState().v)!==JSON.stringify(FRESH.v); if(kept){ proj=blank(); proj.name="Shared building"; } setState(Object.assign(clone(FRESH),{v:Object.assign({},FRESH.v,v)})); drawRecord(); drawProjects(); status(); refresh(); return rest; };
+  window.shareBuilding=()=>{ const url=shareLink(), b=LAST.bld, text=b&&!b.stop?b.o.fl+" floors, "+F(b.o.wwr*100,0)+" % glass: "+F(b.plant,0)+" kW of cooling.":"A building to drag."; const copy=()=>{ const ok=()=>toast("Link copied. It opens with this building."), no=()=>{ const i=prompt?prompt("Copy this link",url):0; }; try{ navigator.clipboard.writeText(url).then(ok,no); }catch(e){ no(); } };
+    if(navigator.share&&matchMedia("(pointer: coarse)").matches)navigator.share({title:"MEP Suits",text:text,url:url}).catch(e=>{ if(e&&e.name!=="AbortError")copy(); }); else copy(); };
   // the live tower asks for the full working of what is being dragged, and everything is put back afterwards
   window.liveWork=(t,r,own,keep)=>{ const was=getState(); if(t!=="bld"){ const v=Object.assign(USE[t](r),own||{}); Object.keys(v).forEach(id=>{ const e=$(id); if(e.tagName==="SELECT")e.selectedIndex=v[id]; else e.value=R6(v[id]); }); recalcAll(); } if(keep){ drawRun(); refresh(); save(); return null; } try{ return snapshot(t); }finally{ if(t!=="bld"){ setState(was); refresh(); } } };
   $("tool-bld").addEventListener("click",e=>{ const b=e.target.closest("[data-use]"); if(b&&!LAST.bld.stop){ useIn([b.dataset.use]); showTool(b.dataset.use); } });
@@ -2715,10 +2759,10 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const all=q=>[...document.querySelectorAll(q)], calm=matchMedia("(prefers-reduced-motion: reduce)"), body=document.body;
   /* ----- the highlight glides to whatever is chosen ----- */
   window.glide=box=>{ const i=box.querySelector(".glider"), on=box.querySelector("[aria-current=page],[aria-pressed=true]"); if(!i)return; if(!on||!on.offsetWidth){ i.style.opacity=0; return; } const first=!i.style.width; if(first)i.style.transition="none"; i.style.opacity=1; i.style.width=on.offsetWidth+"px"; i.style.height=on.offsetHeight+"px"; i.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)"; if(first){ void i.offsetWidth; i.style.transition=""; } };
-  window.tabsAt=n=>{ body.dataset.tool=n; body.classList.toggle("over",n==="tower"||n==="viz3d"); const up=n==="home"||n==="bld"; $("calcBack").lastChild.textContent=up?"The tower":"Calculators"; };
+  window.tabsAt=n=>{ body.dataset.tool=n; body.classList.toggle("over",n==="tower"||n==="viz3d"); const up=n==="home"||n==="bld"||n==="about"||n==="conv"; $("calcBack").lastChild.textContent=up?"The tower":"Calculators"; };
   const tool=showTool; showTool=function(n,h){ tool(n,h); tabsAt(n); };
   setTimeout(()=>window.twNumbers&&twNumbers(),0);
-  $("calcBack").addEventListener("click",()=>showTool(body.dataset.tool==="home"||body.dataset.tool==="bld"?"viz3d":"home"));
+  $("calcBack").addEventListener("click",()=>showTool(/^(home|bld|about|conv)$/.test(body.dataset.tool)?"viz3d":"home"));
   /* ----- my building, said the way you would say it ----- */
   const PK=2.64;   // kW of cooling from a 9,000 BTU/h room unit, sold in Indonesia as 1 PK
   const about=x=>F(x>=1000?Math.round(x/100)*100:x>=100?Math.round(x/10)*10:Math.round(x),0), plural=(n,a,b)=>F(n,0)+" "+(n===1?a:b);
@@ -2794,9 +2838,9 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
 /* ---------- the tower is the calculator: one thing to drag, one number, and the building follows ---------- */
 (function(){
   "use strict";
-  const wrap=$("glWrap"), R=$("plR"), V=$("plV"), U=$("plU"), S=$("plS"), O=$("plO"), N=$("plN"), G=$("glGrab"), PK=2.64, BASE=36, calm=matchMedia("(prefers-reduced-motion: reduce)");
+  const wrap=$("glWrap"), R=$("plR"), V=$("plV"), U=$("plU"), S=$("plS"), O=$("plO"), N=$("plN"), G=$("glGrab"), PK=2.64, PL=4309, BASE=36, calm=matchMedia("(prefers-reduced-motion: reduce)");
   const view=()=>window.MEPViewer&&MEPViewer.view, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), about=x=>F(x>=1000?Math.round(x/100)*100:x>=100?Math.round(x/10)*10:Math.round(x),0);
-  let b=null, at="floors", way="", from=null, drag=false, fade=0, lastQ=0; const D={q:0,d:0,mine:false}, W={q:0,d:0,mine:false}, M={n:0,t:0,c:0,mine:false}, C={h:0,mine:false}, A={n:1,mine:false}, H={n:1,mine:false}, Y={q:0,mine:false};   // one main duct, one cold water main (m³/s and mm), one office floor (people, hour, kW), its ceiling (m), the fans and the pumps (share of full speed), fresh air for the floor (m³/s)
+  let b=null, at="floors", way="", from=null, drag=false, fade=0, lastQ=0; const D={q:0,d:0,mine:false}, W={q:0,d:0,mine:false}, M={n:0,t:0,c:0,mine:false}, C={h:0,mine:false}, A={n:1,mine:false}, H={n:1,mine:false}, Y={q:0,mine:false}, K={rh:0,mine:false};   // one main duct, one cold water main (m³/s and mm), one office floor (people, hour, kW), its ceiling (m), the fans and the pumps (share of full speed), fresh air for the floor (m³/s), how humid it is outdoors
   const P=window.Play={duct:null,pipe:null,room:null,get drag(){ return drag; }};
   /* ----- the same calculation as the building page, with the value under the finger ----- */
   const work=o=>{ const i=Object.assign(bldInput(),o||{}); return bldStop(i)?null:building(i); };
@@ -2826,15 +2870,17 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   /* ----- fresh air for the people on one floor: ASHRAE 62.1 says how much, and how stale it gets follows from it ----- */
   const CO2=5200; function fresh(){ if(!b)return; if(!Y.mine)Y.q=b.oaFloor*A.n; const n=Math.max(1,M.n), e=Y.q*1000/n, rule=(b.o.Rp*n+b.o.Ra*b.net)/b.o.Ev/n; P.fresh={n:n,each:e,rule:rule,ppm:420+CO2/e}; }
   const breath=f=>f.each<f.rule-.05?"Stuffy. The standard asks for "+F(f.rule,1)+" litres each here.":f.each>=10?"Fresh. More than the standard asks for.":"Fresh enough to meet the standard.";
+  /* ----- water wrung out of the fresh air by the cold coil ----- */
+  function damp(){ if(!b)return; if(!K.mine)K.rh=b.hot.rh; const a=psychState(b.o.OT,K.rh,101.325), m=b.oa/a.vol; P.coil={a:a,m:m,Ws:b.Ws,lh:Math.max(0,m*(a.W-b.Ws)*3600),rh:b.rh}; }
   const clock=t=>{ const m=Math.round(t*60/5)*5; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
   const feel=r=>{ const d=r.T-r.IT, x=F(Math.ceil(r.q-r.c),0)+" kW"; return d<.05?"Cool enough. It needs "+F(r.q,0)+" kW and gets "+F(r.c,0)+"."+"" : d<1.5?"A little warm. It is "+x+" short of cooling.":"Too hot. It needs "+x+" more cooling."; };
-  const changed=()=>["bFl","bWWR"].some(i=>$(i).defaultValue!==undefined&&+$(i).value!==+$(i).defaultValue), first=()=>{ ["bFl","bWWR"].forEach(i=>{ $(i).value=$(i).defaultValue; }); $("bFl").dispatchEvent(new Event("input",{bubbles:true})); };
-  const GROUPS={building:[["floors","Floors"],["glass","Glass"]],air:[["duct","Duct"],["ceil","Ceiling"],["fan","Fan"]],water:[["pipe","Pipe"],["pump","Pump"]],room:[["room","Temperature"],["fresh","Fresh air"]]}, last={};
+  const START=["bFl","bWWR"], changed=(a=START)=>a.some(i=>$(i).defaultValue!==undefined&&+$(i).value!==+$(i).defaultValue), first=(a=START)=>{ a.forEach(i=>{ $(i).value=$(i).defaultValue; }); $(a[0]).dispatchEvent(new Event("input",{bubbles:true})); };
+  const GROUPS={building:[["floors","Floors"],["glass","Glass"]],air:[["duct","Duct"],["ceil","Ceiling"],["fan","Fan"],["coil","Humidity"]],water:[["pipe","Pipe"],["pump","Pump"],["chill","Chiller"],["cool","Roof"]],room:[["room","Temperature"],["fresh","Fresh air"]]}, last={};
   const TOOLS={
-    floors:{place:"tower",q:"Floors",min:20,max:54,step:.1,get:()=>b?b.o.fl:BASE,out:v=>F(Math.round(v),0)+" floors",id:"bFl",big:()=>b.plant,unit:"kW of cooling",
-      own:changed,reset:first,diff:1,fit:"Start again",say:()=>"As much as "+about(b.plant/PK)+" home air conditioners.",note:()=>""},
-    glass:{place:"tower",q:"Glass",min:10,max:90,step:.5,get:()=>b?b.o.wwr*100:50,out:v=>F(Math.round(v),0)+" % glass",id:"bWWR",big:()=>b.plant,unit:"kW of cooling",
-      own:changed,reset:first,diff:1,fit:"Start again",say:()=>F(b.pk.c.sun,0)+" kW of it is sun through the glass.",note:()=>"Glow drawn stronger than real"},
+    floors:{place:"tower",q:"Floors",min:20,max:54,step:.1,get:()=>b?b.o.fl:BASE,out:v=>F(Math.round(v),0)+" floors",give:v=>({fl:Math.round(v)}),put:v=>({bFl:Math.round(v)}),big:()=>b.plant,unit:"kW of cooling",
+      own:()=>changed(),reset:()=>first(),diff:1,fit:"Start again",say:()=>"As much as "+about(b.plant/PK)+" home air conditioners.",note:()=>""},
+    glass:{place:"tower",q:"Glass",min:10,max:90,step:.5,get:()=>b?b.o.wwr*100:50,out:v=>F(Math.round(v),0)+" % glass",give:v=>({wwr:v/100}),put:v=>({bWWR:Math.round(v)}),big:()=>b.plant,unit:"kW of cooling",
+      own:()=>changed(),reset:()=>first(),diff:1,fit:"Start again",say:()=>F(b.pk.c.sun,0)+" kW of it is sun through the glass.",note:()=>"Glow drawn stronger than real"},
     duct:{place:"cut",q:"Duct",ways:[["size","Width"],["air","Airflow"]],big:()=>P.duct.V,dec:1,unit:"m/s, speed of the air",say:()=>noise(P.duct.V),warn:()=>P.duct.V>LIMIT(),note:()=>"",mine:D,fit:"Best fit",
       get:()=>way==="size"?D.d/10:D.q*1000,out:v=>way==="size"?F(Math.round(v),0)+" cm wide":F(Math.round(v/10)*10,0)+" litres a second",lim:()=>way==="size"?[16,100,.2]:[Math.round(need().q*250),Math.round(need().q*2200),5],
       set:v=>{ if(way==="size")D.d=v*10; else D.q=v/1000; },snap:v=>{ if(way==="size")D.d=SPIRAL.filter(x=>x>=160&&x<=1000).reduce((a,x)=>Math.abs(x-v*10)<Math.abs(a-v*10)?x:a); else D.q=Math.round(v/10)/100; }},   // ducts are made in set widths
@@ -2844,15 +2890,25 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     room:{place:"room",q:"Room",ways:[["people","People"],["sun","Sun"],["cool","Cooling"]],big:()=>Math.min(P.room.T,50),dec:1,unit:()=>P.room.T>50?"°C and rising":"°C on one office floor",say:()=>feel(P.room),warn:()=>P.room.T>P.room.IT+.05,note:()=>"",mine:M,fit:"Start again",
       get:()=>way==="people"?M.n:way==="sun"?M.t:M.c,out:v=>way==="people"?F(v,0)+" people":way==="sun"?clock(v)+" on a hot day":F(v,0)+" kW of cooling",lim:()=>way==="people"?[0,300,1]:way==="sun"?[8,18,.05]:[Math.round(b.floor.q*.25),Math.round(b.floor.q*1.8),1],
       set:v=>{ if(way==="people")M.n=Math.round(v); else if(way==="sun")M.t=v; else M.c=v; },snap:v=>TOOLS.room.set(v)},
-    ceil:{place:"ceil",q:"Ceiling",big:()=>Math.abs(P.ceil.spare)/10,unit:()=>P.ceil.spare<0?"cm short above the ceiling":"cm to spare above the ceiling",say:()=>{ const s=P.ceil.spare; return s<0?"The duct no longer fits."+(drag?"":" "+other()):s<50?"It only just fits.":"The duct fits, with its wrap and hangers."; },warn:()=>P.ceil.spare<0,note:()=>"",mine:C,fit:"Start again",
+    ceil:{place:"ceil",q:"Ceiling",big:()=>P.ceil.spare<0?Math.ceil(-P.ceil.spare/10):Math.floor(P.ceil.spare/10),unit:()=>P.ceil.spare<0?"cm short above the ceiling":"cm to spare above the ceiling",say:()=>{ const s=P.ceil.spare; return s<0?"The duct no longer fits."+(drag?"":" "+other()):s<50?"It only just fits.":"The duct fits, with its wrap and hangers."; },warn:()=>P.ceil.spare<0,note:()=>"",mine:C,fit:"Start again",
       get:()=>C.h,out:v=>"Ceiling "+F(v,2)+" m high",lim:()=>[b.o.H-SLAB-1.12,b.o.H-SLAB-.3,.005],set:v=>{ C.h=v; },snap:v=>{ C.h=Math.round(v*100)/100; }},
     fan:{place:"fan",q:"Fan",big:()=>P.fan.kW,dec:1,unit:"kW for the fresh air fans",say:()=>turn(A.n,"air"),warn:()=>A.n>1.005,note:()=>"",mine:A,fit:"Full speed",
       get:()=>A.n*100,out:v=>F(Math.round(v),0)+" % speed",lim:()=>[30,120,.5],set:v=>{ A.n=v/100; if(b)Y.q=b.oaFloor*A.n; },snap:v=>TOOLS.fan.set(Math.round(v))},
     pump:{place:"pump",q:"Pump",big:()=>P.pump.kW,dec:1,unit:"kW for the cold water pumps",say:()=>turn(H.n,"water"),warn:()=>H.n>1.005,note:()=>"",mine:H,fit:"Full speed",
       get:()=>H.n*100,out:v=>F(Math.round(v),0)+" % speed",lim:()=>[30,120,.5],set:v=>{ H.n=v/100; if(b&&b.chw.p)W.q=b.chw.Q/b.chw.p.n*H.n; },snap:v=>TOOLS.pump.set(Math.round(v))},
     fresh:{place:"room",q:"Fresh air",big:()=>Math.round(P.fresh.ppm/10)*10,unit:"ppm of CO₂ in the room",say:()=>breath(P.fresh),warn:()=>P.fresh.each<P.fresh.rule-.05,note:()=>"",mine:Y,fit:"Start again",
-      get:()=>P.fresh?P.fresh.each:8,out:v=>F(v,1)+" litres a second each",lim:()=>[1.5,25,.1],set:v=>{ Y.q=v*Math.max(1,M.n)/1000; },snap:v=>TOOLS.fresh.set(Math.round(v*10)/10)}};
-  const show=x=>F(x,TOOLS[at].dec||0), each=()=>{ turning(); air(); water(); room(); above(); fresh(); };
+      get:()=>P.fresh?P.fresh.each:8,out:v=>F(v,1)+" litres a second each",lim:()=>[1.5,25,.1],set:v=>{ Y.q=v*Math.max(1,M.n)/1000; },snap:v=>TOOLS.fresh.set(Math.round(v*10)/10)},
+    chill:{place:"chill",q:"Chiller",ways:[["eff","Efficiency"],["warm","Water"]],big:()=>way==="eff"?b.power:b.chw.Q*1000,unit:()=>way==="eff"?"kW of electricity":"litres of water a second",note:()=>"",fit:"Start again",own:()=>changed(["bCop","bCr"]),reset:()=>first(["bCop","bCr"]),
+      say:()=>{ const d=b.o.Cr-b.o.Cs; return way==="eff"?"Makes "+F(b.o.Cop,1)+" kW of cold from every 1 kW of power.":d>=5.5?"The water comes back warm enough. Good for the pumps.":"The pumps move "+F(6/d,1)+" times the water they should."; },warn:()=>way==="warm"&&b.o.Cr-b.o.Cs<5.5,
+      get:()=>way==="eff"?b.o.Cop:b.o.Cr-b.o.Cs,out:v=>way==="eff"?F(v,1)+" to 1":F(v,1)+" °C warmer",lim:()=>way==="eff"?[3,8,.05]:[3,10,.1],give:v=>way==="eff"?{Cop:v}:{Cr:b.o.Cs+v},put:v=>way==="eff"?{bCop:Math.round(v*20)/20}:{bCr:Math.round((b.o.Cs+v)*10)/10}},
+    cool:{place:"cool",q:"Cooling towers",big:()=>b.o.To-b.o.PW,dec:1,unit:"°C above the coldest the air allows",note:()=>"",fit:"Start again",own:()=>changed(["bTo","bTi"]),reset:()=>first(["bTo","bTi"]),
+      say:()=>{ const a=b.o.To-b.o.PW; return a<2.5?"No cooling tower can get this close.":a<3?"Only very large towers get this close.":a<=6?"The towers on the roof can do this.":"Easy for the towers, but the chillers work harder."; },warn:()=>b.o.To-b.o.PW<2.5,
+      get:()=>b.o.To,out:v=>"Water leaves at "+F(v,1)+" °C",lim:()=>[b.o.PW+1.5,b.o.PW+8,.1],give:v=>({To:v,Ti:v+b.o.Ti-b.o.To}),put:v=>({bTo:Math.round(v*10)/10,bTi:Math.round((v+b.o.Ti-b.o.To)*10)/10})},
+    coil:{place:"coil",q:"Humidity",ways:[["cold","Coil"],["out","Outdoors"]],big:()=>Math.round(P.coil.lh/5)*5,unit:"litres of water an hour, out of the air",note:()=>"",fit:"Start again",own:()=>K.mine||changed(["bTs"]),reset:()=>{ K.mine=false; first(["bTs"]); },
+      say:()=>{ const c=P.coil; return way==="cold"?(c.rh>b.o.RH+.05?"Clammy. Rooms would settle near "+F(c.rh*100,0)+" % humidity.":"Dry enough. Rooms settle near "+F(c.rh*100,0)+" % humidity."):c.lh<5?"Dry air today. The coil stays dry.":"Enough to fill a bathtub every "+(c.lh>9000?"minute.":F(9000/c.lh,0)+" minutes."); },warn:()=>way==="cold"&&P.coil.rh>b.o.RH+.05,
+      get:()=>way==="cold"?b.o.Ts:K.rh*100,out:v=>way==="cold"?"Air at "+F(v,1)+" °C":F(v,0)+" % humid",lim:()=>way==="cold"?[10,19,.1]:[25,75,.5],
+      give:v=>{ if(way==="cold")return {Ts:v}; K.mine=true; K.rh=v/100; return {}; },put:v=>way==="cold"?{bTs:Math.round(v*10)/10}:{}}};
+  const show=x=>F(x,TOOLS[at].dec||0), each=()=>{ turning(); air(); water(); room(); above(); fresh(); damp(); };
   function range(){ const t=TOOLS[at], l=t.lim?t.lim():[t.min,t.max,t.step]; R.min=l[0]; R.max=l[1]; R.step=l[2]; R.value=clamp(t.get(),l[0],l[1]); }
   function fill(){ R.style.setProperty("--p",((R.value-R.min)/(R.max-R.min)*100).toFixed(2)+"%"); }
   function paint(){ // words and number
@@ -2864,18 +2920,18 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   function shape(now){ // the picture
     each(); const c=P.duct, m=P.room, L=view(); if(!L||!b)return; L.setFloors((at==="floors"&&drag?+R.value:b.o.fl)-BASE,now); L.setGlass(at==="glass"&&drag?R.value/100:b.o.wwr,now);
     const hr=at==="room"?M.t:b.pk.t, mo=at==="room"?b.floor.m:b.pk.m, s=sunAt(mo,hr), w=az=>sunOn(b.o.lat,mo,hr,az)*b.o.sh*b.o.wwr/115; L.setSun(s,[w(0),w(90),w(180),w(270)],clamp(b.pk.c.sun/b.o.fl/34,.04,1));
-    L.girth(clamp(P.duct.De/2,.05,.55)); L.dims.vAir=c.V; L.hot(at==="ceil"?P.ceil.spare<0?.9:0:clamp((c.V-LIMIT())/(LIMIT()*.45),0,.9)); L.setCeil(at==="ceil",P.ceil.void/1000,now); L.setFan(A.n); L.setPump(H.n); const f=P.fresh; L.setFresh(at==="fresh"&&f?clamp(f.each/22,.05,1):0,at==="fresh"&&f?clamp((f.rule*1.01-f.each)/f.rule*1.7,0,1):0);
+    L.girth(clamp(P.duct.De/2,.05,.55)); L.dims.vAir=c.V; L.hot(at==="ceil"?P.ceil.spare<0?.9:0:clamp((c.V-LIMIT())/(LIMIT()*.45),0,.9)); L.setCeil(at==="ceil",P.ceil.void/1000,now); L.setFan(A.n); L.setPump(H.n); const ap=b.o.To-b.o.PW, dw=6/(b.o.Cr-b.o.Cs); L.setChill(dw*b.plant/PL,b.rej/PL/1.17,clamp(6.05/b.o.Cop,.6,1.9)); L.setSteam(at==="cool"?clamp(b.rej/8500+(4-ap)*.07,.12,1):0,clamp(4/Math.max(ap,.5),.5,2.2)); L.setDrip(at==="coil"?clamp(P.coil.lh/1800,0,1):0); const f=P.fresh; L.setFresh(at==="fresh"&&f?clamp(f.each/22,.05,1):0,at==="fresh"&&f?clamp((f.rule*1.01-f.each)/f.rule*1.7,0,1):0);
     L.bore(clamp(P.pipe.D/2*1.07,.05,.32)); L.dims.vWater=P.pipe.V; L.wet(at==="pipe"?clamp((P.pipe.V-WLIM())/(WLIM()*.5),0,1):0);
     if(at==="room"&&m)L.setRoom(M.n,clamp(Math.max(0,s[1])*1.5,0,1)*clamp(m.h.s.sun/35,.25,1.2),clamp((m.T-m.IT)/7,0,1)); else L.setRoom(at==="fresh"?M.n:b.people,0,0);
   }
   const all=now=>{ shape(now); paint(); };
   P.refresh=()=>{ if(drag)return; b=LAST.bld&&!LAST.bld.stop?LAST.bld:null; if(b){ each(); range(); } all(); };
   /* ----- while the finger moves, once for each picture ----- */
-  let due=0; function move(){ if(due)return; due=requestAnimationFrame(()=>{ due=0; if(!drag)return; const v=+R.value; if(at==="floors")b=work({fl:Math.round(v)})||b; else if(at==="glass")b=work({wwr:v/100})||b; else { const t=TOOLS[at]; t.mine.mine=true; t.set(v); } all(); }); }
+  let due=0; function move(){ if(due)return; due=requestAnimationFrame(()=>{ due=0; if(!drag)return; const v=+R.value; const t=TOOLS[at]; if(t.give)b=work(t.give(v))||b; else { t.mine.mine=true; t.set(v); } all(); }); }
   function start(){ if(drag)return; drag=true; clearTimeout(fade); halt(); if(b&&from===null)from=TOOLS[at].big(); wrap.classList.add("dragging"); const L=view(); if(L)L.spin=0; if(window.MEPViewer&&MEPViewer.ease)MEPViewer.ease(true); }
   function end(){ if(!drag)return; cancelAnimationFrame(due); due=0; const v=+R.value, t=TOOLS[at], L=view();
-    if(t.mine){ t.mine.mine=true; t.snap(v); drag=false; each(); range(); }
-    else { const i=$(t.id); drag=false; i.value=Math.round(v); i.dispatchEvent(new Event("input",{bubbles:true})); b=LAST.bld&&!LAST.bld.stop?LAST.bld:b; range(); }
+    if(!t.give){ t.mine.mine=true; t.snap(v); drag=false; each(); range(); }
+    else { const p=t.put(v), k=Object.keys(p); drag=false; k.forEach(i=>{ $(i).value=p[i]; }); if(k.length)$(k[0]).dispatchEvent(new Event("input",{bubbles:true})); b=LAST.bld&&!LAST.bld.stop?LAST.bld:b; each(); range(); }
     wrap.classList.remove("dragging"); if(L)L.hold=false; if(window.MEPViewer&&MEPViewer.ease)MEPViewer.ease(false); all(); fade=setTimeout(()=>{ from=null; paint(); },2600); }
   R.addEventListener("pointerdown",start); R.addEventListener("input",()=>{ start(); move(); }); R.addEventListener("change",()=>setTimeout(end,0)); R.addEventListener("pointerup",()=>setTimeout(end,0)); R.addEventListener("pointercancel",end);
   /* ----- or pull the roof itself ----- */
@@ -2892,7 +2948,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   $("plP").addEventListener("click",e=>{ const x=e.target.closest("button"); if(x)choose(x.dataset.k); });
   $("plWay").addEventListener("click",e=>{ const x=e.target.closest("button"); if(!x)return; way=x.dataset.w; ways(); range(); paint(); });
   $("plFit").addEventListener("click",()=>{ const t=TOOLS[at]; if(t.reset){ t.reset(); from=null; P.refresh(); return; } t.mine.mine=false; each(); range(); all(); });
-  P.tap=h=>{ const to={duct:at==="ceil"?"ceil":"duct",chw:"pipe",ahu:"fan",pumps:"pump"}[h.k]; if(to){ choose(to); return true; } if(h.wall&&at==="floors"){ choose("glass",true); return true; } return false; };
+  P.tap=h=>{ const to={duct:at==="ceil"?"ceil":"duct",chw:"pipe",ahu:at==="coil"?"coil":"fan",pumps:"pump",chillers:"chill",towers:"cool",cw:"cool"}[h.k]; if(to){ choose(to); return true; } if(h.wall&&at==="floors"){ choose("glass",true); return true; } return false; };
   P.home=()=>{ choose(at,true); };
   /* ----- the menu works even where the tower can't be drawn ----- */
   P.sheet=o=>{ const s=$("glSheet"); if(s.hidden===!o)return; s.hidden=!o; document.body.classList.toggle("sheet",o); (o?$("glShut"):$("glMore")).focus({preventScroll:true}); };
@@ -2903,28 +2959,41 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const calc=calcBld; calcBld=function(){ calc.apply(this,arguments); P.refresh(); };
   const tool=showTool; showTool=function(n,h){ tool(n,h); if(n==="viz3d"){ P.refresh(); requestAnimationFrame(()=>glide($("plT"))); } };
   /* ----- one tap on the number: the exact results, the working, and the calculator behind it ----- */
-  const CALC={floors:"bld",glass:"bld",duct:"duct",pipe:"pipe",room:"load",ceil:"void",fan:"fan",pump:"run",fresh:"vent"}, NAME={void:"the Void Fit Check",fan:"the Fan Laws",run:"the Run Builder",vent:"the Ventilation calculator",bld:"the building page",duct:"the Duct Sizer",pipe:"Pipe Hydraulics",load:"the Room Load Estimator"};
-  const own=()=>at==="duct"?{dQ:D.q*1000,dD:D.d}:at==="pipe"?{wQ:W.q*1000,wSize:BORES.find(x=>Math.abs(x.d-W.d)<.5).i}:at==="ceil"?{zDepth:P.ceil.void,zQ:D.q*1000,dQ:D.q*1000,dD:D.d}:at==="fan"?{fN2:1450*A.n}:at==="fresh"?{vP:P.fresh.n}:{};
+  const CALC={floors:"bld",glass:"bld",duct:"duct",pipe:"pipe",room:"load",ceil:"void",fan:"fan",pump:"run",fresh:"vent",chill:"water",cool:"bld",coil:"psych"}, NAME={water:"Water & Coil",psych:"Psychrometrics",void:"the Void Fit Check",fan:"the Fan Laws",run:"the Run Builder",vent:"the Ventilation calculator",bld:"the building page",duct:"the Duct Sizer",pipe:"Pipe Hydraulics",load:"the Room Load Estimator"};
+  const own=()=>at==="duct"?{dQ:D.q*1000,dD:D.d}:at==="pipe"?{wQ:W.q*1000,wSize:BORES.find(x=>Math.abs(x.d-W.d)<.5).i}:at==="ceil"?{zDepth:P.ceil.void,zQ:D.q*1000,dQ:D.q*1000,dD:D.d}:at==="fan"?{fN2:1450*A.n}:at==="fresh"?{vP:P.fresh.n}:at==="coil"?{pSecond:P.coil.a.wb,pT2:b.o.Ts,pRH2:95}:{};
   const based=()=>{ if(at!=="room")return b; const m=P.room; return Object.assign({},b,{people:M.n,ppS:M.n*b.o.Ps/1000,floor:Object.assign({},b.floor,{t:M.t,s:m.h.s,q:m.q})}); };
   const esc2=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"), rowsOf=a=>a.map(x=>"<div><dt>"+esc2(x[0])+"</dt><dd>"+esc2(String(x[1]).replace(/(m\/s|Pa|kW|L\/s|%|K) (?=\d)/g,"$1, ")+(x[2]&&x.length>2&&!/[a-z]{6}/.test(x[2])?" "+x[2]:""))+"</dd></div>").join("");
-  const TITLE={floors:"The whole building",glass:"The whole building",duct:"One main duct",pipe:"One cold water pipe",room:"One office floor",ceil:"Above one ceiling",fan:"The fresh air fans",pump:"The cold water pumps",fresh:"Fresh air on one floor"};
+  const TITLE={floors:"The whole building",glass:"The whole building",duct:"One main duct",pipe:"One cold water pipe",room:"One office floor",ceil:"Above one ceiling",fan:"The fresh air fans",pump:"The cold water pumps",fresh:"Fresh air on one floor",chill:"The chillers",cool:"The cooling towers",coil:"Fresh air on the cold coil"};
   const before=()=>{ // what the picture shows beyond the calculator behind it: results, then working
     const m=P.room,f=P.fresh,c=P.ceil,p=P.pump,n3=F(p.n,2);
     return at==="room"?[[["Heat in the room",F(m.q,1)+" kW"],["Cooling the air brings",F(m.c,1)+" kW"],["The room settles at",F(Math.min(m.T,99),1)+" °C"]],["Heat in = sun "+F(m.h.s.sun,1)+" + walls and glass "+F(m.h.s.skin,1)+" + leakage "+F(m.h.s.leakS,1)+" + people "+F(M.n*b.o.Ps/1000,1)+" + lights and equipment "+F(b.kit,1)+" = "+F(m.q,1)+" kW","Cooling at "+F(m.IT,0)+" °C = "+F(m.c,1)+" kW, with supply air at "+F(b.o.Ts,0)+" °C",m.q<=m.c?"Cooling covers the heat, so the room stays at "+F(m.IT,1)+" °C":"T = (heat + UA × room + K × supply) / (UA + K) = "+F(m.T,1)+" °C, where UA = "+F(b.UA,2)+" and K = "+F(m.k,2)+" kW/K"]]
       :at==="ceil"?[[["Space above the ceiling",F(c.void,0)+" mm"],["The round duct needs",F(c.need,0)+" mm"],[c.spare<0?"Short by":"To spare",F(Math.abs(c.spare),0)+" mm"]],["Space = floor to floor "+F(b.o.H,2)+" m − slab "+F(SLAB,2)+" m − ceiling "+F(c.h,2)+" m = "+F(c.void,0)+" mm","Duct "+F(D.d,0)+" mm + wrap, hangers and clearance "+F(hang(),0)+" mm = "+F(c.need,0)+" mm"]]
       :at==="pump"?[[["Pump power at "+F(p.n*100,0)+" % speed",F(p.kW,1)+" kW"],["Water moved",F(p.Q*1000,0)+" L/s"],["Pressure to push against",F(b.chw.head*p.n*p.n,1)+" m"]],["At full speed: "+F(b.chw.Q*1000,0)+" L/s at "+F(b.chw.head,1)+" m with pumps "+F(b.o.Pe*100,0)+" % efficient = "+F(b.chw.kW,1)+" kW","Flow follows speed, pressure its square and power its cube: "+F(b.chw.kW,1)+" × "+n3+"³ = "+F(p.kW,1)+" kW","This holds for a closed loop where friction sets the pressure. The circuit at full speed:"]]
-      :at==="fresh"?[[["Fresh air for each person",F(f.each,1)+" L/s"],["The standard asks for",F(f.rule,1)+" L/s each"],["CO₂ settles near",F(Math.round(f.ppm/10)*10,0)+" ppm"]],["CO₂ = 420 ppm outdoors + 0.0052 L/s breathed out ÷ "+F(f.each,1)+" L/s × 1,000,000 = "+F(f.ppm,0)+" ppm, once a full room has settled","The standard is ASHRAE 62.1, for "+F(f.n,0)+" people on "+F(b.net,0)+" m²:"]]:[[],[]]; };
-  function working(){ if(!b||drag)return; const t=CALC[at], e=liveWork(t,based(),own()), x=before(), more=x[1];
-    $("pwH").textContent=TITLE[at]+", "+TOOLS[at].out(TOOLS[at].get()).replace(/^C/,"c"); $("pwR").innerHTML=rowsOf(x[0].concat(at==="room"?e.results.map((x,i)=>i?x:[x[0]+", with moisture, leakage and margin"].concat(x.slice(1))):e.results).slice(0,at==="floors"||at==="glass"?8:12)); $("pwW").innerHTML=more.concat(e.work).map(x=>"<li>"+esc2(x)+"</li>").join(""); $("pwO").textContent="Open "+NAME[t]; $("plWork").hidden=false; document.body.classList.add("sheet"); $("pwX").focus({preventScroll:true}); }
+      :at==="fresh"?[[["Fresh air for each person",F(f.each,1)+" L/s"],["The standard asks for",F(f.rule,1)+" L/s each"],["CO₂ settles near",F(Math.round(f.ppm/10)*10,0)+" ppm"]],["CO₂ = 420 ppm outdoors + 0.0052 L/s breathed out ÷ "+F(f.each,1)+" L/s × 1,000,000 = "+F(f.ppm,0)+" ppm, once a full room has settled","The standard is ASHRAE 62.1, for "+F(f.n,0)+" people on "+F(b.net,0)+" m²:"]]
+      :at==="chill"?[[["Cold for the whole building",F(b.plant,0)+" kW"],["Electricity for it",F(b.power,0)+" kW"],["Water to carry it",F(b.chw.Q*1000,0)+" L/s"]],["Electricity = cold ÷ efficiency = "+F(b.plant,0)+" ÷ "+F(b.o.Cop,2)+" = "+F(b.power,0)+" kW","Water leaves at "+F(b.o.Cs,1)+" °C and comes back at "+F(b.o.Cr,1)+" °C"]]
+      :at==="cool"?[[["Heat thrown to the sky",F(b.rej,0)+" kW"],["Water to the roof",F(b.cw.Q*1000,0)+" L/s"],["Above the wet bulb",F(b.o.To-b.o.PW,1)+" K"]],["Heat = cold made + electricity used = "+F(b.plant,0)+" + "+F(b.power,0)+" = "+F(b.rej,0)+" kW","Air can cool water to its wet bulb at best, "+F(b.o.PW,1)+" °C on the most humid day here. The water leaves at "+F(b.o.To,1)+" °C","Towers under 2.5 K above it can't be built, and under 3 K they are very large. The building behind it:"]]
+      :at==="coil"?[[["Water out of the air",F(P.coil.lh,0)+" L/h"],["Water in the outdoor air",F(P.coil.a.W*1000,1)+" g/kg"],["Left after the coil",F(P.coil.Ws*1000,1)+" g/kg"],["Rooms settle near",F(P.coil.rh*100,0)+" % humidity"]],["Water = "+F(P.coil.m,1)+" kg/s of air × ("+F(P.coil.a.W*1000,1)+" − "+F(P.coil.Ws*1000,1)+") g/kg × 3.6 = "+F(P.coil.lh,0)+" L/h, for all the fresh air the building takes in","Outdoors "+F(b.o.OT,1)+" °C at "+F(K.rh*100,0)+" % humidity. The air leaves the coil at "+F(b.o.Ts,1)+" °C and 95 %:"]]:[[],[]]; };
+  function working(){ if(!b||drag)return; const t=CALC[at], e=liveWork(t,based(),own()), x=before(); if(at==="chill"){ e.results=e.results.filter(q=>!/coil|sensible|latent|condens/i.test(q[0])); e.work=e.work.filter(q=>!/coil|air|moist|condens/i.test(q)); } const more=x[1];
+    $("pwH").textContent=TITLE[at]+", "+TOOLS[at].out(TOOLS[at].get()).replace(/^[A-Z](?=[a-z])/,x=>x.toLowerCase()); $("pwR").innerHTML=rowsOf(x[0].concat(at==="room"?e.results.map((x,i)=>i?x:[x[0]+", with moisture, leakage and margin"].concat(x.slice(1))):e.results).slice(0,at==="floors"||at==="glass"?8:12)); $("pwW").innerHTML=more.concat(e.work).map(x=>"<li>"+esc2(x)+"</li>").join(""); $("pwO").textContent="Open "+NAME[t]; $("plWork").hidden=false; document.body.classList.add("sheet"); $("pwX").focus({preventScroll:true}); }
   const shut=()=>{ if($("plWork").hidden)return; $("plWork").hidden=true; document.body.classList.remove("sheet"); $("plHow").focus({preventScroll:true}); };
   $("plHow").addEventListener("click",working); $("plN1").addEventListener("click",working); $("pwX").addEventListener("click",shut); wrap.addEventListener("pointerdown",e=>{ if(!e.target.closest("#play"))shut(); }); addEventListener("keydown",e=>{ if(e.key==="Escape")shut(); });
   $("pwO").addEventListener("click",()=>{ const t=CALC[at]; if(t!=="bld")liveWork(t,based(),own(),true); shut(); showTool(t); });
   addEventListener("resize",()=>glide($("plT"))); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>glide($("plT")));
   /* ----- once, when the tower is first ready, it shows what the slider does ----- */
-  let demo=0; function halt(){ if(demo){ cancelAnimationFrame(demo); demo=0; drag=false; from=null; wrap.classList.remove("dragging"); P.refresh(); } }
-  addEventListener("mep3d",()=>{ const L=view(); if(!L)return; shape(true); if(calm.matches||at!=="floors"||wrap.classList.contains("touring")||wrap.dataset.play!=="1"||!b)return; const a=b.o.fl; if(a>46||a<20)return; let t0=0; const run=t=>{ t0=t0||t; const k=(t-t0-900)/2600; if(k>=1||!$("tool-viz3d").classList.contains("active")){ demo=1; halt(); return; } if(k>0){ drag=true; const e=Math.sin(Math.PI*k); R.value=a+9*e*e; b=work({fl:Math.round(+R.value)})||b; all(); } demo=requestAnimationFrame(run); }; demo=requestAnimationFrame(run); });
+  let demo=0, shared=false; function halt(){ if(demo){ cancelAnimationFrame(demo); demo=0; drag=false; from=null; wrap.classList.remove("dragging"); P.refresh(); } }
+  addEventListener("mep3d",()=>{ const L=view(); if(!L)return; shape(true); if(shared){ if(at!=="floors"||TOOLS[at].place!=="tower")MEPViewer.go(TOOLS[at].place); return; } if(calm.matches||at!=="floors"||wrap.classList.contains("touring")||wrap.dataset.play!=="1"||!b)return; const a=b.o.fl; if(a>46||a<20)return; let t0=0; const run=t=>{ t0=t0||t; const k=(t-t0-900)/2600; if(k>=1||!$("tool-viz3d").classList.contains("active")){ demo=1; halt(); return; } if(k>0){ drag=true; const e=Math.sin(Math.PI*k); R.value=a+9*e*e; b=work({fl:Math.round(+R.value)})||b; all(); } demo=requestAnimationFrame(run); }; demo=requestAnimationFrame(run); });
   wrap.addEventListener("pointerdown",()=>halt(),true);
-  P.refresh(); choose("floors",true);
+  /* ----- the dragged parts travel in a shared link too, each held inside its own limits ----- */
+  const PACK=[["dw",D,"d",100,2000],["dq",D,"q",.01,20],["pw",W,"d",90,600],["pq",W,"q",.001,2],["rn",M,"n",0,300],["rt",M,"t",8,18],["rc",M,"c",1,2000],["ch",C,"h",1,9],["fn",A,"n",.3,1.2],["pn",H,"n",.3,1.2],["fa",Y,"q",.001,20],["oh",K,"rh",.25,.75]];
+  P.pack=()=>{ const o={}; PACK.forEach(x=>{ if(x[1].mine)o[x[0]]=String(+x[1][x[2]].toPrecision(5)); }); if(at!=="floors")o.at=at; if(way&&way!==TOOLS[at].ways[0][0])o.wy=way; return o; };
+  P.unpack=o=>{ PACK.forEach(x=>{ const n=parseFloat(o[x[0]]); if(isFinite(n)&&x[1].mine!==undefined){ x[1].mine=true; x[1][x[2]]=clamp(n,x[3],x[4]); } }); };
+  /* ----- the promise steps back at the first touch, and the tower takes its place ----- */
+  const meet=on=>{ if(wrap.classList.contains("intro")===on)return; wrap.classList.toggle("intro",on); if(window.MEPViewer)MEPViewer.pads(); };
+  const told=()=>meet(false); wrap.addEventListener("pointerdown",told,true); wrap.addEventListener("keydown",told,true); wrap.addEventListener("wheel",told,{passive:true,capture:true});
+  $("glShare").addEventListener("click",()=>{ P.sheet(false); shareBuilding(); }); $("pwP").addEventListener("click",()=>$("bPdf").click());
+  document.addEventListener("click",e=>{ const x=e.target.closest("#tool-about [data-open]"); if(x)showTool(x.dataset.open); });
+  const from2=openShared(); if(from2){ P.unpack(from2); shared=true; } else if(!/^#(?!viz3d$)./.test(location.hash))meet(true);
+  P.refresh(); choose("floors",true); if(from2){ const k=Object.prototype.hasOwnProperty.call(TOOLS,from2.at)?from2.at:"floors"; choose(k,true); if(TOOLS[k].ways&&TOOLS[k].ways.some(x=>x[0]===from2.wy)){ way=from2.wy; ways(); range(); paint(); } }
 })();
 </script>
 </body>
