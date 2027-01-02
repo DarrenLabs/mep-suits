@@ -266,7 +266,7 @@ Object.assign(Live.prototype,{
     return p; },
   PLACES:{
     street:{n:"From the street",p:[-38,-54,2.2],l:[2,14,62]}, harbour:{n:"Harbour",p:[-150,-205,62],l:[6,18,88]}, garden:{n:"The garden",p:[-25.5,-24,lev(20)+4],l:[-6,8,lev(20)+1]}, sky:{n:"From above",turn:1,a:-.657,y:262,t:118,far:1.02}, tower:{n:"Whole tower",turn:1,a:-.565,y:72,t:100}, roof:{n:"Roof",p:[-6.4,-3.2,ROOF+19],l:[1.2,19,ROOF+8]},
-    l30:{n:"Office floor",p:[-8.6,1.4,lev(30)+1.9],l:[2.6,5.4,lev(30)+3.0],open:1,sel:"duct"}, plant:{n:"Fresh air rooms",p:[-16.5,-3.5,lev(22)+5.2],l:[0,10,lev(22)+3.4],open:1,sel:"ahu"}, riser:{n:"Pipe shaft",p:[1.5,17.3,lev(9)+1.5],l:[-.2,21.9,lev(13)+1],open:1,sel:"chw"}, base:{n:"Basement",p:[5.2,3.2,-2.6],l:[-5.2,11.4,-5.6],open:1,sel:"chillers"},
+    l30:{n:"Office",p:[-8.6,1.4,lev(30)+1.9],l:[2.6,5.4,lev(30)+3.0],open:1,sel:"duct"}, plant:{n:"Fresh air",p:[-16.5,-3.5,lev(22)+5.2],l:[0,10,lev(22)+3.4],open:1,sel:"ahu"}, riser:{n:"Pipes",p:[1.5,17.3,lev(9)+1.5],l:[-.2,21.9,lev(13)+1],open:1,sel:"chw"}, base:{n:"Basement",p:[5.2,3.2,-2.6],l:[-5.2,11.4,-5.6],open:1,sel:"chillers"},
     xall:{n:"Everything",turn:1,a:-.565,y:78,t:102,xray:1}, xcold:{n:"Cold water",turn:1,a:-.565,y:78,t:102,xray:1,focus:"cold"}, xair:{n:"Air",turn:1,a:-.565,y:78,t:102,xray:1,focus:"air"}, xheat:{n:"Heat out",turn:1,a:-.565,y:78,t:102,xray:1,focus:"heat"}, pipes:{n:"Pipes",p:[-30,-26,58],l:[1,20,84],xray:1,focus:"cold"} },
   aim:function(p,l){ var a=P(p[0],p[1],p[2]), b=P(l[0],l[1],l[2]), d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]]; return {x:a[0],y:a[1],z:a[2],yaw:Math.atan2(-d[0],-d[2]),pitch:Math.atan2(d[1],Math.hypot(d[0],d[2]))}; },
   stand:function(){ // how far back the whole tower has to be to stand between the buttons

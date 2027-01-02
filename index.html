@@ -508,6 +508,7 @@ body:is([data-tool=home],[data-tool=bld]) .home-h{padding:max(26px,env(safe-area
 .flag:not(.bad){background:none;padding:10px 0 0;margin:0;color:var(--muted)} .flag:not(.bad) u{margin-left:8px;color:var(--link)}
 .eng .results:first-of-type{margin-bottom:4px}
 @media(min-width:900px){body:is([data-tool=home],[data-tool=bld]) .home-h{padding:104px 0 22px}.home-h h2{max-width:none} body:is([data-tool=home],[data-tool=bld]) .topbar{top:0}}
+.tgl.on{background:var(--hot)}
 /* ---------- look inside: the tower fills the window, and the buttons float on it ---------- */
 #tool-viz3d.active{position:fixed;inset:0;z-index:100;background:#15171B}
 body[data-tool=viz3d]{overflow:hidden}
@@ -552,7 +553,7 @@ body[data-tool=viz3d]{overflow:hidden}
 .tour{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:14px 18px 16px 20px;border-radius:32px;animation:up .6s var(--spring)}.tour[hidden]{display:none}
 .tr-top{display:flex;align-items:center;gap:14px}.tr-dots{display:flex;gap:5px;flex:1}.tr-dots i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.26);overflow:hidden;position:relative}.tr-dots i::after{content:"";position:absolute;inset:0;border-radius:4px;background:#F8F6F2;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease-out}.tr-dots i.on::after{transform:none}
 #tourX{margin:-4px -9px -4px 0}#tourHold{margin:-4px -14px -4px 0}#tourHold .pl,#tour.held #tourHold .pa{display:none}#tour.held #tourHold .pl{display:block}.tr-dots i.now::after{transform:scaleX(var(--f,0));transition:none}
-.tour h3{margin:6px 0 0;font-weight:600;font-size:23px;line-height:1.16;letter-spacing:-.018em}.tour p{margin:7px 0 0;font-size:17px;line-height:1.42;color:rgba(248,246,242,.9)}.tour .tr-n{margin-top:10px;font-size:16px;color:var(--g-dim)}.tr-n b{display:inline-block;margin-right:7px;font-weight:600;font-size:21px;letter-spacing:-.01em;color:#FFB27A;font-variant-numeric:tabular-nums}.tr-n:empty{display:none}
+.tour h3{margin:6px 0 0;font-weight:600;font-size:23px;line-height:1.16;letter-spacing:-.018em}.tour p{margin:7px 0 0;font-size:17px;line-height:1.42;color:rgba(248,246,242,.9)}.tour .tr-n{margin-top:10px;font-size:16px;color:var(--g-dim)}.tr-n b{font-weight:600;font-size:21px;letter-spacing:-.01em;color:#FFB27A;font-variant-numeric:tabular-nums}.tr-n:empty{display:none}
 #tourBody.in>*{animation:rise .45s var(--spring) both}#tourBody.in>:nth-child(2){animation-delay:.05s}#tourBody.in>:nth-child(3){animation-delay:.1s}
 .tr-acts{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px}.tr-acts .quiet[hidden]+.cta{grid-column:1/-1}
 @media (min-width:900px){.tour{left:36px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:400px;padding:20px 24px 24px;animation-name:side}.tour h3{font-size:28px;margin-top:12px}.tr-acts{margin-top:22px}}
@@ -1244,7 +1245,7 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
       <button type="button" class="round glass" id="glMore" aria-label="More ways to look, for engineers"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h9m5 0h2M2 14h2m5 0h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.5" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="14" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
       <div class="glgo" id="glGo" role="group" aria-label="Go to"></div>
     </div>
-    <p class="glhint" id="glHint" data-w="turn"><span class="a">Drag to go round. Pinch or scroll to come closer.</span><span class="t">Push the stick to walk. Drag to look around.</span><span class="k">Drag to look. W A S D moves you, E and Q go up and down.</span></p>
+    <p class="glhint" id="glHint" data-w="turn"><span class="a">Drag to turn. Pinch or scroll to come closer.</span><span class="t">Push the stick to walk. Drag to look around.</span><span class="k">Drag to look. W A S D moves you, E and Q go up and down.</span></p>
     <p class="glwhere" id="glWhere"></p>
     <div class="glpick glass" id="glPick" hidden></div>
     <div class="glstick" id="glStick" aria-hidden="true"><i></i></div>
@@ -2693,7 +2694,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   window.plainBuilding=()=>{ const r=LAST.bld; if(!r||r.stop)return null; const o=r.o, d=r.main&&r.main.d, p=r.chw.p; return {r:r,o:o,city:$("bCity").value==="8"?"the place you entered":$("bCity").selectedOptions[0].text,
     pk:about(r.plant/PK), pkEach:about(r.each/PK), chillers:plural(o.Ch||Math.round(r.plant/r.each),"chiller","chillers"), duct:d, pipe:p, people:r.people*o.fl}; };
   const LINES=[
-    ["roof","heat","Heat thrown out at the roof","Cooling towers blow it into the sky.",b=>F(b.r.rej,0)+" kW"],
+    ["roof","heat","Heat leaving the roof","Cooling towers blow it into the sky.",b=>F(b.r.rej,0)+" kW"],
     ["l30","air","Cool air for each floor",b=>"Carried above the desks in "+plural(b.o.Mn,"main duct","main ducts")+(b.duct?", each "+F(b.duct/10,0)+" cm wide.":"."),b=>F(b.r.airFloor*1000,0)+" L/s"],
     ["plant","air","Fresh air from outside",b=>"Cleaned and cooled for "+F(b.people,0)+" people.",b=>F(b.r.oa*1000,0)+" L/s"],
     ["riser","cold","Cold water going up",b=>b.pipe?"Through "+(b.pipe.n>1?plural(b.pipe.n,"pipe","pipes")+", each ":"a pipe ")+"about "+F(PIPES[b.pipe.i][1]/10,0)+" cm wide.":"No standard pipe is big enough. See the checks.",b=>F(b.r.chw.Q*1000,0)+" L/s"],
@@ -2716,14 +2717,14 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   $("bSee").addEventListener("click",()=>{ showTool("viz3d"); MEPLook("xray"); });
 
   /* ----- the tour: it plays by itself, and any button takes over ----- */
-  const num=(v,t)=>"<b>"+v+"</b>"+t, W=b=>b;
+  const num=(v,t)=>"<b>"+v+"</b> "+t;
   const STEPS=[
-    {id:"all",at:"xall",pic:"out",h:"Behind the walls",p:"Three things keep these floors cool. Blue is cold water, pale green is air, and orange is heat on its way out.",n:b=>num(b.pk,"home air conditioners would do the same job")},
+    {id:"all",at:"xall",pic:"out",h:"Behind the walls",p:"Three things keep these floors cool. Blue is cold water, pale green is air, and orange is heat on its way out.",n:b=>"As strong as <b>"+b.pk+"</b> home air conditioners"},
     {id:"base",at:"base",pic:"base",h:"Cold starts in the basement",p:"These big machines are chillers. They work like the back of a fridge, and make cold water for the whole building.",n:b=>num(b.chillers,"running on the hottest day")},
     {id:"riser",at:"pipes",pic:"riser",h:"Cold water climbs the tower",p:"Pumps push it up to every floor. It soaks up the warmth there and comes back down to be cooled again.",n:b=>num(F(b.r.chw.Q*1000,0)+" litres","every second")},
     {id:"plant",at:"plant",pic:"plant",h:"Fresh air comes in halfway up",p:"People need clean air too. These machines filter and cool outdoor air, then send it to the floors above and below.",n:b=>num(F(b.people,0)+" people","to breathe for")},
     {id:"l30",at:"l30",pic:"duct",h:"Cool air reaches the desks",p:"The round metal pipe is a duct. It spreads cool air above the office, slowly enough that nobody hears it.",n:b=>b.duct?num(F(b.duct/10,0)+" cm wide","so the air stays quiet"):""},
-    {id:"roof",at:"roof",pic:"roof",h:"The heat leaves at the roof",p:"All the warmth from people, computers and the sun ends up here. Fans blow it into the sky.",n:b=>num(F(b.r.rej,0)+" kW","of heat, every hour of the hottest afternoon").replace(", every hour of the hottest afternoon"," on the hottest afternoon")},
+    {id:"roof",at:"roof",pic:"roof",h:"The heat leaves at the roof",p:"All the warmth from people, computers and the sun ends up here. Fans blow it into the sky.",n:b=>num(F(b.r.rej,0)+" kW","of heat on the hottest afternoon")},
     {id:"end",at:"tower",pic:"out",h:"Now try your own building",p:"Choose a city and a size. Every number you just saw changes to match.",n:()=>"",next:"Size my building",back:"Look around"}];
   const wrap=$("glWrap"), T=$("tour"), LONG=9500; let at=-1, held=false, from="", t0=0, acc=0, raf=0, one=false;
   $("tourDots").innerHTML=STEPS.slice(0,-1).map(()=>"<i></i>").join("");
