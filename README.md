@@ -31,6 +31,15 @@ The tower, the city, the office floor and the plant rooms are an original model,
 
 The building is a picture of how the parts sit together. It is not a design: louvre areas, cooling tower airflow and pipe pressures were only checked with hand estimates.
 
+## Whole Building
+
+One entry (city, floors, floor area, people, glass) gives a first size for the chillers, cooling towers, pumps, mains, supply air, ducts, fresh air and fans, and the tower shows each one where it sits. The load is worked hour by hour for the whole building, so it is the highest single hour and never a sum of separate peaks. Every other number has a starting value with its source beside it, or the word assumed.
+
+- Sun: ASHRAE clear sky. Design day: ASHRAE 2021, 0.4 %. Fresh air: ASHRAE 62.1. Facade check: SNI 6389:2020 OTTV.
+- No credit for heat stored in floors and walls, so the sun reads high.
+- "Download the report" writes one PDF: the building, then each calculator worked with the building's numbers.
+- `tests/calculators.test.mjs` checks it by hand and against a second calculation written separately.
+
 ## 3D System Viewer
 
 The same tower, drawn live in Three.js, to move through by hand: a stick and two buttons on a phone, the mouse and W A S D on a computer. You can fly round it, step up to the garden, go up to the cooling towers, or take the walls off and go through the floors, the plant levels, the riser and the basement. The ducts on every office floor follow the Duct Sizer section and the floor pipes follow the Pipe Hydraulics bore, and both change when an input changes. Main risers and plant are drawn at a fixed size. Tapping a part shows its live numbers and opens its calculator. It has 3D, plan, section and elevation views, a plan of any floor, three detail levels, four visual styles, and switches for each system.

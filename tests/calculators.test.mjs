@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { openPage } from "./page.mjs";
 
 const near = (got, want, tol, what = "") => assert.ok(Math.abs(got - want) <= tol, `${what} got ${got}, want ${want} ± ${tol}`);
@@ -46,7 +47,7 @@ test("reverse duct solve returns the target friction rate", () => {
 });
 
 test("Schedule 40 bores match ASME B36.10M wall thicknesses", () => {
-  const wall = [2.77, 2.87, 3.38, 3.56, 3.68, 3.91, 5.16, 5.49, 6.02, 6.55, 7.11, 8.18, 9.27, 10.31];
+  const wall = [2.77, 2.87, 3.38, 3.56, 3.68, 3.91, 5.16, 5.49, 6.02, 6.55, 7.11, 8.18, 9.27, 10.31, 11.13, 12.70, 14.27, 15.09, 17.48];
   JSON.parse(openPage().run("JSON.stringify(PIPES)")).forEach(([n, od, id], i) => near(id, od - 2 * wall[i], 0.07, n));
 });
 
@@ -295,4 +296,58 @@ test("project files: anything unexpected is dropped, never used", () => {
   assert.equal(c.id, ""); assert.equal(c.name.length, 120); assert.equal(c.record.length, 1);
   assert.deepEqual(c.record[0].inputs, [["", "2"]]); assert.deepEqual(c.state.v, { dQ: "1200" }); assert.deepEqual(c.state.seg, {});
   assert.equal(c.state.run.mode, "air"); assert.deepEqual(c.state.run.air[0], { name: "", q: null, l: null, x: null, mat: 0, fit: [[0, null, 1]], shape: "round", d: null, w: null, h: null });
+});
+
+// Whole Building. The expected figures come from a second calculation written separately, with pvlib for the
+// sun's position and angles and the Hyland-Wexler saturation equation in place of Buck's.
+test("whole building: the peak hour, the load and the supply air match the separate calculation", () => {
+  const p = openPage(), r = JSON.parse(p.run("JSON.stringify(LAST.bld)"));
+  assert.deepEqual([r.pk.m, r.pk.t, r.floor.m, r.floor.t], [11, 15, 11, 15]);
+  near(r.pk.coil, 4252.97, 2); near(r.pk.S, 3364.27, 2); near(r.pk.L, 686.18, 2); near(r.floor.q, 83.3935, 0.05); near(r.airFloor, 6.594, 0.005);
+});
+
+test("whole building: clear sky sun against the ASHRAE table and by symmetry", () => {
+  const p = openPage(), sun = (...a) => p.run(`sunOn(${a})`);
+  near(1093 / Math.exp(0.186 / Math.sin((70.6 * Math.PI) / 180)), sun(40, 6, 12, 0, true) / (Math.sin((70.45 * Math.PI) / 180) + 0.138), 4, "direct beam at 40 N, July noon");
+  near(sun(-6.13, 2, 9, 90), sun(-6.13, 2, 15, 270), 0.001, "east in the morning mirrors west in the afternoon");
+  assert.ok(sun(-6.13, 5, 12, 0) > sun(-6.13, 11, 12, 0), "north glass sees the June sun south of the equator");
+  assert.equal(sun(-6.13, 5, 5, 90), 0, "no sun before sunrise");
+});
+
+test("whole building: the plant is one hour's load, never the sum of the peaks, and margins are applied once", () => {
+  const p = openPage(), L = () => JSON.parse(p.run("JSON.stringify(LAST.bld)")), r = L();
+  const c = r.pk.c; near(Object.values(c).reduce((a, b) => a + b), r.pk.S + r.pk.L, 0.01);
+  assert.ok(r.side.reduce((a, s) => a + s.q, 0) > r.floor.s.z.reduce((a, z) => a + z.sun + z.skin, 0), "the sides peak at different hours");
+  near(r.plant, r.pk.coil + r.chw.kW, 0.01); near(r.rej, r.plant * (1 + 1 / 6.05), 0.01); near(r.each * 3, r.plant, 0.01);
+  p.set({ bMs: 0, bMl: 0 }); const bare = L(); near(bare.pk.coil, r.pk.S + r.pk.L - (r.fans - bare.fans), 0.5, "no margin left anywhere");
+  p.set({ bFl: 72 }); const roof = 2 * c.skin - L().pk.c.skin; assert.ok(roof > 0); near(L().pk.coil, 2 * bare.pk.coil - roof, 0.5, "twice the floors, one roof");
+});
+
+test("whole building: one floor agrees with the Room Load Estimator", () => {
+  const p = openPage(), r = JSON.parse(p.run("JSON.stringify(LAST.bld)")), o = r.o, z = r.floor.s.z, dT = r.floor.s.a.T - o.IT;
+  const sum = (k) => r.walls.reduce((a, w) => a + w[k], 0), sunG = r.walls.reduce((a, w, i) => a + w.Ag * z[i].I, 0), sunW = r.walls.reduce((a, w, i) => a + w.Aw * o.Uw * o.ab * z[i].I / 17, 0);
+  p.set({ lA: r.net, lHgt: o.cl, lOT: r.floor.s.a.T, lORH: 50, lIT: o.IT, lIRH: 55, lWall: sum("Aw"), lUW: o.Uw, lUA: sunW / dT, lGl: sum("Ag"), lUG: o.Ug, lSHGC: o.sh * o.sd, lSol: sunG / sum("Ag"), lPpl: r.people, lPs: 75, lPl: 55, lLight: 8, lEq: 15, lInf: 0.1, lFA: 0, lSF: 1 });
+  near(p.num("lSens"), r.floor.q, 0.3);
+});
+
+test("whole building: sizes sit inside their limits and the next size down does not", () => {
+  const p = openPage();
+  for (const [q, t] of [[0.004, 9], [0.05, 9], [0.1713, 9], [0.24, 34.5]]) {
+    const s = JSON.parse(p.run(`JSON.stringify(pickPipe(${q},${t},2.4,250))`)), down = JSON.parse(p.run(`JSON.stringify(pipeCalc(${q / s.n},PIPES[${s.i - 1}][2]/1000,0.045e-3,${t},1,0,130))`));
+    assert.ok(s.V <= 2.4 && s.rate <= 250); assert.ok(down.V > 2.4 || down.rate > 250);
+  }
+  const d = JSON.parse(p.run("JSON.stringify(pickDuct(1.65,14,7.5,0.8))")); assert.equal(d.d, 560); assert.equal(p.run("pickPipe(50,9,2.4,250)"), null);
+});
+
+test("whole building: an impossible entry gives no size, and says why", () => {
+  const p = openPage();
+  p.set({ bTs: 22, bIT: 20 }); assert.equal(p.text("bTot"), "—"); assert.match(p.text("bVerdict"), /colder than the room/);
+  p.set({ bTs: 14, bIT: 25, bCs: 12, bCr: 12 }); assert.match(p.text("bVerdict"), /come back at least 1 K warmer/);
+  p.set({ bCs: 6, bWB: 35 }); assert.match(p.text("bVerdict"), /does not exist/); p.set({ bWB: 25.4 }); near(p.num("bTot"), 4309, 2);
+});
+
+test("whole building: no value without a source or the word assumed beside it", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8"), block = html.slice(html.indexOf('id="tool-bld"'), html.indexOf('data-acts="bld"')), fields = block.split('<div class="field">').slice(1);
+  assert.ok(fields.length > 50);
+  fields.forEach((f) => assert.match(f, /class="hint">[^<]*(Assumed|Example|ASHRAE|SNI|CIBSE|Abu Dhabi|Same as|City|Sets the|high side)/, f.slice(0, 80)));
 });

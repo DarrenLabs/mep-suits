@@ -455,6 +455,7 @@ body.in-tower{overflow:hidden}
 .totower{display:block;width:100%;height:clamp(150px,24vw,260px);margin:0 0 18px;border:0;border-radius:10px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--sans,inherit);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden}
 .totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
 #tower .tw-live{color:var(--hot);font-weight:500}
+.tw-need{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);color:var(--on)} #tower .tw-need button{color:var(--hot);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 /* ---------- live tower ---------- */
 .glwrap{background:#1B1D24 url(tower/out-l.webp) 50% 42%/cover;border:0;height:min(72vh,760px);min-height:420px;border-radius:12px;overflow:hidden;position:relative;color:#fff;user-select:none;-webkit-user-select:none}
 .glwrap canvas{position:absolute;inset:0;width:100%;height:100%;outline:0;cursor:grab}
@@ -488,6 +489,10 @@ body.in-tower{overflow:hidden}
 @media (pointer:coarse),(max-width:760px){.glstick{display:block}.glhint{bottom:150px}.glhint .t{display:inline}.glhint .k{display:none}.glpick{left:12px;right:12px;bottom:146px;max-width:none;justify-content:space-between}}
 @media (max-width:760px){.glwrap{height:76vh;margin-inline:-16px;border-radius:0}.glgo{padding-inline:8px}.glbtns{right:8px}.glwhere{left:14px}}
 @media (pointer:coarse) and (max-height:480px){.glwrap.full .glpick{left:150px;right:80px;bottom:14px}}
+.bin .bmore{margin:22px 0 2px} .bin details.method{margin:10px 0 0} .bin .method-body{padding-top:0} .bin .method-body .field:first-child{border-top:0}
+.bsys h3{font-size:16px;font-weight:600;margin:18px 0 8px} .bsys .results{margin-bottom:0} .bsys .stat{display:flex;flex-direction:column;align-items:flex-start} .bsys .stat .linkbtn{margin-top:auto;padding-top:8px;text-align:left;font-size:14px}
+#tool-bld .acts>.acts{margin:0;display:contents} #tool-bld .totower{margin:18px 0}
+#tool-bld .toolhead{background-image:url(tower/out-l.webp);background-position:50% 46%}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("mepsuits.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
@@ -504,7 +509,7 @@ body.in-tower{overflow:hidden}
   <div id="twTags"></div>
   <header class="tw-top"><b>MEP Suits</b><button class="tw-all" id="twAll" type="button">All calculators</button></header>
   <nav class="tw-nav" id="twNav" aria-label="Stops in the tower"></nav>
-  <div class="tw-panel tw-list" data-s="out"><h2>Fly to a system</h2><p class="tw-what">Each one shows what is in its calculator now.</p><div id="twList"></div><button type="button" class="tw-row tw-live" id="twLive"><span>Move around it yourself, in 3D</span><b aria-hidden="true">→</b></button></div>
+  <div class="tw-panel tw-list" data-s="out"><h2>Fly to a system</h2><p class="tw-what">Each one shows the size your building needs.</p><div id="twList"></div><button type="button" class="tw-row tw-live" id="twBld"><span>Enter your building</span><b id="twBldV"></b></button><button type="button" class="tw-row tw-live" id="twLive"><span>Move around it yourself, in 3D</span><b aria-hidden="true">→</b></button></div>
   <div id="twPanels"></div>
   <p class="tw-wait" id="twWait" role="status"></p>
 </section>
@@ -518,6 +523,7 @@ body.in-tower{overflow:hidden}
   <nav class="tools" id="toolNav" aria-label="Tools">
     <button class="navbtn tower" data-tower type="button"><span class="dot"></span><span class="nm">The tower</span></button>
     <button class="navbtn active" data-tool="home"><span class="dot"></span><span class="nm">Overview</span></button>
+    <button class="navbtn" data-tool="bld"><span class="dot"></span><span class="nm">Whole Building</span><span class="nv" id="nv-bld"></span></button>
     <button class="navbtn" data-tool="qa"><span class="dot"></span><span class="nm">Project &amp; record</span><span class="nv" id="nv-qa"></span></button>
     <div class="navlabel">Air side</div>
     <button class="navbtn" data-sys="air" data-tool="duct"><span class="dot"></span><span class="nm">Duct Sizer</span><span class="nv" id="nv-duct"></span></button>
@@ -595,6 +601,61 @@ body.in-tower{overflow:hidden}
         <div class="acts" style="margin:12px 0 6px"><button class="btn sec" id="projNew" type="button">New project</button><button class="btn sec" id="projSave" type="button">Save to a file</button><button class="btn sec" id="projOpen" type="button">Open a file</button><input type="file" id="projFile" accept=".json,application/json" hidden></div>
         <p class="hint">Projects stay in this browser, on this device. Nothing is uploaded. Save to a file to back one up, or to open it on another computer.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHOLE BUILDING ============ -->
+<section class="tool" id="tool-bld">
+  <div class="toolhead"><div><h2>Whole Building</h2><p>Enter the building once and get a first size for every cooling and air system in it.</p></div><div class="stat hero"><div class="k">Cooling plant, design-stage estimate</div><div class="v" id="bTot">—</div><div class="sub" id="bTotS"></div></div></div>
+  <div class="grid">
+    <div class="card bin"><h3>The building</h3><div class="field"><label for="bCity">City</label><select id="bCity"><option value="0">Jakarta</option><option value="1">Surabaya</option><option value="2">Denpasar</option><option value="3">Singapore</option><option value="4">Kuala Lumpur</option><option value="5">Manila</option><option value="6">Bangkok</option><option value="7">Ho Chi Minh City</option><option value="8">Another place, enter the weather</option></select><div class="hint">Sets the sun, the design day and the facade check.</div></div><div class="field"><label for="bFl">Office floors <span class="unit">floors</span></label><input type="number" id="bFl" value="36" step="1"><div class="hint">Example, like the tower: 36 office floors.</div></div><div class="field"><label for="bA">Floor area, each floor <span class="unit">m²</span></label><input type="number" id="bA" value="1660" step="10"><div class="hint">Example. Inside the outer walls, core included.</div></div><div class="field"><label for="bPpl">Space for each person <span class="unit">m²</span></label><input type="number" id="bPpl" value="12" step="0.5"><div class="hint">Assumed. Dense offices use 8 to 10, ASHRAE 62.1 starts at 20.</div></div><div class="field"><label for="bWWR">Glass share of the outside wall <span class="unit">%</span></label><input type="number" id="bWWR" value="50" step="1"><div class="hint">Example. Measure it from the facade drawing.</div></div><div class="field"><label for="bSH">Glass SHGC</label><input type="number" id="bSH" value="0.3" step="0.01"><div class="hint">Assumed, for a solar control double glazed unit. Take it from the glass data sheet.</div></div><h3 class="bmore">The other 53 numbers</h3><p class="hint">Each one says where it comes from. Anything marked assumed is a starting point, so replace it as the design firms up.</p><details class="method"><summary>Shape of the building</summary><div class="method-body"><div class="field"><label for="bNet">Share with air conditioning <span class="unit">%</span></label><input type="number" id="bNet" value="80" step="1"><div class="hint">Assumed. The rest is core, stairs, shafts and toilets.</div></div><div class="field"><label for="bH">Floor to floor height <span class="unit">m</span></label><input type="number" id="bH" value="4.2" step="0.05"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bCl">Ceiling height <span class="unit">m</span></label><input type="number" id="bCl" value="2.8" step="0.1"><div class="hint">Assumed. Sets the air volume for leakage.</div></div><div class="field"><label for="bAR">Length divided by width</label><input type="number" id="bAR" value="1.0" step="0.1"><div class="hint">Example. 1 is a square plan.</div></div><div class="field"><label for="bFace">Long sides face</label><select id="bFace"><option value="0">North and south</option><option value="1">North-east and south-west</option><option value="2">East and west</option><option value="3">South-east and north-west</option></select><div class="hint">Example.</div></div></div></details><details class="method"><summary>Weather and room</summary><div class="method-body"><div class="field"><label for="bLat">Latitude, south is negative <span class="unit">°</span></label><input type="number" id="bLat" value="-6.13" step="0.01"><div class="hint">City position. Sets the path of the sun.</div></div><div class="field"><label for="bOT">Outdoor dry bulb <span class="unit">°C</span></label><input type="number" id="bOT" value="34" step="0.1"><div class="hint">ASHRAE 2021 Fundamentals, 0.4 % cooling day, for the city above.</div></div><div class="field"><label for="bWB">Wet bulb at the same hour <span class="unit">°C</span></label><input type="number" id="bWB" value="25.4" step="0.1"><div class="hint">ASHRAE 2021 Fundamentals, 0.4 % cooling day, for the city above.</div></div><div class="field"><label for="bDR">Day to night swing <span class="unit">K</span></label><input type="number" id="bDR" value="8" step="0.5"><div class="hint">Assumed. Check it against a local weather file.</div></div><div class="field"><label for="bPW">Highest wet bulb, for the cooling towers <span class="unit">°C</span></label><input type="number" id="bPW" value="28" step="0.1"><div class="hint">Assumed. Take the 0.4 % evaporation wet bulb from the weather data.</div></div><div class="field"><label for="bHum">Size the plant for</label><select id="bHum"><option value="0">The hottest hour</option><option value="1">The hottest hour, with the most humid fresh air</option></select><div class="hint">The second is on the high side, because the two rarely meet.</div></div><div class="field"><label for="bIT">Room temperature <span class="unit">°C</span></label><input type="number" id="bIT" value="25" step="0.5"><div class="hint">SNI 03-6572-2001: 25 ± 1 °C.</div></div><div class="field"><label for="bRH">Room humidity <span class="unit">% RH</span></label><input type="number" id="bRH" value="55" step="1"><div class="hint">SNI 03-6572-2001: 55 ± 10 %.</div></div></div></details><details class="method"><summary>Glass, walls and roof</summary><div class="method-body"><div class="field"><label for="bSd">Sun let past blinds and fins <span class="unit">%</span></label><input type="number" id="bSd" value="85" step="1"><div class="hint">Assumed. 100 means no shading at all.</div></div><div class="field"><label for="bUg">Glass U-value <span class="unit">W/m²K</span></label><input type="number" id="bUg" value="1.8" step="0.1"><div class="hint">Assumed, for a double glazed unit in a metal frame.</div></div><div class="field"><label for="bUw">Wall U-value <span class="unit">W/m²K</span></label><input type="number" id="bUw" value="0.6" step="0.05"><div class="hint">Assumed, for an insulated spandrel.</div></div><div class="field"><label for="bUr">Roof U-value <span class="unit">W/m²K</span></label><input type="number" id="bUr" value="0.4" step="0.05"><div class="hint">Assumed, for an insulated concrete roof.</div></div><div class="field"><label for="bAb">Sun absorbed by walls and roof <span class="unit">%</span></label><input type="number" id="bAb" value="60" step="5"><div class="hint">Assumed, for a mid tone finish.</div></div><div class="field"><label for="bInf">Air leakage <span class="unit">changes/h</span></label><input type="number" id="bInf" value="0.1" step="0.05"><div class="hint">Assumed, for a building kept slightly above outdoor pressure.</div></div></div></details><details class="method"><summary>People, lights and equipment</summary><div class="method-body"><div class="field"><label for="bPs">Sensible heat, each person <span class="unit">W</span></label><input type="number" id="bPs" value="75" step="1"><div class="hint">ASHRAE Fundamentals, moderately active office work.</div></div><div class="field"><label for="bPl">Latent heat, each person <span class="unit">W</span></label><input type="number" id="bPl" value="55" step="1"><div class="hint">ASHRAE Fundamentals, moderately active office work.</div></div><div class="field"><label for="bLt">Lighting <span class="unit">W/m²</span></label><input type="number" id="bLt" value="8" step="0.5"><div class="hint">Assumed. Use the lighting design when there is one.</div></div><div class="field"><label for="bEq">Equipment <span class="unit">W/m²</span></label><input type="number" id="bEq" value="15" step="1"><div class="hint">CIBSE TM37, general office.</div></div><div class="field"><label for="bUse">People in at the same time <span class="unit">%</span></label><input type="number" id="bUse" value="90" step="1"><div class="hint">Assumed, for the plant only. Each floor is sized for everyone.</div></div><div class="field"><label for="bOn">Lights and equipment on together <span class="unit">%</span></label><input type="number" id="bOn" value="90" step="1"><div class="hint">Assumed, for the plant only. Each floor is sized for all of it.</div></div></div></details><details class="method"><summary>Fresh air and supply air</summary><div class="method-body"><div class="field"><label for="bRp">Fresh air, each person <span class="unit">L/s</span></label><input type="number" id="bRp" value="2.5" step="0.1"><div class="hint">ASHRAE 62.1 Table 6.1, office space.</div></div><div class="field"><label for="bRa">Fresh air for the floor area <span class="unit">L/s·m²</span></label><input type="number" id="bRa" value="0.3" step="0.05"><div class="hint">ASHRAE 62.1 Table 6.1, office space.</div></div><div class="field"><label for="bEv">System ventilation efficiency</label><input type="number" id="bEv" value="1" step="0.05"><div class="hint">Assumed. 1 when a separate fresh air system feeds every floor. Lower for recirculating systems.</div></div><div class="field"><label for="bER">Energy recovered from exhaust air <span class="unit">%</span></label><input type="number" id="bER" value="0" step="5"><div class="hint">Example. 0 means no recovery wheel.</div></div><div class="field"><label for="bTs">Supply air temperature <span class="unit">°C</span></label><input type="number" id="bTs" value="14" step="0.5"><div class="hint">Assumed, at the room.</div></div><div class="field"><label for="bMn">Main ducts on each floor <span class="unit">ducts</span></label><input type="number" id="bMn" value="4" step="1"><div class="hint">Example. Each carries an equal share.</div></div><div class="field"><label for="bDf">Duct friction limit <span class="unit">Pa/m</span></label><input type="number" id="bDf" value="0.8" step="0.1"><div class="hint">Assumed. Common practice is about 1 Pa/m or less.</div></div><div class="field"><label for="bDv">Duct velocity limit <span class="unit">m/s</span></label><input type="number" id="bDv" value="7.5" step="0.5"><div class="hint">Assumed, for a main duct above an office ceiling.</div></div><div class="field"><label for="bFp">Floor fan pressure <span class="unit">Pa</span></label><input type="number" id="bFp" value="500" step="50"><div class="hint">Assumed, total. Replace it with the Run Builder result.</div></div><div class="field"><label for="bOp">Fresh air fan pressure <span class="unit">Pa</span></label><input type="number" id="bOp" value="900" step="50"><div class="hint">Assumed, total, with filters and the long riser.</div></div><div class="field"><label for="bFe">Fan efficiency, motor included <span class="unit">%</span></label><input type="number" id="bFe" value="60" step="1"><div class="hint">Assumed.</div></div></div></details><details class="method"><summary>Plant, pipes and pumps</summary><div class="method-body"><div class="field"><label for="bMs">Margin on sensible load <span class="unit">%</span></label><input type="number" id="bMs" value="5" step="1"><div class="hint">Kept low because this method already runs high. Abu Dhabi cooling load guide allows up to 10 %.</div></div><div class="field"><label for="bMl">Margin on latent load <span class="unit">%</span></label><input type="number" id="bMl" value="5" step="1"><div class="hint">Abu Dhabi cooling load guide allows up to 5 %. Applied once, never again further on.</div></div><div class="field"><label for="bCh">Chillers running at the peak</label><input type="number" id="bCh" value="3" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bSb">Spare chillers</label><input type="number" id="bSb" value="1" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bCop">Chiller COP at full load</label><input type="number" id="bCop" value="6.05" step="0.05"><div class="hint">SNI 6390:2011 minimum for a water cooled centrifugal chiller above 300 TR.</div></div><div class="field"><label for="bCs">Chilled water leaving <span class="unit">°C</span></label><input type="number" id="bCs" value="6" step="0.5"><div class="hint">Same as Water and Coil Loads.</div></div><div class="field"><label for="bCr">Chilled water returning <span class="unit">°C</span></label><input type="number" id="bCr" value="12" step="0.5"><div class="hint">Same as Water and Coil Loads.</div></div><div class="field"><label for="bTo">Condenser water from the towers <span class="unit">°C</span></label><input type="number" id="bTo" value="32" step="0.5"><div class="hint">Assumed, 4 K above the highest wet bulb.</div></div><div class="field"><label for="bTi">Condenser water to the towers <span class="unit">°C</span></label><input type="number" id="bTi" value="37" step="0.5"><div class="hint">Assumed.</div></div><div class="field"><label for="bCe">Cooling tower cells</label><input type="number" id="bCe" value="8" step="1"><div class="hint">Example, like the tower.</div></div><div class="field"><label for="bPf">Pipe friction limit <span class="unit">Pa/m</span></label><input type="number" id="bPf" value="250" step="10"><div class="hint">Assumed, inside the 100 to 350 Pa/m band in Pipe Hydraulics.</div></div><div class="field"><label for="bPv">Pipe velocity limit <span class="unit">m/s</span></label><input type="number" id="bPv" value="2.4" step="0.1"><div class="hint">Assumed, same band as Pipe Hydraulics.</div></div><div class="field"><label for="bRun">Level pipe run, one way <span class="unit">m</span></label><input type="number" id="bRun" value="60" step="5"><div class="hint">Assumed. The height is added for you.</div></div><div class="field"><label for="bFt">Added for fittings <span class="unit">%</span></label><input type="number" id="bFt" value="50" step="5"><div class="hint">Assumed, on top of straight pipe friction.</div></div><div class="field"><label for="bCx">Chilled water equipment loss <span class="unit">kPa</span></label><input type="number" id="bCx" value="150" step="5"><div class="hint">Assumed: chiller, coil, strainer and valves.</div></div><div class="field"><label for="bWx">Condenser water equipment loss <span class="unit">kPa</span></label><input type="number" id="bWx" value="150" step="5"><div class="hint">Assumed: condenser, strainer, valves and the lift at the tower.</div></div><div class="field"><label for="bPe">Pump efficiency, motor included <span class="unit">%</span></label><input type="number" id="bPe" value="72" step="1"><div class="hint">Assumed.</div></div></div></details></div>
+    <div>
+      <div class="acts"><span data-acts="bld" class="acts"></span><button class="btn sec" id="bUseAll" type="button">Use these in every calculator</button><button class="btn sec" id="bPdf" type="button">Download the report</button></div>
+      <div class="bsys">
+        <h3>Roof</h3><div class="results">
+          <div class="stat"><div class="k">Cooling towers</div><div class="v" id="bRejV">—</div><div class="sub" id="bRejVS"></div><button class="linkbtn" type="button" data-use="water">Use in Water and Coil Loads</button></div>
+          <div class="stat"><div class="k">Condenser water main</div><div class="v" id="bCwV">—</div><div class="sub" id="bCwVS"></div></div>
+          <div class="stat"><div class="k">Condenser water pumps</div><div class="v" id="bCwP">—</div><div class="sub" id="bCwPS"></div></div></div>
+        <h3>Each office floor</h3><div class="results">
+          <div class="stat"><div class="k">Supply air, each floor</div><div class="v" id="bAirV">—</div><div class="sub" id="bAirVS"></div><button class="linkbtn" type="button" data-use="load">Use in Room Load Estimator</button></div>
+          <div class="stat"><div class="k">Main ducts, each floor</div><div class="v" id="bDuV">—</div><div class="sub" id="bDuVS"></div><button class="linkbtn" type="button" data-use="duct">Use in Duct Sizer</button></div>
+          <div class="stat"><div class="k">Fresh air, each floor</div><div class="v" id="bOaF">—</div><div class="sub" id="bOaFS"></div><button class="linkbtn" type="button" data-use="vent">Use in Ventilation 62.1</button></div>
+          <div class="stat"><div class="k">Chilled water branch, each floor</div><div class="v" id="bBrV">—</div><div class="sub" id="bBrVS"></div></div></div>
+        <h3>Plant floors, halfway up</h3><div class="results">
+          <div class="stat"><div class="k">Fresh air, whole building</div><div class="v" id="bOaV">—</div><div class="sub" id="bOaVS"></div><button class="linkbtn" type="button" data-use="psych">Use in Psychrometrics</button></div>
+          <div class="stat"><div class="k">Fans, all of them</div><div class="v" id="bFanV">—</div><div class="sub" id="bFanVS"></div><button class="linkbtn" type="button" data-use="fan">Use in Fan Laws</button></div></div>
+        <h3>Riser and basement</h3><div class="results">
+          <div class="stat"><div class="k">Chilled water main</div><div class="v" id="bChwV">—</div><div class="sub" id="bChwVS"></div><button class="linkbtn" type="button" data-use="pipe">Use in Pipe Hydraulics</button></div>
+          <div class="stat"><div class="k">Chilled water pumps</div><div class="v" id="bPmpV">—</div><div class="sub" id="bPmpVS"></div><button class="linkbtn" type="button" data-use="run">Use in Run Builder</button></div>
+          <div class="stat"><div class="k">Chillers</div><div class="v" id="bChV">—</div><div class="sub" id="bChVS"></div></div></div>
+      </div>
+      <button class="totower" type="button" data-go="viz3d"><span>See these on the tower</span></button>
+      <div class="viz"><h3>Checks</h3><div class="verdict" id="bVerdict"></div></div>
+      <div class="viz"><h3>Cooling load through the day</h3><div id="bDay"></div><p class="hint" id="bDayS"></p></div>
+      <div class="viz"><h3>What the load is made of</h3><div id="bParts"></div></div>
+      <div class="viz"><h3>What would make the plant smaller</h3><div id="bCut"></div><p class="hint">Each line changes one number and runs the whole calculation again.</p></div>
+      <div class="results">
+        <div class="stat"><div class="k">Cooling per area</div><div class="v" id="bWm">—</div></div>
+        <div class="stat"><div class="k">Conditioned area per ton</div><div class="v" id="bM2">—</div></div>
+        <div class="stat"><div class="k">People</div><div class="v" id="bPplV">—</div></div>
+        <div class="stat"><div class="k">Fresh air share of the load</div><div class="v" id="bOaS">—</div></div>
+        <div class="stat"><div class="k">Facade heat gain, OTTV</div><div class="v" id="bOt">—</div><div class="sub" id="bOtS"></div></div>
+      </div>
+      <div class="viz"><h3>Each side of the building</h3><div class="tablewrap"><table class="data"><thead><tr><th>Side</th><th>Length, m</th><th>Sun, W/m²</th><th>Glass and wall, W per m</th><th>Peak</th></tr></thead><tbody id="bSides"></tbody></table></div></div>
+      <details class="method"><summary>Working, with your numbers</summary><div class="method-body"><ul class="work" id="work-bld"></ul></div></details>
+      <details class="method"><summary>Method and limits</summary><div class="method-body"><div class="formula"><b>How it works</b><br>
+Sun: direct normal = A / exp(B / sin β), sky = C × direct × Y, ground at 0.2. ASHRAE clear sky, 21st of each month, 08:00 to 18:00 sun time<br>
+Outdoor temperature follows a cosine day, highest at 15:00, moisture held constant<br>
+Glass = area × SHGC × shading × sun + area × U × (To − Ti)<br>
+Wall and roof = area × U × (To + α·I / 17 − Ti), roof less 4 K for the night sky<br>
+Fresh air = (Rp × people + Ra × area) / Ev, ASHRAE 62.1, worked on enthalpy<br>
+Load = the highest single hour for the whole building, never a sum of separate peaks<br>
+Supply air for a floor = sensible load / (1.2 × 1.006 × (Ti − Ts)), at that floor's own peak<br>
+Chillers = coil load + pump heat. Cooling towers = chillers × (1 + 1 / COP)<br>
+Ducts and pipes = the smallest standard size inside both limits, Darcy–Weisbach with Haaland friction<br>
+OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, with TDEk 12 K and ΔT 5 K</div>
+      <p>This is a design-stage estimate. It gives every gain to the air in the hour it arrives, with no credit for heat soaked up by floors and walls, so the sun reads high. It treats every floor as the same. Lobbies, shops, kitchens, lifts, data rooms and car parks are not in it. Cooling tower fans are not in the power. Air is taken at sea level. Run a full hourly model before you buy plant.</p></div></details>
     </div>
   </div>
 </section>
@@ -1447,7 +1508,7 @@ on(["vA","vP","vRp","vRa","vVol"],calcVent);
 
 /* ---------- PIPE ---------- */
 // ASME B36.10M Schedule 40: [size, OD mm, ID mm], ID = OD - 2 x wall
-const PIPES=[["DN15 · ½″",21.3,15.8],["DN20 · ¾″",26.7,21.0],["DN25 · 1″",33.4,26.6],["DN32 · 1¼″",42.2,35.1],["DN40 · 1½″",48.3,40.9],["DN50 · 2″",60.3,52.5],["DN65 · 2½″",73.0,62.7],["DN80 · 3″",88.9,77.9],["DN100 · 4″",114.3,102.3],["DN125 · 5″",141.3,128.2],["DN150 · 6″",168.3,154.1],["DN200 · 8″",219.1,202.7],["DN250 · 10″",273.0,254.5],["DN300 · 12″",323.8,303.2]];
+const PIPES=[["DN15 · ½″",21.3,15.8],["DN20 · ¾″",26.7,21.0],["DN25 · 1″",33.4,26.6],["DN32 · 1¼″",42.2,35.1],["DN40 · 1½″",48.3,40.9],["DN50 · 2″",60.3,52.5],["DN65 · 2½″",73.0,62.7],["DN80 · 3″",88.9,77.9],["DN100 · 4″",114.3,102.3],["DN125 · 5″",141.3,128.2],["DN150 · 6″",168.3,154.1],["DN200 · 8″",219.1,202.7],["DN250 · 10″",273.0,254.5],["DN300 · 12″",323.8,303.2],["DN350 · 14″",355.6,333.3],["DN400 · 16″",406.4,381.0],["DN450 · 18″",457.0,428.5],["DN500 · 20″",508.0,477.8],["DN600 · 24″",610.0,575.0]];
 $("wSize").innerHTML=PIPES.map((p,i)=>'<option value="'+i+'">'+p[0]+' — ID '+p[2]+' mm</option>').join("");
 $("wSize").value="8";
 function pipeCalc(Q,D,eps,T,L,K,matC){
@@ -1607,7 +1668,8 @@ $("refAir").innerHTML=[-10,0,10,20,30,40,50].map(t=>{const a=airProps(t); return
 $("refPipe").innerHTML=PIPES.map(p=>'<tr><td>'+p[0]+'</td><td>'+F(p[1],1)+'</td><td>'+F(p[2],1)+'</td><td>'+F(Math.PI*p[2]*p[2]/4/100,1)+'</td></tr>').join("");
 
 /* ---------- INPUT LIMITS — enforced by val() before any calculation ---------- */
-const LIMITS={dQ:[1,200000],dD:[50,3000],dW:[50,3000],dH:[50,3000],dL:[0,10000],dK:[0,100],dT:[-60,120],dTarget:[0.05,20],
+const LIMITS={bFl:[1,150],bA:[50,20000],bPpl:[1,200],bWWR:[0,95],bSH:[0.05,0.9],bNet:[20,100],bH:[2.5,10],bCl:[2.2,8],bAR:[1,8],bLat:[-60,60],bOT:[15,55],bWB:[5,35],bDR:[0,25],bPW:[10,35],bIT:[18,30],bRH:[30,70],bSd:[5,100],bUg:[0.5,7],bUw:[0.1,5],bUr:[0.1,5],bAb:[10,95],bInf:[0,5],bPs:[20,300],bPl:[10,500],bLt:[0,100],bEq:[0,500],bUse:[10,100],bOn:[10,100],bRp:[0,50],bRa:[0,10],bEv:[0.3,1],bER:[0,90],bTs:[8,22],bMn:[1,20],bDf:[0.2,5],bDv:[2,20],bFp:[50,3000],bOp:[50,3000],bFe:[20,90],bMs:[0,30],bMl:[0,30],bCh:[1,12],bSb:[0,6],bCop:[1.5,10],bCs:[2,18],bCr:[5,28],bTo:[15,40],bTi:[18,50],bCe:[1,40],bPf:[50,600],bPv:[0.5,4],bRun:[0,2000],bFt:[0,300],bCx:[0,1000],bWx:[0,1000],bPe:[20,92],
+dQ:[1,200000],dD:[50,3000],dW:[50,3000],dH:[50,3000],dL:[0,10000],dK:[0,100],dT:[-60,120],dTarget:[0.05,20],
 zQ:[1,200000],zDepth:[100,3000],zWidth:[100,20000],zIns:[0,200],zFl:[0,100],zHang:[0,300],zTop:[0,500],zGap:[0,1000],zTarget:[0.05,20],zVmax:[1,30],zAR:[1,8],
 pT:[-60,120],pSecond:[1,100],pP:[20,120],pQ:[0,1000000],pT2:[-60,120],pRH2:[1,100],
 vA:[1,100000],vP:[0,100000],vRp:[0,50],vRa:[0,20],vVol:[1,1000000],
@@ -1617,7 +1679,7 @@ fQ1:[0,1000000],fP1:[0,100000],fN1:[1,10000],fN2:[0,10000],fEff:[5,100],fHrs:[0,
 lA:[1,100000],lHgt:[1,30],lOT:[-60,60],lORH:[0,100],lIT:[-60,60],lIRH:[0,100],lWall:[0,100000],lUW:[0,10],lUA:[0,100000],lGl:[0,100000],lUG:[0,10],lSHGC:[0,1],lSol:[0,1500],lPpl:[0,100000],lPs:[0,1000],lPl:[0,1000],lLight:[0,200],lEq:[0,500],lInf:[0,20],lFA:[0,1000000],lSF:[0.5,3],rT:[0,100],rEff:[5,100],rMargin:[0,100]};
 Object.keys(LIMITS).forEach(id=>{const e=$(id);if(e){e.min=LIMITS[id][0];e.max=LIMITS[id][1];}});
 
-const STATE_IDS=Object.keys(LIMITS).concat(["dMat","vType","vEz","wSize","wMat","cFluid"]); // every input a project saves
+const STATE_IDS=Object.keys(LIMITS).concat(["bCity","bFace","bHum","dMat","vType","vEz","wSize","wMat","cFluid"]); // every input a project saves
 /* ---------- RUN BUILDER ---------- */
 // Typical loss factors. Each one stays editable on the page.
 const FITTINGS={
@@ -1764,9 +1826,9 @@ function cleanProject(o){
     record:arr(o.record,300).filter(e=>e&&typeof e==="object"&&Object.prototype.hasOwnProperty.call(RECORDS,e.tool)).map(e=>({id:/^[a-z0-9]{6,40}$/.test(e.id)?e.id:"",tool:e.tool,tag:str(e.tag,120),at:day(e.at),
       inputs:arr(e.inputs,120).map(r=>row(r,4)),results:arr(e.results,60).map(r=>row(r,3)),checks:arr(e.checks,30).map(r=>row(r,2)),formulas:arr(e.formulas,40).map(x=>str(x,400)),work:arr(e.work,90).map(x=>str(x,400)),state:state(e.state)}))};
 }
-const RECORDS={duct:"Duct Sizer",void:"Void Fit Check",psych:"Psychrometrics",vent:"Ventilation 62.1",fan:"Fan Laws & Power",pipe:"Pipe Hydraulics",water:"Water & Coil Loads",run:"Run Builder",load:"Room Load Estimator"};
+const RECORDS={bld:"Whole Building",duct:"Duct Sizer",void:"Void Fit Check",psych:"Psychrometrics",vent:"Ventilation 62.1",fan:"Fan Laws & Power",pipe:"Pipe Hydraulics",water:"Water & Coil Loads",run:"Run Builder",load:"Room Load Estimator"};
 const longDate=t=>{ const d=new Date(t); return d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getFullYear(); };
-const BASIS="ASHRAE 62.1 Ventilation Rate Procedure. ASHRAE Fundamentals psychrometrics with Buck saturation. Darcy–Weisbach with Haaland friction. Huebscher equivalent diameter. ASME B36.10 Schedule 40 bores. CIBSE AM12 and ASHRAE design bands applied as checks.";
+const BASIS="ASHRAE 62.1 Ventilation Rate Procedure. ASHRAE Fundamentals psychrometrics with Buck saturation. Darcy–Weisbach with Haaland friction. Huebscher equivalent diameter. ASME B36.10 Schedule 40 bores. CIBSE AM12 and ASHRAE design bands applied as checks. Whole Building: ASHRAE clear sky and 0.4 % design day, SNI 6389:2020 facade check.";
 const STATUS="Design-stage calculation aid. Not for construction until independently checked by a qualified engineer against the project specification, local code and manufacturer data. Uncontrolled when printed.";
 function recordText(p,now){
   const line="------------------------------------------------------------", out=["MEP SUITS CALCULATION RECORD","============================================================",
@@ -1850,7 +1912,7 @@ function recordPdf(p,now){
     head("Results"); table(e.results);
     if(e.checks.length){ head("Checks"); e.checks.forEach(c=>{ const k={ok:["OK","0.11 0.45 0.25"],warn:["Check","0.56 0.33 0"],bad:["Problem","0.70 0.15 0.12"]}[c[0]]||["Note",mute]; room(14); text(k[0],M,y,9.5,"F2",k[1]); para(c[1],M+52,CW-52,9.5); y-=2; }); }
     head("Inputs"); table(e.inputs.map(r=>[r[0],r[1]+(r[2]?" "+r[2]:""),r[3]]));
-    head("Formulas"); e.formulas.forEach(s=>para(s,M,CW,9.5));
+    if(e.formulas.length)head("Formulas"); e.formulas.forEach(s=>para(s,M,CW,9.5));
     head("Working"); e.work.forEach(s=>para(s,M,CW,9.5));
   });
   head("Standards basis"); para(BASIS,M,CW,9); head("Status"); para(STATUS,M,CW,9);
@@ -1867,9 +1929,168 @@ function recordPdf(p,now){
   return out; // one character is one byte
 }
 
+/* ---------- WHOLE BUILDING ---------- */
+// One entry, worked hour by hour, so every size below rests on the same load.
+// Design day: ASHRAE 2021 Fundamentals, 0.4 % dry bulb and the wet bulb at the same hour, from each airport station.
+// Solar factors: SNI 6389:2020, W/m² for N, NE, E, SE, S, SW, W, NW and a flat roof.
+const CITIES=[["Jakarta",-6.13,34,25.4,[148,161,171,138,112,152,197,181,427]],["Surabaya",-7.38,34.1,24.7,[155,179,194,149,110,158,211,192,470]],["Denpasar",-8.75,32.5,26.6,[153,169,178,141,111,152,197,184,410]],
+  ["Singapore",1.37,33.2,26.3],["Kuala Lumpur",3.13,35,26.3],["Manila",14.58,34.5,26.4],["Bangkok",13.73,36.2,26.9],["Ho Chi Minh City",10.82,35.8,25.7]];
+// ASHRAE clear sky, 21st of each month: A in W/m², B and C without units
+const SKY=[[1202,.141,.103],[1187,.142,.104],[1164,.149,.109],[1130,.164,.120],[1106,.177,.130],[1092,.185,.137],[1093,.186,.138],[1107,.182,.134],[1136,.165,.121],[1166,.152,.111],[1190,.144,.106],[1204,.141,.103]];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"], SIDES=["North","North-east","East","South-east","South","South-west","West","North-west"];
+const ROUND=[100,125,160,200,250,315,355,400,450,500,560,630,710,800,900,1000,1120,1250,1400,1600]; // standard round duct, mm
+// sun on a wall (azimuth from north, clockwise) or on a flat roof, W/m², at a solar hour
+function sunOn(lat,month,hour,az,roof){
+  const R=Math.PI/180, n=[21,52,80,111,141,172,202,233,264,294,325,355][month], dec=23.45*Math.sin(360*(284+n)/365*R)*R, L=lat*R, H=15*(hour-12)*R;
+  const sb=Math.cos(L)*Math.cos(dec)*Math.cos(H)+Math.sin(L)*Math.sin(dec); if(sb<=0.02)return 0;
+  const k=SKY[month], dn=k[0]/Math.exp(k[1]/sb); if(roof)return dn*(sb+k[2]);
+  const east=-Math.cos(dec)*Math.sin(H), north=Math.cos(L)*Math.sin(dec)-Math.sin(L)*Math.cos(dec)*Math.cos(H), c=east*Math.sin(az*R)+north*Math.cos(az*R);
+  const Y=c>-0.2?0.55+0.437*c+0.313*c*c:0.45;
+  return dn*Math.max(0,c)+dn*k[2]*Y+dn*(k[2]+sb)*0.2/2; // direct, sky, and ground at 0.2 reflectance
+}
+function pickPipe(Q,T,vmax,rate){ // smallest Schedule 40 size inside both limits, in as few equal pipes as it takes
+  for(let n=1;n<9;n++)for(let i=0;i<PIPES.length;i++){ const r=pipeCalc(Q/n,PIPES[i][2]/1000,0.045e-3,T,1,0,130); if(r.V<=vmax&&r.rate<=rate)return {n:n,i:i,V:r.V,rate:r.rate,name:(n>1?n+" × ":"")+PIPES[i][0].split(" ")[0]}; }
+  return null;
+}
+function pickDuct(Q,T,vmax,rate){ for(const d of ROUND){ const r=ductCalc(Q,d/1000,0.09e-3,T,1,0); if(r.V<=vmax&&r.rate<=rate)return {d:d,V:r.V,rate:r.rate}; } return null; }
+function building(o){
+  const P=101.325, net=o.A*o.net, GIA=net*o.fl, W=Math.sqrt(o.A/o.ar), Lg=o.A/W, people=net/o.ppl;
+  const walls=[[o.face,Lg],[o.face+90,W],[o.face+180,Lg],[o.face+270,W]].map(w=>({az:w[0]%360,w:w[1],Ag:w[1]*o.H*o.wwr,Aw:w[1]*o.H*(1-o.wwr)}));
+  const hot=psychState(o.OT,Math.min(1,Math.max(0.02,rhFromWB(o.OT,o.WB,P))),P), room=psychState(o.IT,o.RH,P);
+  // fresh air, ASHRAE 62.1
+  const oaFloor=(o.Rp*people+o.Ra*net)/o.Ev/1000, oa=oaFloor*o.fl, ma=oa/hot.vol;
+  const leak=o.inf*net*o.cl/3600, ppS=people*o.Ps/1000, ppL=people*o.Pl/1000, kit=net*(o.lt+o.eq)/1000;
+  const air=t=>{ const T=o.OT-o.DR*(1-Math.cos(Math.PI*(t-15)/12))/2, W=Math.min(hot.W,0.621945*psat(T)/(P-psat(T))); return {T:T,W:W,h:1.006*T+W*(2501+1.86*T)}; };
+  const wetAir=psychState(Math.max(o.PW,o.OT-3),Math.min(1,Math.max(0.02,rhFromWB(Math.max(o.PW,o.OT-3),o.PW,P))),P), oaWet=ma*(wetAir.h-room.h)*(1-o.ER);
+  const shell=(m,t)=>{ const a=air(t), dT=a.T-o.IT, z=walls.map(w=>{ const I=sunOn(o.lat,m,t,w.az); return {I:I,sun:w.Ag*o.sh*o.sd*I/1000,skin:(w.Ag*o.Ug*dT+w.Aw*o.Uw*(dT+o.ab*I/17))/1000}; });
+    return {a:a,z:z,sun:z.reduce((s,x)=>s+x.sun,0),skin:z.reduce((s,x)=>s+x.skin,0),roof:o.A*o.Ur*Math.max(0,dT+o.ab*sunOn(o.lat,m,t,0,true)/17-4)/1000,
+      leakS:leak/hot.vol*1.006*dT,leakL:Math.max(0,leak/hot.vol*2501*(a.W-room.W))}; };
+  let floor={q:-1}, side=walls.map(()=>({q:-1}));
+  for(let m=0;m<12;m++)for(let t=8;t<=18;t++){ const s=shell(m,t), q=s.sun+s.skin+s.leakS+ppS+kit; if(q>floor.q)floor={q:q,m:m,t:t,s:s}; s.z.forEach((x,i)=>{ const y=x.sun+x.skin; if(y>side[i].q)side[i]={q:y,m:m,t:t,I:x.I}; }); }
+  // supply air for one floor, at the floor's own peak
+  const ms=1+o.Ms, ml=1+o.Ml, rs=1.2, airFloor=Math.max(oaFloor,floor.q*ms/(rs*1.006*(o.IT-o.Ts))), fanF=airFloor*o.Fp/o.Fe/1000, fanO=oa*o.Op/o.Fe/1000, fans=fanF*o.fl+fanO;
+  // the whole building at one hour, never a sum of separate peaks
+  const at=(m,t)=>{ const s=shell(m,t), n=o.fl, k=1-o.ER, oaS=ma*1.006*(s.a.T-o.IT)*k, oaT=o.hum?Math.max(oaWet,ma*(s.a.h-room.h)*k):ma*(s.a.h-room.h)*k, oaL=Math.max(0,oaT-oaS);
+    const c={sun:s.sun*n,skin:s.skin*n+s.roof,leak:(s.leakS+s.leakL)*n,ppl:(ppS+ppL)*n*o.use,kit:kit*n*o.on,oa:oaS+oaL,fan:fans}, S=c.sun+c.skin+s.leakS*n+ppS*n*o.use+c.kit+oaS+fans, Lt=s.leakL*n+ppL*n*o.use+oaL;
+    return {m:m,t:t,c:c,S:S,L:Lt,oaS:oaS,oaL:oaL,T:s.a.T,h:s.a.h,coil:S*ms+Lt*ml}; };
+  let pk={coil:-1}; for(let m=0;m<12;m++)for(let t=8;t<=18;t++){ const x=at(m,t); if(x.coil>pk.coil)pk=x; }
+  const day=[]; for(let t=8;t<=18;t++)day.push(at(pk.m,t));
+  // water
+  const high=o.fl*o.H, len=2*(high+o.run), wet=(kW,a,b)=>{ const w=waterProps((a+b)/2); return kW/(w.cp*Math.abs(b-a))/w.rho; };
+  let plant=pk.coil, chw=null;
+  const loop=(Q,a,b,ex)=>{ const T=(a+b)/2, p=pickPipe(Q,T,o.Pv,o.Pf); if(!p)return {Q:Q,p:null,dp:NaN,head:NaN,kW:NaN}; const dp=p.rate*len*(1+o.Ft)+ex*1000; return {Q:Q,p:p,dp:dp,head:dp/waterProps(T).rho/9.81,kW:Q*dp/o.Pe/1000}; };
+  for(let i=0;i<4;i++){ chw=loop(wet(plant,o.Cs,o.Cr),o.Cs,o.Cr,o.Cx); if(!chw.p)break; plant=pk.coil+chw.kW; }
+  const each=plant/o.Ch, power=plant/o.Cop, rej=plant+power, cw=loop(wet(rej,o.To,o.Ti),o.To,o.Ti,o.Wx);
+  const coilFloor=(floor.q*ms+(ppL+floor.s.leakL)*ml+fanF), qFloor=wet(coilFloor,o.Cs,o.Cr), branch=pickPipe(qFloor,(o.Cs+o.Cr)/2,Math.min(o.Pv,1.5),o.Pf);
+  const main=pickDuct(airFloor/o.Mn,o.Ts,o.Dv,o.Df), oaDuct=pickDuct(oaFloor,o.Ts,o.Dv,o.Df);
+  // humidity the supply air can hold the room at, leaving the coil at 95 % RH
+  const Ws=psychState(o.Ts,0.95,P).W, need=ppL/(airFloor*rs*2501), Wr=Ws+need, rh=P*Wr/(0.621945+Wr)/psat(o.IT);
+  let ottv=NaN; if(o.sf){ let a=0,s=0; walls.forEach(w=>{ const f=o.sf[Math.round(w.az/45)%8], Ar=w.Ag+w.Aw; a+=Ar; s+=Ar*(o.ab*o.Uw*(1-o.wwr)*12+o.Ug*o.wwr*5+o.sh*o.sd/0.87*o.wwr*f); }); ottv=s/a; }
+  return {o:o,net:net,GIA:GIA,W:W,Lg:Lg,people:people,walls:walls,hot:hot,room:room,oaFloor:oaFloor,oa:oa,ma:ma,leak:leak,ppS:ppS,ppL:ppL,kit:kit,floor:floor,side:side,airFloor:airFloor,fanF:fanF,fanO:fanO,fans:fans,pk:pk,day:day,high:high,len:len,
+    plant:plant,chw:chw,cw:cw,each:each,power:power,rej:rej,coilFloor:coilFloor,qFloor:qFloor,branch:branch,main:main,oaDuct:oaDuct,rh:rh,Ws:Ws,Wr:Wr,oaWet:oaWet,ottv:ottv,bar:high*9.81*waterProps(9).rho/1e5};
+}
+function bldInput(){
+  const p=id=>val(id,0)/100, v=(id,d)=>val(id,d), c=CITIES[val("bCity",0)];
+  return {fl:Math.round(v("bFl",36)),A:v("bA",1660),ppl:v("bPpl",12),wwr:p("bWWR"),sh:v("bSH",.3),net:p("bNet"),H:v("bH",4.2),cl:v("bCl",2.8),ar:v("bAR",1),hum:val("bHum",0)===1,face:[0,45,90,135][val("bFace",0)],
+    lat:v("bLat",-6.13),OT:v("bOT",34),WB:v("bWB",25.4),DR:v("bDR",8),PW:v("bPW",28),IT:v("bIT",25),RH:p("bRH"),sd:p("bSd"),Ug:v("bUg",1.8),Uw:v("bUw",.6),Ur:v("bUr",.4),ab:p("bAb"),inf:v("bInf",.1),
+    Ps:v("bPs",75),Pl:v("bPl",55),lt:v("bLt",8),eq:v("bEq",15),use:p("bUse"),on:p("bOn"),Rp:v("bRp",2.5),Ra:v("bRa",.3),Ev:v("bEv",1),ER:p("bER"),Ts:v("bTs",14),Mn:Math.round(v("bMn",4)),Df:v("bDf",.8),Dv:v("bDv",7.5),Fp:v("bFp",500),Op:v("bOp",900),Fe:p("bFe"),
+    Ms:p("bMs"),Ml:p("bMl"),Ch:Math.round(v("bCh",3)),Sb:Math.round(v("bSb",1)),Cop:v("bCop",6.05),Cs:v("bCs",6),Cr:v("bCr",12),To:v("bTo",32),Ti:v("bTi",37),Ce:Math.round(v("bCe",8)),Pf:v("bPf",250),Pv:v("bPv",2.4),run:v("bRun",60),Ft:p("bFt"),Cx:v("bCx",150),Wx:v("bWx",150),Pe:p("bPe"),sf:c&&c[4]||null};
+}
+const hr=t=>String(t).padStart(2,"0")+":00", kW=x=>F(x,x<100?1:0);
+function bldStop(o){ // entries that leave nothing to work out
+  if(o.Ts>=o.IT-1)return "The supply air has to be colder than the room. Lower it, or raise the room temperature.";
+  if(o.Cr-o.Cs<1)return "The chilled water has to come back at least 1 K warmer than it left.";
+  if(o.Ti-o.To<1)return "The condenser water has to reach the towers at least 1 K warmer than it leaves them.";
+  if(o.WB>o.OT||!(rhFromWB(o.OT,o.WB,101.325)>=0.02))return "That wet bulb does not exist at that dry bulb. Check the outdoor air.";
+  return "";
+}
+function calcBld(){
+  const o=bldInput(), stop=bldStop(o), ids=["bTot","bRejV","bCwV","bCwP","bAirV","bDuV","bOaF","bBrV","bOaV","bFanV","bChwV","bPmpV","bChV","bWm","bM2","bPplV","bOt","bOaS"];
+  if(stop){ LAST.bld={stop:stop}; ids.forEach(id=>{ $(id).textContent="—"; const s=$(id+"S"); if(s)s.textContent=""; }); $("bVerdict").innerHTML='<span class="pill bad">'+stop+"</span>"; ["bDay","bParts","bSides","bCut"].forEach(id=>{ $(id).innerHTML=""; }); bldSources(); return; }
+  const r=building(o); LAST.bld=r; const set=(id,v,u,s)=>{ $(id).innerHTML=v+(u?" <small>"+u+"</small>":""); if(s!==undefined&&$(id+"S"))$(id+"S").textContent=s; }, pipe=x=>x.p?x.p.name:"none fits";
+  set("bTot",F(r.plant,0),"kW",F(r.plant/3.51685,0)+" TR, "+F(r.plant*1000/r.GIA,0)+" W/m²");
+  set("bRejV",F(r.rej,0),"kW",o.Ce+" cells of "+F(r.rej/o.Ce,0)+" kW, water "+F(o.Ti,1)+" to "+F(o.To,1)+" °C");
+  set("bCwV",pipe(r.cw),"",F(r.cw.Q*1000,0)+" L/s"+(r.cw.p?" at "+F(r.cw.p.V,2)+" m/s":""));
+  set("bCwP",F(r.cw.kW,0),"kW",F(r.cw.head,0)+" m head, "+o.Ch+" running");
+  set("bAirV",F(r.airFloor*1000,0),"L/s",F(r.airFloor*1000/r.net,1)+" L/s·m², peak in "+MONTHS[r.floor.m]+" at "+hr(r.floor.t));
+  set("bDuV",r.main?"Ø "+r.main.d:"none fits",r.main?"mm":"",r.main?o.Mn+" on each floor, "+F(r.airFloor*1000/o.Mn,0)+" L/s each at "+F(r.main.V,1)+" m/s":"raise the duct limits or add ducts");
+  set("bOaF",F(r.oaFloor*1000,0),"L/s",F(r.oaFloor*1000/r.people,1)+" L/s for each of "+F(r.people,0)+" people"+(r.oaDuct?", Ø "+r.oaDuct.d+" mm":""));
+  set("bBrV",r.branch?r.branch.name:"none fits","",F(r.qFloor*1000,1)+" L/s for a "+F(r.coilFloor,0)+" kW floor");
+  set("bOaV",F(r.oa,1),"m³/s",F(r.pk.oaS+r.pk.oaL,0)+" kW to cool and dry. "+F(r.oa/8,1)+" m² of shaft at 8 m/s");
+  set("bFanV",F(r.fans,0),"kW","fresh air "+F(r.fanO,0)+", floor fans "+F(r.fanF*o.fl,0));
+  set("bChwV",pipe(r.chw),"",F(r.chw.Q*1000,0)+" L/s"+(r.chw.p?" at "+F(r.chw.p.V,2)+" m/s":""));
+  set("bPmpV",F(r.chw.kW,0),"kW",F(r.chw.head,0)+" m head, "+o.Ch+" running");
+  set("bChV",o.Ch+" × "+F(r.each,0),"kW",F(r.each/3.51685,0)+" TR each"+(o.Sb?", plus "+o.Sb+" spare":", no spare")+". "+F(r.power,0)+" kW of power");
+  set("bWm",F(r.plant*1000/r.GIA,0),"W/m²"); set("bM2",F(r.GIA/(r.plant/3.51685),1),"m²/TR"); set("bPplV",F(r.people*o.fl,0),""); set("bOt",isFinite(r.ottv)?F(r.ottv,1):"—",isFinite(r.ottv)?"W/m²":"",isFinite(r.ottv)?"limit 35, SNI 6389:2020":"no Indonesian solar factors here"); set("bOaS",F((r.pk.oaS+r.pk.oaL)/r.pk.coil*100,0),"%");
+  const v=[], pill=(k,t)=>v.push('<span class="pill '+k+'">'+t+"</span>"), wm=r.plant*1000/r.GIA, more=(r.oaWet-r.pk.oaS-r.pk.oaL)*(1+o.Ml), app=o.To-o.PW;
+  if(!r.chw.p||!r.cw.p||!r.main||!r.branch)pill("bad","No standard size meets the limits for one of these. Raise the limit or split the system");
+  pill(wm<100||wm>160?"warn":"ok",F(wm,0)+" W/m². "+(wm<100?"Under":wm>160?"Over":"Inside")+" the 100 to 160 W/m² usual for offices in a hot climate"+(wm<100?". Good glass and a modest fresh air rate can explain it, so check those two first":wm>160?". Look at the glass and the fresh air first":""));
+  if(isFinite(r.ottv))pill(r.ottv>35?"bad":"ok","Facade heat gain (OTTV) is "+F(r.ottv,1)+" W/m², "+(r.ottv>35?"over":"inside")+" the 35 W/m² limit in SNI 6389:2020");
+  if(more>0)pill(more>r.plant*0.05?"warn":"info","On the most humid day ("+F(o.PW,1)+" °C wet bulb) the fresh air needs "+F(more,0)+" kW more than at the hottest hour. "+(more>r.plant*0.05?"To size for it, open Weather and room and choose the most humid fresh air":"The margin covers it"));
+  pill(app<2.5?"bad":app<3?"warn":"ok","Cooling towers bring the water to within "+F(app,1)+" K of the highest wet bulb. "+(app<2.5?"Towers cannot be sized that close":app<3?"That needs very large towers":"Makers can offer that"));
+  pill(r.rh>o.RH+0.05?"warn":"ok","Supply air at "+F(o.Ts,1)+" °C holds a full floor at about "+F(r.rh*100,0)+" % RH"+(r.rh>o.RH+0.05?". Colder supply air or drier fresh air is needed to reach "+F(o.RH*100,0)+" %":""));
+  if(r.bar>10)pill("warn","The pipes at the foot hold "+F(r.bar,1)+" bar before the pumps start. Above 10 bar the system needs a pressure break, like the tower has on Level 22, or stronger plant");
+  if(o.Ch+o.Sb>1)pill(o.Sb?"ok":"warn",o.Sb?"With one chiller out, the spare still carries the peak":"With one chiller out, "+F((o.Ch-1)/o.Ch*100,0)+" % of the peak is left");
+  if(Math.abs(o.lat)>15)pill("warn","Away from the tropics this uses the hottest day's temperature in every month, so glass facing the low sun reads high");
+  $("bVerdict").innerHTML=v.join("");
+  // the day, hour by hour
+  const wd=wide("bDay"), hh=190, top=Math.max(...r.day.map(x=>x.coil)), bw=(wd-4)/r.day.length;
+  $("bDay").innerHTML='<svg viewBox="0 0 '+wd+" "+hh+'" role="img" aria-label="Cooling load through the day in '+MONTHS[r.pk.m]+", highest at "+hr(r.pk.t)+'">'+r.day.map((x,i)=>{ const h=x.coil/top*(hh-52), on=x.t===r.pk.t; return '<rect x="'+(i*bw+3).toFixed(1)+'" y="'+(hh-26-h).toFixed(1)+'" width="'+(bw-6).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="var('+(on?"--hot":"--line")+')"/>'+(on||i===0||i===r.day.length-1?'<text x="'+(i*bw+bw/2).toFixed(1)+'" y="'+(hh-32-h).toFixed(1)+'" font-size="13" text-anchor="middle" fill="var(--ink)">'+F(x.coil,0)+"</text>":"")+(i%2===0||wd>520?'<text x="'+(i*bw+bw/2).toFixed(1)+'" y="'+(hh-8)+'" font-size="13" text-anchor="middle" fill="var(--muted)">'+String(x.t).padStart(2,"0")+"</text>":""); }).join("")+"</svg>";
+  $("bDayS").textContent="The whole building peaks in "+MONTHS[r.pk.m]+" at "+hr(r.pk.t)+", sun time, in kW.";
+  const bars=(a,f)=>{ const m=Math.max(...a.map(x=>x[1]),0.01); return '<div class="bars">'+a.map(x=>"<span>"+x[0]+'</span><div class="bar"><i style="width:'+F(Math.max(0,x[1]/m*100),1)+"%;background:"+(x[3]||"var(--muted)")+'"></i></div><span style="text-align:right">'+f(x)+"</span>").join("")+"</div>"; }, c=r.pk.c;
+  $("bParts").innerHTML=bars([["Fresh air",c.oa,0,"var(--air)"],["Sun through the glass",c.sun,0,"var(--thermal)"],["Lights and equipment",c.kit,0,"var(--power)"],["People",c.ppl,0,"var(--air)"],["Walls, glass and roof",c.skin,0,"var(--thermal)"],["Fans",c.fan,0,"var(--power)"],["Air leakage",c.leak,0,"var(--water)"]].sort((a,b)=>b[1]-a[1]),x=>F(x[1],0)+" kW");
+  $("bSides").innerHTML=r.walls.map((w,i)=>"<tr><td>"+SIDES[Math.round(w.az/45)%8]+"</td><td>"+F(w.w,0)+"</td><td>"+F(r.side[i].I,0)+"</td><td>"+F(r.side[i].q*1000/w.w,0)+"</td><td>"+MONTHS[r.side[i].m].slice(0,3)+" "+hr(r.side[i].t)+"</td></tr>").join("");
+  // what would make it smaller: the same calculation with one number changed
+  const less=(t,ch)=>[t,r.plant-building(Object.assign({},o,ch)).plant];
+  $("bCut").innerHTML=bars([less("Recover 60 % of the energy in exhaust air",{ER:Math.max(o.ER,.6)}),less("Glass SHGC down by 0.05",{sh:Math.max(.05,o.sh-.05)}),less("10 points less glass",{wwr:Math.max(0,o.wwr-.1)}),less("Lighting down by 2 W/m²",{lt:Math.max(0,o.lt-2)}),less("Room 1 K warmer, same supply air",{IT:o.IT+1}),less("Turn the long sides 90°",{face:(o.face+90)%180})].filter(x=>x[1]>0.5).sort((a,b)=>b[1]-a[1]),x=>F(x[1],0)+" kW less");
+  bldSources();
+}
+// the note beside each number says where it came from, and changes once it is the engineer's own
+function bldSources(){ const c=CITIES[val("bCity",0)];
+  bldIds.forEach(id=>{ const e=$(id), h=e&&e.closest&&e.closest(".field"), n=h&&h.querySelector&&h.querySelector(".hint"); if(!n||e.defaultValue===undefined)return; if(e._src===undefined)e._src=n.textContent;
+    const i={bLat:1,bOT:2,bWB:3}[id], was=i?(c?String(c[i]):""):e.defaultValue; n.textContent=parseFloat(e.value)===parseFloat(was)?e._src:"Your number."+(was===""||i&&!c?"":" It started at "+was+"."); }); }
+const bldIds=Object.keys(LIMITS).filter(k=>/^b[A-Z]/.test(k));
+on(bldIds,calcBld); ["bFace","bHum"].forEach(id=>$(id).addEventListener("change",calcBld));
+$("bCity").addEventListener("change",()=>{ const c=CITIES[val("bCity",0)]; if(c){ $("bLat").value=c[1]; $("bOT").value=c[2]; $("bWB").value=c[3]; } calcBld(); });
+WORK.bld=()=>{ const r=LAST.bld; if(r.stop)return [r.stop]; const o=r.o, k=r.pk, c=k.c, n1=x=>F(x,1), n0=x=>F(x,0), f=r.floor;
+  return ["Plan "+n1(r.Lg)+" × "+n1(r.W)+" m. Air conditioned area = "+n0(o.A)+" × "+n0(o.net*100)+" % = "+n0(r.net)+" m² a floor, × "+o.fl+" = "+n0(r.GIA)+" m²",
+    "People = "+n0(r.net)+" / "+n1(o.ppl)+" = "+n0(r.people)+" a floor, "+n0(r.people*o.fl)+" in the building",
+    "Outdoor air at "+n1(o.OT)+" °C and "+n1(o.WB)+" °C wet bulb: "+F(r.hot.W*1000,2)+" g/kg, "+n1(r.hot.h)+" kJ/kg. Room at "+n1(o.IT)+" °C and "+n0(o.RH*100)+" % RH: "+F(r.room.W*1000,2)+" g/kg, "+n1(r.room.h)+" kJ/kg",
+    "Fresh air = ("+n1(o.Rp)+" × "+n0(r.people)+" + "+F(o.Ra,2)+" × "+n0(r.net)+") / "+F(o.Ev,2)+" = "+n0(r.oaFloor*1000)+" L/s a floor, "+F(r.oa,2)+" m³/s in all, "+n1(r.ma)+" kg/s of dry air"]
+   .concat(r.walls.map((w,i)=>SIDES[Math.round(w.az/45)%8]+" side: glass "+n0(w.Ag)+" m² and wall "+n0(w.Aw)+" m² a floor. Highest in "+MONTHS[r.side[i].m]+" at "+hr(r.side[i].t)+": sun "+n0(r.side[i].I)+" W/m², glass and wall bring in "+n1(r.side[i].q)+" kW"))
+   .concat(["One floor peaks in "+MONTHS[f.m]+" at "+hr(f.t)+": sun "+n1(f.s.sun)+" + glass and walls "+n1(f.s.skin)+" + people "+n1(r.ppS)+" + lights and equipment "+n1(r.kit)+" + leakage "+n1(f.s.leakS)+" = "+n1(f.q)+" kW sensible",
+    "Supply air a floor = "+n1(f.q)+" × "+F(1+o.Ms,2)+" / (1.2 × 1.006 × ("+n1(o.IT)+" − "+n1(o.Ts)+")) = "+F(f.q*(1+o.Ms)/(1.2*1.006*(o.IT-o.Ts)),3)+" m³/s"+(r.airFloor>f.q*(1+o.Ms)/(1.2*1.006*(o.IT-o.Ts))+1e-9?", raised to the fresh air flow of "+F(r.airFloor,3):""),
+    r.main?"Main duct: "+n0(r.airFloor*1000/o.Mn)+" L/s in Ø "+r.main.d+" mm = "+F(r.main.V,2)+" m/s and "+F(r.main.rate,2)+" Pa/m":"No standard round duct meets the limits",
+    "Fans: floors "+F(r.airFloor,2)+" m³/s × "+n0(o.Fp)+" Pa / "+F(o.Fe,2)+" × "+o.fl+" = "+n1(r.fanF*o.fl)+" kW. Fresh air "+F(r.oa,2)+" × "+n0(o.Op)+" / "+F(o.Fe,2)+" = "+n1(r.fanO)+" kW",
+    "Building at "+hr(k.t)+" in "+MONTHS[k.m]+", outdoors "+n1(k.T)+" °C: sun "+n0(c.sun)+", walls, glass and roof "+n0(c.skin)+", leakage "+n0(c.leak)+", people "+n0(c.ppl)+", lights and equipment "+n0(c.kit)+", fresh air "+n0(c.oa)+", fans "+n0(c.fan)+" kW",
+    "Coil load = "+n0(k.S)+" sensible × "+F(1+o.Ms,2)+" + "+n0(k.L)+" latent × "+F(1+o.Ml,2)+" = "+n0(k.coil)+" kW",
+    "Chilled water "+n1(o.Cs)+" to "+n1(o.Cr)+" °C: "+n1(r.chw.Q*1000)+" L/s"+(r.chw.p?" in "+r.chw.p.name+" = "+F(r.chw.p.V,2)+" m/s and "+n0(r.chw.p.rate)+" Pa/m":""),
+    "Chilled water pumps: "+n0(r.chw.p?r.chw.p.rate:0)+" Pa/m × 2 × ("+n0(r.high)+" + "+n0(o.run)+") m × "+F(1+o.Ft,2)+" + "+n0(o.Cx)+" kPa = "+n0(r.chw.dp/1000)+" kPa = "+n1(r.chw.head)+" m. Power = "+n1(r.chw.kW)+" kW at "+n0(o.Pe*100)+" %",
+    "Plant = coil load "+n0(k.coil)+" + pump heat "+n0(r.chw.kW)+" = "+n0(r.plant)+" kW = "+n0(r.plant/3.51685)+" TR. Over "+o.Ch+" chillers = "+n0(r.each)+" kW each",
+    "Chiller power = "+n0(r.plant)+" / "+F(o.Cop,2)+" = "+n0(r.power)+" kW. Heat to reject = "+n0(r.plant)+" + "+n0(r.power)+" = "+n0(r.rej)+" kW",
+    "Condenser water "+n1(o.To)+" to "+n1(o.Ti)+" °C: "+n1(r.cw.Q*1000)+" L/s"+(r.cw.p?" in "+r.cw.p.name+" = "+F(r.cw.p.V,2)+" m/s and "+n0(r.cw.p.rate)+" Pa/m":"")+". Pumps "+n1(r.cw.head)+" m, "+n1(r.cw.kW)+" kW",
+    "One floor's coils: "+n0(r.coilFloor)+" kW, "+F(r.qFloor*1000,2)+" L/s"+(r.branch?" in "+r.branch.name+" = "+F(r.branch.V,2)+" m/s":""),
+    "Room humidity: supply air leaves at 95 % RH with "+F(r.Ws*1000,2)+" g/kg and picks up "+F((r.Wr-r.Ws)*1000,2)+" g/kg from people, so about "+n0(r.rh*100)+" % RH",
+    isFinite(r.ottv)?"OTTV, weighted over the four sides = α·Uw·(1 − WWR)·12 + Ug·WWR·5 + (SHGC × shading / 0.87)·WWR·SF = "+n1(r.ottv)+" W/m²":"OTTV not worked out: no Indonesian solar factors for this place"]); };
+// the building's answer for each part of the tower: its headline, then the lines under it
+function bldFor(k){
+  const r=LAST.bld; if(!r||r.stop)return null; const o=r.o, q=x=>F(x*1000,0)+" L/s", nm=x=>x?x.name:"none fits";
+  return {
+    towers:{v:F(r.rej,0)+" kW",r:[["Heat to reject",F(r.rej,0)+" kW"],["Each of "+o.Ce+" cells",F(r.rej/o.Ce,0)+" kW"],["Water on and off",F(o.Ti,1)+" / "+F(o.To,1)+" °C"]]},
+    cw:{v:nm(r.cw.p),r:[["Main",nm(r.cw.p)],["Flow",q(r.cw.Q)],["Pumps",F(r.cw.kW,0)+" kW at "+F(r.cw.head,0)+" m"]]},
+    ahu:{v:F(r.oa,1)+" m³/s",r:[["Fresh air",F(r.oa,1)+" m³/s"],["Load on its coils",F(r.pk.oaS+r.pk.oaL,0)+" kW"],["Fans",F(r.fanO,0)+" kW"]]},
+    airmain:{v:F(r.oa,1)+" m³/s",r:[["Fresh air, each floor",q(r.oaFloor)],["Shaft area at 8 m/s",F(r.oa/8,1)+" m²"]]},
+    duct:{v:r.main?o.Mn+" × Ø "+r.main.d+" mm":"none fits",r:[["Your building needs",r.main?o.Mn+" × Ø "+r.main.d+" mm":"none fits"],["Supply air, each floor",q(r.airFloor)]]},
+    branch:{v:nm(r.branch),r:[["Your building needs",nm(r.branch)],["Flow, each floor",F(r.qFloor*1000,1)+" L/s"]]},
+    chw:{v:nm(r.chw.p),r:[["Main",nm(r.chw.p)],["Flow",q(r.chw.Q)],["Flow and return",F(o.Cs,1)+" / "+F(o.Cr,1)+" °C"]]},
+    pumps:{v:F(r.chw.kW,0)+" kW",r:[["Chilled water",F(r.chw.kW,0)+" kW at "+F(r.chw.head,0)+" m"],["Condenser water",F(r.cw.kW,0)+" kW at "+F(r.cw.head,0)+" m"]]},
+    chillers:{v:o.Ch+" × "+F(r.each,0)+" kW",r:[["Running at the peak",o.Ch+" × "+F(r.each,0)+" kW"],["Spare",String(o.Sb)],["Power",F(r.power,0)+" kW"]]}}[k];
+}
+
+let useBuilding=()=>{};
 /* ---------- init ---------- */
 on(["rT","rEff","rMargin"],calcRun);
-function recalcAll(){ calcDuct(); calcPsych(); calcVent(); calcPipe(); calcWater(); calcFan(); calcLoad(); calcRun(); }
+function recalcAll(){ calcDuct(); calcPsych(); calcVent(); calcPipe(); calcWater(); calcFan(); calcLoad(); calcRun(); calcBld(); }
 ventSyncType(); recalcAll();
 </script>
 <script>
@@ -1879,7 +2100,7 @@ ventSyncType(); recalcAll();
   const sec=$("tool-viz3d"); let asked=false;
   const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
   const go=()=>{ if(asked||!sec.classList.contains("active"))return; asked=true;
-    load("vendor/three.min.js?v=20261020b").then(()=>load("tower/live.js?v=2")).then(()=>MEPViewer.start())
+    load("vendor/three.min.js?v=20261020b").then(()=>load("tower/live.js?v=3")).then(()=>MEPViewer.start())
       .catch(()=>{ $("glLoad").textContent="The live view did not load. Check your connection and reload. Every calculator still works."; }); };
   new MutationObserver(go).observe(sec,{attributes:true,attributeFilter:["class"]}); go();
 })();
@@ -1890,7 +2111,7 @@ ventSyncType(); recalcAll();
   "use strict";
   const all=(s,r)=>[...(r||document).querySelectorAll(s)], clean=s=>s.replace(/\s+/g," ").trim(), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const KEY="mepsuits.projects.1", HEROES={duct:"dTot",void:"zBest",psych:"pH",vent:"vVoz",fan:"fPow2",pipe:"wHead",water:"cFlow",run:"rTot",load:"lTot"};
+  const KEY="mepsuits.projects.1", HEROES={bld:"bTot",duct:"dTot",void:"zBest",psych:"pH",vent:"vVoz",fan:"fPow2",pipe:"wHead",water:"cFlow",run:"rTot",load:"lTot"};
 
   /* ----- theme ----- */
   const root=document.documentElement, dark=matchMedia("(prefers-color-scheme: dark)");
@@ -1913,7 +2134,7 @@ ventSyncType(); recalcAll();
   };
   addEventListener("popstate",()=>{ const n=location.hash.slice(1); showTool(known(n)?n:"home",true); });
   // charts are drawn to the width on screen, which a page only has once it shows
-  const redraw=n=>{ const f={psych:calcPsych,fan:calcFan,vent:calcVent,void:()=>calcVoid(true)}[n]; if(f)f(); };
+  const redraw=n=>{ const f={bld:calcBld,psych:calcPsych,fan:calcFan,vent:calcVent,void:()=>calcVoid(true)}[n]; if(f)f(); };
   let sizeT=0, lastW=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lastW)return; lastW=innerWidth; clearTimeout(sizeT); sizeT=setTimeout(()=>redraw(document.querySelector(".navbtn.active").dataset.tool),150); });
   function marks(){ all(".navbtn[data-tool]").forEach(b=>b.classList.contains("active")?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); }
   all(".node").forEach(n=>n.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showTool(n.dataset.go); } }));
@@ -1935,7 +2156,7 @@ ventSyncType(); recalcAll();
   const lab=(e)=>{ const l=e.closest(".field")&&e.closest(".field").querySelector("label"); if(!l)return [e.getAttribute("aria-label")||e.id,""]; const u=l.querySelector(".unit"); return [clean([...l.childNodes].filter(n=>n!==u).map(n=>n.textContent).join("")),txt(u)]; };
   function inputRow(e){ const l=lab(e), n=$("note-"+e.id); return e.tagName==="SELECT"?[l[0],clean(e.options[e.selectedIndex].textContent),"",""]:[l[0],e.value===""?"blank":F(parseFloat(e.value),6),l[1],n?txt(n):""]; }
   function inputsOf(tool){
-    const rows=all("#tool-"+tool+" .field input, #tool-"+tool+" .field select").filter(e=>e.id&&!e.closest('[style*="display:none"],[style*="display: none"]')&&!(e.hasAttribute("data-optional")&&e.value==="")).map(inputRow);
+    const src=e=>{ const h=tool==="bld"&&e.closest(".field").querySelector(".hint"); return h?txt(h):""; }, rows=all("#tool-"+tool+" .field input, #tool-"+tool+" .field select").filter(e=>e.id&&!e.closest('[style*="display:none"],[style*="display: none"]')&&!(e.hasAttribute("data-optional")&&e.value==="")).map(e=>{ const r=inputRow(e); if(!r[3])r[3]=src(e); return r; });
     if(tool==="void")["dL","dK","dMat","dT"].forEach(id=>rows.push(inputRow($(id))));
     if(tool==="run"){ const m=run.mode; rows.unshift(["System",m==="air"?"Duct run":"Pipe circuit","",""]);
       run[m].forEach((s,i)=>{ const size=m==="air"?(s.shape==="rect"?s.w+" × "+s.h+" mm":"Ø "+s.d+" mm"):PIPES[s.size][0];
@@ -1983,7 +2204,7 @@ ventSyncType(); recalcAll();
   }
   const FIELDS={recProject:"name",recRef:"ref",recBy:"by",recChecked:"checked",recNotes:"notes"};
   function load(p,msg){
-    proj=p; editing=""; setState(p.state.v&&Object.keys(p.state.v).length?p.state:clone(FRESH));
+    proj=p; editing=""; setState(p.state.v&&Object.keys(p.state.v).length?Object.assign({},p.state,{v:Object.assign({},FRESH.v,p.state.v)}):clone(FRESH));
     Object.keys(FIELDS).forEach(id=>{ $(id).value=p[FIELDS[id]]; }); dirty=!!store.projects[p.id]; status(); drawRecord(); drawProjects(); refresh(); if(msg)toast(msg);
   }
   Object.keys(FIELDS).forEach(id=>$(id).addEventListener("input",()=>{ proj[FIELDS[id]]=$(id).value; status(); }));
@@ -2093,8 +2314,36 @@ ventSyncType(); recalcAll();
   $("runClear").addEventListener("click",()=>{ const m=run.mode, was=run[m]; run[m]=[]; calcRun(); drawRun(); toast("Cleared the run","Undo",()=>{ run[m]=was; calcRun(); drawRun(); refresh(); later(); dirtyPending=true; }); });
   $("runToFan").addEventListener("click",()=>{ const r=LAST.run; if(!r.good)return toast("Finish the marked section first."); $("fQ1").value=+(r.Q*1000).toFixed(1); $("fP1").value=Math.round(r.duty); $("fEff").value=Math.round(r.eff*100); calcFan(); showTool("fan"); });
 
+  /* ----- from the whole building into each calculator ----- */
+  const office=()=>Math.max(0,SPACES.findIndex(s=>/^office space/i.test(s[0]))), R6=x=>String(+(+x).toPrecision(6));
+  const USE={
+    duct(r){ $("ductShape").querySelector('[data-v="round"]').click(); return {dQ:r.airFloor*1000/r.o.Mn,dD:r.main?r.main.d:630,dT:r.o.Ts}; },
+    vent(r){ $("vType").selectedIndex=office(); return {vA:r.net,vP:r.people,vRp:r.o.Rp,vRa:r.o.Ra,vVol:r.net*r.o.cl}; },
+    psych(r){ $("pMode").querySelector('[data-v="wb"]').click(); return {pT:r.o.OT,pSecond:r.o.WB,pP:101.325,pQ:r.oa*1000,pT2:r.o.Ts,pRH2:95}; },
+    fan(r){ return {fQ1:r.oa*1000,fP1:r.o.Op,fN1:1450,fN2:1450,fEff:r.o.Fe*100}; },
+    pipe(r){ const c=r.chw; if(!c.p)return {}; $("wSize").selectedIndex=c.p.i; $("wMat").selectedIndex=0; return {wQ:c.Q*1000/c.p.n,wD:0,wL:r.len,wT:(r.o.Cs+r.o.Cr)/2,wK:fitK(r),wStatic:0,wEff:r.o.Pe*100}; },
+    water(r){ $("cFluid").selectedIndex=0; return {cLoad:r.plant,cTF:r.o.Cs,cTR:r.o.Cr,cCap:r.each,cPin:r.each/r.o.Cop}; },
+    run(r){ const c=r.chw; if(c.p){ run.mode="water"; run.water=[{name:"Basement to the top floor and back",q:+R6(c.Q*1000/c.p.n),size:c.p.i,l:+R6(r.len),mat:0,fit:[[6,+R6(fitK(r)),1]],x:r.o.Cx}]; } return {rT:(r.o.Cs+r.o.Cr)/2,rEff:r.o.Pe*100,rMargin:0}; },
+    load(r){ const o=r.o,f=r.floor,dT=f.s.a.T-o.IT, sum=g=>r.walls.reduce((a,w,i)=>a+g(w,f.s.z[i].I),0), Ag=sum(w=>w.Ag), Aw=sum(w=>w.Aw), W=f.s.a.W;
+      return {lA:r.net,lHgt:o.cl,lOT:f.s.a.T,lORH:101.325*W/(0.621945+W)/psat(f.s.a.T)*100,lIT:o.IT,lIRH:o.RH*100,lWall:Aw,lUW:o.Uw,lUA:Math.abs(dT)>0.1?Math.max(0,sum((w,I)=>w.Aw*o.Uw*o.ab*I/17)/dT):0,lGl:Ag,lUG:o.Ug,lSHGC:o.sh*o.sd,lSol:Ag>0?sum((w,I)=>w.Ag*I)/Ag:0,lPpl:r.people,lPs:o.Ps,lPl:o.Pl,lLight:o.lt,lEq:o.eq,lInf:o.inf,lFA:r.oaFloor*1000,lSF:1+o.Ms}; }
+  };
+  const fitK=r=>{ const p=r.chw.p, rho=waterProps((r.o.Cs+r.o.Cr)/2).rho; return Math.min(99,p.rate*r.len*r.o.Ft/(0.5*rho*p.V*p.V)); };
+  const USE_TAG={vent:"One office floor",load:"One office floor at its own peak",duct:"One main duct on a floor",psych:"Fresh air for the building",fan:"Fresh air fans together",pipe:"Chilled water main, pipe only",run:"Chilled water circuit",water:"Plant load and one chiller"};
+  function carry(t){ const r=LAST.bld, v=USE[t](r); Object.keys(v).forEach(id=>{ $(id).value=R6(v[id]); }); }
+  function useIn(list){ if(LAST.bld.stop)return toast("Fix the marked number first."); const was=getState(); list.forEach(carry); recalcAll(); drawRun(); refresh(); save();
+    toast(list.length>1?"Every calculator now carries the building's numbers":RECORDS[list[0]]+" now carries the building's numbers","Undo",()=>{ setState(was); refresh(); save(); }); }
+  useBuilding=t=>useIn([t]);
+  $("tool-bld").addEventListener("click",e=>{ const b=e.target.closest("[data-use]"); if(b&&!LAST.bld.stop){ useIn([b.dataset.use]); showTool(b.dataset.use); } });
+  $("bUseAll").addEventListener("click",()=>useIn(Object.keys(USE)));
+  // one report: the building, then each calculator worked with the building's numbers, then whatever is already in the record
+  $("bPdf").addEventListener("click",()=>{
+    if(LAST.bld.stop)return toast("Fix the marked number first."); const was=getState(), out=[snapshot("bld")];
+    try{ Object.keys(USE_TAG).forEach(t=>{ carry(t); recalcAll(); const e=snapshot(t); e.tag=USE_TAG[t]; out.push(e); }); }finally{ setState(was); refresh(); }
+    const p=Object.assign({},proj,{record:out.concat(proj.record)}), s=recordPdf(p,Date.now()); download(Uint8Array.from(s,c=>c.charCodeAt(0)),fileName()+"-building.pdf","application/pdf");
+  });
+
   /* ----- everything that follows the numbers ----- */
-  const HOME_D={duct:"Size round or rectangular duct by friction or velocity",void:"Find the sections that fit the ceiling void",psych:"Moist air state, chart and process loads",vent:"Outdoor air to ASHRAE 62.1",fan:"What a speed change does to flow, pressure and power",pipe:"Pipe size, pressure drop and pump duty",water:"Water flow, chiller efficiency and coil duty",run:"Add up a whole duct run or pipe circuit",load:"Every gain in the room, one by one"};
+  const HOME_D={bld:"Every cooling and air system in a building, from one entry",duct:"Size round or rectangular duct by friction or velocity",void:"Find the sections that fit the ceiling void",psych:"Moist air state, chart and process loads",vent:"Outdoor air to ASHRAE 62.1",fan:"What a speed change does to flow, pressure and power",pipe:"Pipe size, pressure drop and pump duty",water:"Water flow, chiller efficiency and coil duty",run:"Add up a whole duct run or pipe circuit",load:"Every gain in the room, one by one"};
   $("homeCards").innerHTML=Object.keys(RECORDS).map(t=>'<tr data-row="'+t+'" data-sys="'+sysOf(t)+'"><td class="t"><button type="button">'+esc(RECORDS[t])+'</button></td><td class="d">'+HOME_D[t]+'</td><td class="r"></td><td class="s"></td></tr>').join("");
   $("homeCards").addEventListener("click",e=>{ const r=e.target.closest("[data-row]"); if(r)showTool(r.dataset.row); });
   const MARK={ok:["✓","Checks pass"],warn:["!","Something to check"],bad:["×","A problem to resolve"]};
@@ -2171,33 +2420,33 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const rej=()=>LAST.water.cap+LAST.water.pin, cdw=()=>{ const w=waterProps(32.5); return rej()/(w.cp*5)/w.rho*1000; };
   const S=[
     {id:"roof",nav:"Roof",row:"Roof, cooling towers",h:"Cooling towers, roof",par:"out",n:118,tool:"water",open:"Open Water and Coil Loads",alt:"Eight cooling towers on the roof inside the open crown, with the city at dusk behind",
-     list:()=>F(rej(),0)+" kW",big:()=>sm(F(rej(),0),"kW"),what:()=>"of heat to reject for each chiller",
+     bld:"towers",use:"water",list:()=>F(rej(),0)+" kW",big:()=>sm(F(rej(),0),"kW"),what:()=>"of heat to reject for each chiller",
      facts:()=>[["Chiller COP",LAST.water.okCop?F(LAST.water.cop,2):"?"],["Condenser water",F(cdw(),1)+" L/s"],["Against cooling","× "+F(rej()/LAST.water.cap,2)]],
-     ctl:[{t:"range",l:"Cooling",i:"cCap",a:100,b:1500,s:10,u:"kW"},{t:"range",l:"Compressor",i:"cPin",a:10,b:300,s:1,u:"kW"}],
+     ctl:[{t:"range",l:"Cooling",i:"cCap",a:100,b:4000,s:10,u:"kW"},{t:"range",l:"Compressor",i:"cPin",a:10,b:800,s:1,u:"kW"}],
      check:()=>["Cooling plus compressor power goes to the towers. Condenser water here at 35 to 30 °C.",""],
      tags:{l:[["Fan outlet, level with the crown",[1024,410]]],p:[["Fan outlet",[591,690]]]}},
     {id:"duct",nav:"Level 30",row:"Level 30, supply duct",h:"Supply duct, Level 30",par:"out",n:132,tool:"duct",open:"Open the Duct Sizer",alt:"An office floor with an exposed spiral supply duct",
-     list:()=>F(LAST.duct.tot,0)+" Pa",big:()=>sm(F(LAST.duct.tot,0),"Pa"),what:()=>"lost over "+F(LAST.duct.L,0)+" m of duct and its fittings",
+     bld:"duct",use:"duct",list:()=>F(LAST.duct.tot,0)+" Pa",big:()=>sm(F(LAST.duct.tot,0),"Pa"),what:()=>"lost over "+F(LAST.duct.L,0)+" m of duct and its fittings",
      facts:()=>[["Velocity",LAST.duct.V.toFixed(1)+" m/s"],["Friction",F(LAST.duct.rate,2)+" Pa/m"],["Air power",F(LAST.duct.Q*LAST.duct.tot,0)+" W"]],
      ctl:[{t:"range",l:"Airflow",i:"dQ",a:500,b:6000,s:50,u:"L/s"},{t:"seg",l:"Diameter, mm",o:DIAS.map(d=>[d,d]),get:()=>LAST.duct.rect?null:Math.round(LAST.duct.De*1000),set:v=>{ if(LAST.duct.rect)document.querySelector('#ductShape [data-v="round"]').click(); set("dD",v); }}],
      check:()=>worst("dVerdict"),tags:{l:[[()=>ductSize()+" mm",[520,413]]],p:[[()=>ductSize()+" mm",[339,748]]]}},
     {id:"plant",nav:"Plant",row:"Levels 22 and 23, air handling",h:"Air handling, Levels 22 and 23",par:"out",n:120,tool:"fan",open:"Open Fan Laws",alt:"Air handling units stacked on a steel frame behind the curved louvres",
-     list:()=>F(LAST.fan.s2,2)+" kW",big:()=>sm(F(LAST.fan.s2,2),"kW"),what:()=>"at the fan shaft, at "+F(LAST.fan.r*100,0)+" % speed",
+     bld:"ahu",use:"fan",list:()=>F(LAST.fan.s2,2)+" kW",big:()=>sm(F(LAST.fan.s2,2),"kW"),what:()=>"at the fan shaft, at "+F(LAST.fan.r*100,0)+" % speed",
      facts:()=>[["Airflow",F(LAST.fan.Q2,0)+" L/s"],["Pressure",F(LAST.fan.P2,0)+" Pa"],["In a year",F(LAST.fan.s2*LAST.fan.hrs,0)+" kWh"]],
-     ctl:[{t:"range",l:"Speed",i:"fN2",a:400,b:1450,s:10,u:"rpm"},{t:"range",l:"Full airflow",i:"fQ1",a:1000,b:15000,s:100,u:"L/s"}],
+     ctl:[{t:"range",l:"Speed",i:"fN2",a:400,b:1450,s:10,u:"rpm"},{t:"range",l:"Full airflow",i:"fQ1",a:1000,b:60000,s:100,u:"L/s"}],
      check:()=>{ const f=LAST.fan, d=(1-f.s2/f.s1)*100; return d>=0?["Uses "+F(d,0)+" % less power than at "+F(f.N1,0)+" rpm.",""]:["Uses "+F(-d,0)+" % more power than at "+F(f.N1,0)+" rpm. Check the motor.","warn"]; },
      tags:{l:[["Air handling unit",[719,151]]],p:[["Air handling unit",[416,411]]]}},
     {id:"riser",nav:"Riser",row:"Riser, pipe circuit",h:"Pipe riser, basement to Level 22",par:"base",n:62,tool:"run",pre:waterRun,open:"Open the Run Builder",alt:"Looking up the riser shaft, with chilled water pipes on the left and condenser water pipes on the right",
-     list:()=>{ const r=riser(); return r.good?F(r.head,1)+" m":"Check it"; },big:()=>{ const r=riser(); return r.good?sm(F(r.head,1),"m"):"?"; },what:()=>"of pump head for the whole pipe run",
+     bld:"chw",use:"run",list:()=>{ const r=riser(); return r.good?F(r.head,1)+" m":"Check it"; },big:()=>{ const r=riser(); return r.good?sm(F(r.head,1),"m"):"?"; },what:()=>"of pump head for the whole pipe run",
      facts:()=>{ const r=riser(); return r.good?[["Flow",F(r.Q,1)+" L/s"],["In the riser",r.res[0].V.toFixed(2)+" m/s"],["Pump power",F(r.pow,2)+" kW"]]:[["Flow","?"],["In the riser","?"],["Pump power","?"]]; },
-     ctl:[{t:"num",l:"Flow",a:1,b:60,s:.5,u:"L/s",get:()=>run.water.length?run.water[0].q:0,set:v=>{ if(run.water.length){ run.water[0].q=+v; waterRun(); } }},
-          {t:"seg",l:"Riser pipe",o:[6,7,8,9,10].map(i=>[i,PIPES[i][0].split(" ")[0]]),get:()=>run.water.length?run.water[0].size:null,set:v=>{ if(run.water.length){ run.water[0].size=+v; waterRun(); } }}],
+     ctl:[{t:"num",l:"Flow",a:1,b:400,s:.5,u:"L/s",get:()=>run.water.length?run.water[0].q:0,set:v=>{ if(run.water.length){ run.water[0].q=+v; waterRun(); } }},
+          {t:"seg",l:"Riser pipe",o:[8,10,12,13,14,15].map(i=>[i,PIPES[i][0].split(" ")[0]]),get:()=>run.water.length?run.water[0].size:null,set:v=>{ if(run.water.length){ run.water[0].size=+v; waterRun(); } }}],
      check:()=>{ const r=riser(); if(!r.good)return ["The pipe run has a blank section. Open the Run Builder to fix it.","bad"]; const v=r.res[0].V; return v>3?["Over 3 m/s in the riser. Go up a size.","bad"]:v>2.4?["Brisk in the riser. Watch noise and wear on bends.","warn"]:v<.5?["Very slow in the riser. A smaller pipe would do.","warn"]:["Height adds no pump head in a closed loop, but the pipe at the foot holds about 10.2 bar.",""]; },
      tags:{l:[["Chilled water",[514,519]],["Condenser water",[1078,489]]],p:[["Chilled water",[254,847]],["Condenser water",[641,826]]]}},
     {id:"base",nav:"Basement",row:"Basement, chillers",h:"Chillers, basement",par:"out",n:134,tool:"water",open:"Open Water and Coil Loads",alt:"A row of chillers and their pipework in the basement plant room",
-     list:()=>LAST.water.noDT?"Check it":F(LAST.water.flow,2)+" L/s",big:()=>LAST.water.noDT?"?":sm(F(LAST.water.flow,2),"L/s"),what:()=>"of chilled water for a "+F(LAST.water.load,0)+" kW load",
+     bld:"chillers",use:"water",list:()=>LAST.water.noDT?"Check it":F(LAST.water.flow,2)+" L/s",big:()=>LAST.water.noDT?"?":sm(F(LAST.water.flow,2),"L/s"),what:()=>"of chilled water for a "+F(LAST.water.load,0)+" kW load",
      facts:()=>[["Load",F(LAST.water.load/3.51685,1)+" TR"],["Flow and return",F(val("cTF",6),1)+" / "+F(val("cTR",12),1)+" °C"],["Mass flow",LAST.water.noDT?"?":F(LAST.water.mdot,2)+" kg/s"]],
-     ctl:[{t:"range",l:"Load",i:"cLoad",a:20,b:1500,s:10,u:"kW"},{t:"seg",l:"Temperature difference, K",o:[5,6,7,8,10].map(d=>[d,d]),get:()=>Math.round(LAST.water.dT*10)/10,set:v=>set("cTR",val("cTF",6)+ +v)}],
+     ctl:[{t:"range",l:"Load",i:"cLoad",a:20,b:12000,s:10,u:"kW"},{t:"seg",l:"Temperature difference, K",o:[5,6,7,8,10].map(d=>[d,d]),get:()=>Math.round(LAST.water.dT*10)/10,set:v=>set("cTR",val("cTF",6)+ +v)}],
      check:()=>worst("cVerdict"),tags:{l:[["Chiller",[1135,458]]],p:[["Chiller",[677,700]]]}}];
   const LIVE=["duct"], live=id=>id==="out"||LIVE.includes(id);      // stops whose pictures are in tower/; the others open their calculator
   const BY={}; S.forEach(s=>BY[s.id]=s);
@@ -2211,22 +2460,23 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   $("twPanels").innerHTML=S.map(s=>'<div class="tw-panel" data-s="'+s.id+'"><h2>'+s.h+'</h2><p class="tw-big" aria-live="polite"></p><p class="tw-what"></p><dl class="tw-facts"></dl>'+s.ctl.map((c,i)=>{ const id="tw_"+s.id+i;
     return c.t==="seg"?'<div class="tw-dl" id="'+id+'">'+c.l+'</div><div class="tw-dia" data-c="'+i+'" role="group" aria-labelledby="'+id+'">'+c.o.map(o=>'<button type="button" data-d="'+o[0]+'">'+o[1]+"</button>").join("")+"</div>"
       :'<div class="tw-air"><label for="'+id+'">'+c.l+'</label><output for="'+id+'"></output><input id="'+id+'" data-c="'+i+'" type="range" min="'+c.a+'" max="'+c.b+'" step="'+c.s+'"/></div>'; }).join("")+
-    '<p class="tw-check"></p><div class="tw-acts"><button class="tw-go" type="button" data-open="'+s.id+'">'+s.open+'</button><button class="tw-back" type="button" data-go="out">Back outside</button></div></div>').join("");
+    '<p class="tw-check"></p><p class="tw-need"> <button type="button" data-take="'+s.use+'">Use its numbers</button></p><div class="tw-acts"><button class="tw-go" type="button" data-open="'+s.id+'">'+s.open+'</button><button class="tw-back" type="button" data-go="out">Back outside</button></div></div>').join("");
   $("twTags").innerHTML=S.map(s=>'<button type="button" class="tw-tag" data-s="out" data-o="'+s.id+'" data-go="'+s.id+'" tabindex="-1" aria-hidden="true">'+s.nav+"</button>"+s.tags.l.map((t,i)=>'<div class="tw-tag tw-pin" data-s="'+s.id+'" data-i="'+i+'"></div>').join("")).join("");
-  if(LIVE.length<S.length)T.querySelector(".tw-list .tw-what").textContent="Level 30 flies. The other four open their calculators for now.";
+  if(LIVE.length<S.length)T.querySelector(".tw-list .tw-what").textContent="Level 30 flies. The other four open their calculators for now. Sizes are for your building.";
   const panel=id=>T.querySelector('.tw-panel[data-s="'+id+'"]');
   /* ----- the numbers, always the calculator's own ----- */
   function numbers(){
     S.forEach(s=>{
-      const p=panel(s.id); T.querySelector('[data-v="'+s.id+'"]').textContent=s.list(); p.querySelector(".tw-big").innerHTML=s.big(); p.querySelector(".tw-what").textContent=s.what();
+      const p=panel(s.id); T.querySelector('[data-v="'+s.id+'"]').textContent=(bldFor(s.bld)||{v:s.list()}).v; p.querySelector(".tw-big").innerHTML=s.big(); p.querySelector(".tw-what").textContent=s.what();
       p.querySelector(".tw-facts").innerHTML=s.facts().map(f=>"<div><dt>"+f[0]+"</dt><dd>"+esc2(f[1])+"</dd></div>").join("");
       s.ctl.forEach((c,i)=>{ const e=p.querySelector('[data-c="'+i+'"]');
         if(c.t==="seg"){ const v=c.get(); [...e.children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===v)); return; }
         const v=c.get?c.get():val(c.i,0); if(document.activeElement!==e||+e.value!==v)e.value=v; e.style.setProperty("--p",(Math.min(1,Math.max(0,(v-c.a)/(c.b-c.a)))*100).toFixed(1)+"%"); e.previousElementSibling.textContent=F(v,1)+" "+c.u; });
+      const need=bldFor(s.bld), nb=p.querySelector(".tw-need"); nb.hidden=!need; if(need)nb.firstChild.textContent="Your building: "+need.v.replace(/ mm$/," mm")+". ";
       const k=s.check(), c=p.querySelector(".tw-check"); c.textContent=k[0]; c.dataset.k=k[1];
       T.querySelectorAll('.tw-pin[data-s="'+s.id+'"]').forEach(t=>t.textContent=txt(s.tags[side||"l"][+t.dataset.i][0]));
     });
-    if(at==="duct")inside("duct");
+    $("twBldV").textContent=LAST.bld.stop?"Check it":F(LAST.bld.plant,0)+" kW"; if(at==="duct")inside("duct");
   }
   $("twPanels").addEventListener("click",e=>{ const b=e.target.closest("[data-d]"); if(!b)return; BY[b.closest(".tw-panel").dataset.s].ctl[+b.parentNode.dataset.c].set(+b.dataset.d); numbers(); });
   $("twPanels").addEventListener("input",e=>{ e.stopPropagation(); const c=BY[e.target.closest(".tw-panel").dataset.s].ctl[+e.target.dataset.c]; if(c.set)c.set(e.target.value); else set(c.i,e.target.value); numbers(); });
@@ -2284,7 +2534,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     clearTimeout(slow); if(mine===trip)settle(id);
   }
   /* ----- ways to move ----- */
-  T.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b)return live(b.dataset.go)?fly(b.dataset.go):showTool(BY[b.dataset.go].tool); const o=e.target.closest("[data-open]"); if(o)showTool(BY[o.dataset.open].tool); });
+  T.addEventListener("click",e=>{ const t=e.target.closest("[data-take]"); if(t){ useBuilding(t.dataset.take); numbers(); return; } const b=e.target.closest("[data-go]"); if(b)return live(b.dataset.go)?fly(b.dataset.go):showTool(BY[b.dataset.go].tool); const o=e.target.closest("[data-open]"); if(o)showTool(BY[o.dataset.open].tool); });
   const order=["out"].concat(LIVE), step=d=>{ const i=order.indexOf(at)+d; if(at&&i>=0&&i<order.length)fly(order[i]); };
   let rest0=0; T.addEventListener("wheel",e=>{ if(Math.abs(e.deltaY)>12&&e.timeStamp-rest0>700&&!busy){ rest0=e.timeStamp; step(e.deltaY>0?1:-1); } },{passive:true});
   T.addEventListener("keydown",e=>{ if(/INPUT/.test(e.target.tagName))return; if(e.key==="ArrowDown"||e.key==="PageDown")step(1); else if(e.key==="ArrowUp"||e.key==="PageUp")step(-1); else if(e.key==="Escape")fly("out"); });
@@ -2294,7 +2544,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   function open(){ T.hidden=false; document.body.classList.add("in-tower"); rest().forEach(x=>x.inert=true); setSide(); numbers(); mark(); }
   function close(){ if(T.hidden)return; T.hidden=true; document.body.classList.remove("in-tower"); rest().forEach(x=>x.inert=false); }
   const tool=showTool; showTool=function(n,h){ close(); tool(n,h); };
-  $("twAll").addEventListener("click",()=>showTool("home")); $("twLive").addEventListener("click",()=>showTool("viz3d"));
+  $("twAll").addEventListener("click",()=>showTool("home")); $("twLive").addEventListener("click",()=>showTool("viz3d")); $("twBld").addEventListener("click",()=>showTool("bld"));
   const enterTower=()=>{ try{ history.pushState(null,"","#tower"); }catch(e){} open(); };
   document.querySelectorAll("[data-tower]").forEach(b=>b.addEventListener("click",enterTower));
   const here=()=>/^#?(tower)?$/.test(location.hash);
