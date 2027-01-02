@@ -521,7 +521,7 @@ body[data-tool=viz3d]{overflow:hidden}
 .pillb{min-height:48px;padding:0 18px;border:0;border-radius:999px;font-weight:600;font-size:16px;transition:transform .5s var(--spring)} .gltop .pillb,.glhome,.tw-top .pillb{position:relative} .pillb:active{transform:scale(.96);transition-duration:.12s} #glX[aria-pressed=true]{--g-bg:#F8F6F2;--g-solid:#F8F6F2;color:#17191D}
 /* what you drag */
 .play{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:16px 18px 14px;border-radius:30px;--g-bg:rgba(34,37,46,.52);animation:up .6s var(--spring);touch-action:manipulation}
-.play p{margin:0} .pl-n{font-size:16px;color:var(--g-dim)} .pl-n strong{font-weight:600;font-size:44px;line-height:1;letter-spacing:-.035em;color:var(--g-ink);font-variant-numeric:tabular-nums;margin-right:3px}
+.play p{margin:0} .pl-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;width:100%;padding:0;border:0;background:none;text-align:left;font-size:16px;color:var(--g-dim)} .pl-n em{margin-left:auto;font-style:normal;font-size:14px;font-weight:500;color:#FFB27A;padding:12px 0 6px} .pl-n strong{font-weight:600;font-size:44px;line-height:1;letter-spacing:-.035em;color:var(--g-ink);font-variant-numeric:tabular-nums;margin-right:3px}
 .pl-s{margin-top:5px!important;font-size:16px;line-height:1.35;min-height:22px;transition:color .2s} .pl-s.warn{color:#FFB27A}
 .pl-h{display:flex;align-items:center;gap:8px;min-height:40px;margin-top:8px} .pl-h output{margin-right:auto;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
 #plFit{min-height:36px;padding:0 8px;border:0;background:none;color:#FFB27A;font-weight:600;font-size:15px} .pl-way{display:flex;gap:2px} .pl-way[hidden],#plFit[hidden]{display:none} .pl-way button{min-height:40px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--g-dim);font-weight:500;font-size:15px} .pl-way button[aria-pressed=true]{background:var(--g-fill);color:var(--g-ink);font-weight:600}
@@ -530,7 +530,7 @@ body[data-tool=viz3d]{overflow:hidden}
 #plR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .35s var(--spring)} #plR::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:0;background:#fff} #plR:active::-webkit-slider-thumb,.dragging #plR::-webkit-slider-thumb{transform:scale(1.16)}
 #plR:focus-visible{outline:2px solid #fff;outline-offset:0;border-radius:24px}
 .pl-note{font-size:14px;color:var(--g-dim)} .live[data-tool=floors] .pl-h{display:none} .live[data-tool=floors] #plR{margin-top:10px} .pl-note:empty{display:none}
-.glseg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;margin:6px -4px -2px;border-radius:999px;background:rgba(0,0,0,.20)} .glseg button{position:relative;z-index:1;min-height:46px;padding:0 10px;border:0;background:none;color:var(--g-dim);font-weight:500;font-size:16px;border-radius:999px;transition:color .2s} .glseg button[aria-pressed=true]{color:var(--g-ink);font-weight:600}
+.glseg{display:grid;grid-template-columns:repeat(5,1fr);padding:4px;margin:6px -8px -2px;border-radius:999px;background:rgba(0,0,0,.20)} .glseg button{position:relative;z-index:1;min-height:46px;padding:0 2px;border:0;background:none;color:var(--g-dim);font-weight:500;font-size:16px;border-radius:999px;transition:color .2s} .glseg button[aria-pressed=true]{color:var(--g-ink);font-weight:600}
 /* the roof, to pull */
 .glgrab{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 15px;border-radius:999px;background:#F8F6F2;color:#17191D;font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;touch-action:none;cursor:ns-resize;box-shadow:0 6px 24px rgba(0,0,0,.35)} .glgrab[hidden]{display:none}
 .glfps{position:absolute;z-index:3;left:18px;top:calc(62px + env(safe-area-inset-top));margin:0;font-size:13px;color:rgba(248,246,242,.72);font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none;max-width:104px;line-height:1.3}.glfps[hidden]{display:none}
@@ -559,7 +559,7 @@ body[data-tool=viz3d]{overflow:hidden}
 .gllift button{width:52px;height:52px;border:0;border-radius:50%;font-weight:500;font-size:21px;touch-action:none}
 .picked .glstick,.picked .gllift{opacity:0;pointer-events:none}
 @media (pointer:coarse),(max-width:760px){.walk .glstick{display:block}.glhint[data-w=move]{bottom:calc(224px + env(safe-area-inset-bottom))}.glhint[data-w=move] .k{display:none}.glhint[data-w=move] .t{display:inline}}
-@media (min-width:900px){.gltop{top:18px;padding:0 22px 0 36px}.play{left:36px;right:auto;bottom:auto;top:50%;translate:0 -50%;width:400px;padding:24px 26px 22px}.pl-n strong{font-size:60px}.pl-n span{display:block;margin-top:6px}.glseg{margin-top:14px}.glfps{left:36px}.glpick{left:auto;right:22px;bottom:24px;width:380px;margin:0}.walk .gllift{bottom:24px;right:22px}.glstick{left:22px;bottom:24px}.glwhere{top:132px}}
+@media (min-width:900px){.gltop{top:18px;padding:0 22px 0 36px}.play{left:36px;right:auto;bottom:auto;top:50%;translate:0 -50%;width:400px;padding:24px 26px 22px}.pl-n strong{font-size:60px}.pl-n span{margin-top:6px}.glseg{margin-top:14px}.glfps{left:36px}.glpick{left:auto;right:22px;bottom:24px;width:380px;margin:0}.walk .gllift{bottom:24px;right:22px}.glstick{left:22px;bottom:24px}.glwhere{top:132px}}
 /* ---------- the tour ---------- */
 .touring .gltop,.touring .glstick,.touring .gllift,.touring .glhint,.touring .glwhere,.touring .glpick{opacity:0;visibility:hidden;pointer-events:none}
 .tour{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:14px 18px 16px 20px;border-radius:32px;animation:up .6s var(--spring)}.tour[hidden]{display:none}
@@ -582,6 +582,8 @@ body[data-tool=viz3d]{overflow:hidden}
 @media (min-width:900px){.glsheet{left:auto;right:14px;top:70px;bottom:14px;width:420px;max-height:none;border-radius:26px}.glsheet .ctl{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.glpick,.tour,.glsheet,#tourBody.in>*,.gltop{animation:none;transition:none}}
 .nogl~.glsheet h4:first-of-type,.nogl~.glsheet .glin{display:none}
+.pw-r{margin:4px 0 0} .pw-r div{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-top:1px solid var(--line-2)} .pw-r div:first-child{border-top:0} .pw-r dt{color:var(--muted)} .pw-r dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pw-w{margin:0;padding:0;list-style:none} .pw-w li{padding:9px 2px;border-top:1px solid var(--line-2);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:anywhere} .pw-w li:first-child{border-top:0} .pw-o{width:100%;min-height:50px;margin:16px 0 4px;border-radius:999px;font-size:16px}
 .bin .bmore{margin:22px 0 2px} .bin details.method{margin:10px 0 0} .bin .method-body{padding-top:0} .bin .method-body .field:first-child{border-top:0}
 .bsys h3{font-size:16px;font-weight:600;margin:18px 0 8px} .bsys .results{margin-bottom:0} .bsys .stat{display:flex;flex-direction:column;align-items:flex-start} .bsys .stat .linkbtn{margin-top:auto;padding-top:8px;text-align:left;font-size:14px}
 #tool-bld .acts>.acts{margin:0;display:contents} #tool-bld .totower{margin:18px 0}
@@ -1259,11 +1261,11 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
     <p class="glfps" id="glFps" hidden></p>
     <div class="glgrab" id="glGrab" aria-hidden="true" hidden><svg width="14" height="24" viewBox="0 0 14 24"><path d="M2.5 8L7 3.2 11.5 8M2.5 16L7 20.8 11.5 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="glGrabN"></span></div>
     <div class="play glass" id="play" aria-label="Change the building">
-      <p class="pl-n"><strong id="plV"></strong> <span id="plU"></span></p>
+      <button type="button" class="pl-n" id="plHow" aria-describedby="plS"><strong id="plV"></strong> <span id="plU"></span><em>Show the working</em></button>
       <p class="pl-s" id="plS"></p>
-      <div class="pl-h"><output id="plO" for="plR"></output><span class="pl-note" id="plN"></span><button type="button" id="plFit" hidden>Best fit</button><div class="pl-way" id="plWay" role="group" aria-label="What to change about the duct" hidden><button type="button" data-w="size" aria-pressed="true">Width</button><button type="button" data-w="air" aria-pressed="false">Airflow</button></div></div>
+      <div class="pl-h"><output id="plO" for="plR"></output><span class="pl-note" id="plN"></span><button type="button" id="plFit" hidden>Best fit</button><div class="pl-way" id="plWay" role="group" aria-label="Which part of it" hidden></div></div>
       <input type="range" id="plR" aria-label="Floors"/>
-      <div class="glseg" id="plT" role="group" aria-label="What to change"><i class="glider"></i><button type="button" data-k="floors" aria-pressed="true">Floors</button><button type="button" data-k="glass" aria-pressed="false">Glass</button><button type="button" data-k="duct" aria-pressed="false">Duct</button></div>
+      <div class="glseg" id="plT" role="group" aria-label="What to change"><i class="glider"></i><button type="button" data-k="floors" aria-pressed="true">Floors</button><button type="button" data-k="glass" aria-pressed="false">Glass</button><button type="button" data-k="duct" aria-pressed="false">Duct</button><button type="button" data-k="pipe" aria-pressed="false">Pipe</button><button type="button" data-k="room" aria-pressed="false">Room</button></div>
     </div>
     <button type="button" class="glhome pillb glass" id="glHome">Back to the tower</button>
     <p class="glhint" id="glHint" data-w="turn"><span class="t">Push the stick to walk. Drag to look around.</span><span class="k">Drag to look. W A S D moves you, E and Q go up and down.</span></p>
@@ -1276,6 +1278,14 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
       <div id="tourBody" aria-live="polite"><h3 id="tourH"></h3><p id="tourP"></p><p class="tr-n" id="tourN"></p></div>
       <div class="tr-acts"><button type="button" class="quiet" id="tourBack">Back</button><button type="button" class="cta" id="tourNext">Next</button></div>
     </div>
+  </div>
+  <div class="glsheet" id="plWork" role="dialog" aria-labelledby="pwH" hidden>
+    <div class="sh-h"><h3 id="pwH"></h3><button type="button" class="btn sec" id="pwX">Done</button></div>
+    <dl class="pw-r" id="pwR"></dl>
+    <h4>Working</h4>
+    <ol class="pw-w" id="pwW"></ol>
+    <button type="button" class="btn pw-o" id="pwO"></button>
+    <p class="foot">A design-stage aid. Have a qualified engineer check it before anything is built.</p>
   </div>
   <div class="glsheet" id="glSheet" role="dialog" aria-labelledby="glSheetH" hidden>
     <div class="sh-h"><h3 id="glSheetH">Menu</h3><button type="button" class="btn sec" id="glShut">Done</button></div>
@@ -2103,6 +2113,7 @@ function building(o){
     const c={sun:s.sun*n,skin:s.skin*n+s.roof,leak:(s.leakS+s.leakL)*n,ppl:(ppS+ppL)*n*o.use,kit:kit*n*o.on,oa:oaS+oaL,fan:fans}, S=c.sun+c.skin+s.leakS*n+ppS*n*o.use+c.kit+oaS+fans, Lt=s.leakL*n+ppL*n*o.use+oaL;
     return {m:m,t:t,c:c,S:S,L:Lt,oaS:oaS,oaL:oaL,T:s.a.T,h:s.a.h,coil:S*ms+Lt*ml}; };
   let pk={coil:-1}; for(let m=0;m<12;m++)for(let t=8;t<=18;t++){ const x=at(m,t); if(x.coil>pk.coil)pk=x; }
+  const hour=(m,t)=>{ const s=shell(m,t); return {m:m,t:t,s:s,q:s.sun+s.skin+s.leakS+ppS+kit}; }, UA=walls.reduce((a,w)=>a+w.Ag*o.Ug+w.Aw*o.Uw,0)/1000+leak/hot.vol*1.006;   // one floor at any hour, and what its skin lets through for each degree
   const day=[]; for(let t=8;t<=18;t++)day.push(at(pk.m,t));
   // water
   const high=o.fl*o.H, len=2*(high+o.run), wet=(kW,a,b)=>{ const w=waterProps((a+b)/2); return kW/(w.cp*Math.abs(b-a))/w.rho; };
@@ -2115,7 +2126,7 @@ function building(o){
   // humidity the supply air can hold the room at, leaving the coil at 95 % RH
   const Ws=psychState(o.Ts,0.95,P).W, need=ppL/(airFloor*rs*2501), Wr=Ws+need, rh=P*Wr/(0.621945+Wr)/psat(o.IT);
   let ottv=NaN; if(o.sf){ let a=0,s=0; walls.forEach(w=>{ const f=o.sf[Math.round(w.az/45)%8], Ar=w.Ag+w.Aw; a+=Ar; s+=Ar*(o.ab*o.Uw*(1-o.wwr)*12+o.Ug*o.wwr*5+o.sh*o.sd/0.87*o.wwr*f); }); ottv=s/a; }
-  return {o:o,net:net,GIA:GIA,W:W,Lg:Lg,people:people,walls:walls,hot:hot,room:room,oaFloor:oaFloor,oa:oa,ma:ma,leak:leak,ppS:ppS,ppL:ppL,kit:kit,floor:floor,side:side,airFloor:airFloor,fanF:fanF,fanO:fanO,fans:fans,pk:pk,day:day,high:high,len:len,
+  return {hour:hour,UA:UA,o:o,net:net,GIA:GIA,W:W,Lg:Lg,people:people,walls:walls,hot:hot,room:room,oaFloor:oaFloor,oa:oa,ma:ma,leak:leak,ppS:ppS,ppL:ppL,kit:kit,floor:floor,side:side,airFloor:airFloor,fanF:fanF,fanO:fanO,fans:fans,pk:pk,day:day,high:high,len:len,
     plant:plant,chw:chw,cw:cw,each:each,power:power,rej:rej,coilFloor:coilFloor,qFloor:qFloor,branch:branch,main:main,ductPa:ductPa,oaDuct:oaDuct,rh:rh,Ws:Ws,Wr:Wr,oaWet:oaWet,ottv:ottv,bar:high*9.81*waterProps(9).rho/1e5};
 }
 function bldInput(){
@@ -2230,7 +2241,7 @@ const PICS_READY=["plant-p", "roof-p"];
   "use strict";
   const sec=$("tool-viz3d"); let asked=false, warm=false;
   const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
-  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=5";
+  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=6";
   const go=()=>{ if(asked||!sec.classList.contains("active"))return; asked=true;
     load(LIB).then(()=>load(LIVE)).then(()=>{ if(window.__look){ MEPViewer.mode(window.__look); window.__look=""; } MEPViewer.start(); })
       .catch(()=>{ $("glLoad").textContent="The 3D tower did not load. Check your connection and reload. Every calculator still works."; }); };
@@ -2466,6 +2477,8 @@ const PICS_READY=["plant-p", "roof-p"];
   function useIn(list){ if(LAST.bld.stop)return toast("Fix the marked number first."); const was=getState(); list.forEach(carry); recalcAll(); drawRun(); refresh(); save();
     toast(list.length>1?"Every calculator now carries the building's numbers":RECORDS[list[0]]+" now carries the building's numbers","Undo",()=>{ setState(was); refresh(); save(); }); }
   useBuilding=t=>useIn([t]);
+  // the live tower asks for the full working of what is being dragged, and everything is put back afterwards
+  window.liveWork=(t,r,own,keep)=>{ const was=getState(); if(t!=="bld"){ const v=Object.assign(USE[t](r),own||{}); Object.keys(v).forEach(id=>{ const e=$(id); if(e.tagName==="SELECT")e.selectedIndex=v[id]; else e.value=R6(v[id]); }); recalcAll(); } if(keep){ drawRun(); refresh(); save(); return null; } try{ return snapshot(t); }finally{ if(t!=="bld"){ setState(was); refresh(); } } };
   $("tool-bld").addEventListener("click",e=>{ const b=e.target.closest("[data-use]"); if(b&&!LAST.bld.stop){ useIn([b.dataset.use]); showTool(b.dataset.use); } });
   $("bUseAll").addEventListener("click",()=>useIn(Object.keys(USE)));
   // what a calculator also works out but the building says nothing about stays out of the building report
@@ -2781,45 +2794,63 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   "use strict";
   const wrap=$("glWrap"), R=$("plR"), V=$("plV"), U=$("plU"), S=$("plS"), O=$("plO"), N=$("plN"), G=$("glGrab"), PK=2.64, BASE=36, calm=matchMedia("(prefers-reduced-motion: reduce)");
   const view=()=>window.MEPViewer&&MEPViewer.view, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), about=x=>F(x>=1000?Math.round(x/100)*100:x>=100?Math.round(x/10)*10:Math.round(x),0);
-  let b=null, at="floors", way="size", from=null, drag=false, fade=0, lastQ=0; const D={q:0,d:0,mine:false};   // D: one main duct, airflow in m³/s and width in mm
-  const P=window.Play={duct:null,get drag(){ return drag; }};
+  let b=null, at="floors", way="", from=null, drag=false, fade=0, lastQ=0; const D={q:0,d:0,mine:false}, W={q:0,d:0,mine:false}, M={n:0,t:0,c:0,mine:false};   // one main duct, one cold water main (m³/s and mm), one office floor (people, hour, kW)
+  const P=window.Play={duct:null,pipe:null,room:null,get drag(){ return drag; }};
   /* ----- the same calculation as the building page, with the value under the finger ----- */
   const work=o=>{ const i=Object.assign(bldInput(),o||{}); return bldStop(i)?null:building(i); };
   const need=()=>b&&b.main?{q:b.airFloor/b.o.Mn,d:b.main.d}:{q:1.2,d:500};
   function air(){ const n=need(); if(!D.mine){ D.q=n.q; D.d=n.d; } const T=b?b.o.Ts:14, c=ductCalc(D.q,D.d/1000,.09e-3,T,1,0); P.duct={Q:D.q,De:D.d/1000,V:c.V,rate:c.rate,rect:false}; return c; }
-  const sunAt=()=>{ // where the sun stands at the building's hottest hour, in the axes of the drawing: x east, y up, z south
-    const o=b.o,m=b.pk.m,t=b.pk.t,k=Math.PI/180,n=[21,52,80,111,141,172,202,233,264,294,325,355][m],d=23.45*Math.sin(360*(284+n)/365*k)*k,L=o.lat*k,H=15*(t-12)*k;
+  const sunAt=(m,t)=>{ // where the sun stands at the building's hottest hour, in the axes of the drawing: x east, y up, z south
+    const o=b.o,k=Math.PI/180,n=[21,52,80,111,141,172,202,233,264,294,325,355][m],d=23.45*Math.sin(360*(284+n)/365*k)*k,L=o.lat*k,H=15*(t-12)*k;
     return [-Math.cos(d)*Math.sin(H),Math.cos(L)*Math.cos(d)*Math.cos(H)+Math.sin(L)*Math.sin(d),-(Math.cos(L)*Math.sin(d)-Math.sin(L)*Math.cos(d)*Math.cos(H))]; };
-  const LIMIT=()=>b?b.o.Dv:7.5;
+  const LIMIT=()=>b?b.o.Dv:7.5, WLIM=()=>b?b.o.Pv:2.4;
   const noise=v=>v>10?"Too fast. It will howl.":v>LIMIT()?"Too fast. People will hear it.":v<2.5?"Very slow. This duct is bigger than it needs to be.":"Quiet enough for an office.";
+  /* ----- one cold water main ----- */
+  const BORES=PIPES.map((p,i)=>({i:i,d:p[2],dn:p[0].split(" ")[0]})).filter(p=>p.d>90);
+  function water(){ const c=b&&b.chw; if(!W.mine){ W.q=c&&c.p?c.Q/c.p.n:.085; W.d=c&&c.p?PIPES[c.p.i][2]:303.2; } const T=b?(b.o.Cs+b.o.Cr)/2:9, r=pipeCalc(W.q,W.d/1000,.045e-3,T,1,0,130); P.pipe={Q:W.q,D:W.d/1000,V:r.V,rate:r.rate}; return r; }
+  const rush=v=>v>WLIM()*1.5?"Far too fast. It is loud and wears the pipe out.":v>WLIM()?"Too fast. You would hear it, and the pump works hard.":v<.6?"Very slow. This pipe is bigger than it needs to be.":"A good speed. Quiet, and easy to pump.";
+  /* ----- one office floor: what heats it, what cools it, and where the temperature settles ----- */
+  function room(){ if(!b)return null; const o=b.o; if(!M.mine){ M.n=Math.round(b.people); M.t=b.floor.t; M.c=b.floor.q*(1+o.Ms); } const h=b.hour(b.floor.m,M.t), q=h.q-b.ppS+M.n*o.Ps/1000, k=M.c/(o.IT-o.Ts);
+    const T=q<=M.c?o.IT:(q+b.UA*o.IT+k*o.Ts)/(b.UA+k); return P.room={h:h,q:q,c:M.c,T:T,IT:o.IT,k:k}; }   // the same air does more work in a warmer room, so a small shortfall is a small rise
+  const clock=t=>{ const m=Math.round(t*60/5)*5; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+  const feel=r=>{ const d=r.T-r.IT, x=F(Math.ceil(r.q-r.c),0)+" kW"; return d<.05?"Cool enough. It needs "+F(r.q,0)+" kW and gets "+F(r.c,0)+"."+"" : d<1.5?"A little warm. It is "+x+" short of cooling.":"Too hot. It needs "+x+" more cooling."; };
   const TOOLS={
     floors:{place:"tower",q:"Floors",min:20,max:54,step:.1,get:()=>b?b.o.fl:BASE,out:v=>F(Math.round(v),0)+" floors",id:"bFl",big:()=>b.plant,unit:"kW of cooling",
       say:()=>"As much as "+about(b.plant/PK)+" home air conditioners.",note:()=>""},
     glass:{place:"tower",q:"Glass",min:10,max:90,step:.5,get:()=>b?b.o.wwr*100:50,out:v=>F(Math.round(v),0)+" % glass",id:"bWWR",big:()=>b.plant,unit:"kW of cooling",
       say:()=>F(b.pk.c.sun,0)+" kW of it is sun through the glass.",note:()=>"Glow drawn stronger than real"},
-    duct:{place:"cut",q:"Duct",big:()=>P.duct.V,unit:"m/s, speed of the air",say:()=>noise(P.duct.V),note:()=>"",
-      get:()=>way==="size"?D.d/10:D.q*1000,out:v=>way==="size"?F(Math.round(v),0)+" cm wide":F(Math.round(v/10)*10,0)+" litres a second"}};
-  const show=(x,t)=>at==="duct"?F(x,1):F(x,0);
-  function range(){ const t=TOOLS[at], n=need(); if(at==="duct"){ R.min=way==="size"?16:Math.round(n.q*250); R.max=way==="size"?100:Math.round(n.q*2200); R.step=way==="size"?.2:5; } else { R.min=t.min; R.max=t.max; R.step=t.step; } R.value=clamp(t.get(),+R.min,+R.max); }
+    duct:{place:"cut",q:"Duct",ways:[["size","Width"],["air","Airflow"]],big:()=>P.duct.V,dec:1,unit:"m/s, speed of the air",say:()=>noise(P.duct.V),warn:()=>P.duct.V>LIMIT(),note:()=>"",mine:D,fit:"Best fit",
+      get:()=>way==="size"?D.d/10:D.q*1000,out:v=>way==="size"?F(Math.round(v),0)+" cm wide":F(Math.round(v/10)*10,0)+" litres a second",lim:()=>way==="size"?[16,100,.2]:[Math.round(need().q*250),Math.round(need().q*2200),5],
+      set:v=>{ if(way==="size")D.d=v*10; else D.q=v/1000; },snap:v=>{ if(way==="size")D.d=SPIRAL.filter(x=>x>=160&&x<=1000).reduce((a,x)=>Math.abs(x-v*10)<Math.abs(a-v*10)?x:a); else D.q=Math.round(v/10)/100; }},   // ducts are made in set widths
+    pipe:{place:"pipe",q:"Pipe",ways:[["size","Width"],["flow","Flow"]],big:()=>P.pipe.V,dec:1,unit:"m/s, speed of the water",say:()=>rush(P.pipe.V),warn:()=>P.pipe.V>WLIM(),note:()=>"",mine:W,fit:"Best fit",
+      get:()=>way==="size"?W.d/10:W.q*1000,out:v=>way==="size"?F(v,0)+" cm inside":F(v,0)+" litres a second",lim:()=>{ const q=b&&b.chw.p?b.chw.Q/b.chw.p.n*1000:85; return way==="size"?[10,58,.2]:[Math.round(q*.2),Math.round(q*2.4),1]; },
+      set:v=>{ if(way==="size")W.d=v*10; else W.q=v/1000; },snap:v=>{ if(way==="size")W.d=BORES.reduce((a,x)=>Math.abs(x.d-v*10)<Math.abs(a-v*10)?x.d:a,1e9); else W.q=Math.round(v)/1000; }},
+    room:{place:"room",q:"Room",ways:[["people","People"],["sun","Sun"],["cool","Cooling"]],big:()=>Math.min(P.room.T,50),dec:1,unit:()=>P.room.T>50?"°C and rising":"°C on one office floor",say:()=>feel(P.room),warn:()=>P.room.T>P.room.IT+.05,note:()=>"",mine:M,fit:"Start again",
+      get:()=>way==="people"?M.n:way==="sun"?M.t:M.c,out:v=>way==="people"?F(v,0)+" people":way==="sun"?clock(v)+" on a hot day":F(v,0)+" kW of cooling",lim:()=>way==="people"?[0,300,1]:way==="sun"?[8,18,.05]:[Math.round(b.floor.q*.25),Math.round(b.floor.q*1.8),1],
+      set:v=>{ if(way==="people")M.n=Math.round(v); else if(way==="sun")M.t=v; else M.c=v; },snap:v=>TOOLS.room.set(v)}};
+  const show=x=>F(x,TOOLS[at].dec||0), each=()=>{ air(); water(); room(); };
+  function range(){ const t=TOOLS[at], l=t.lim?t.lim():[t.min,t.max,t.step]; R.min=l[0]; R.max=l[1]; R.step=l[2]; R.value=clamp(t.get(),l[0],l[1]); }
   function fill(){ R.style.setProperty("--p",((R.value-R.min)/(R.max-R.min)*100).toFixed(2)+"%"); }
   function paint(){ // words and number
-    const t=TOOLS[at]; if(!b){ V.textContent="?"; U.textContent=""; S.textContent=LAST.bld&&LAST.bld.stop||""; return; }
-    const x=t.big(); V.textContent=show(x); U.textContent=t.unit; const v=drag?+R.value:t.get(); O.textContent=t.out(v); fill(); R.setAttribute("aria-valuetext",t.out(v)+", "+show(x)+" "+t.unit);
-    let s=t.say(); if(from!==null&&at!=="duct"){ const d=x-from; if(Math.abs(d)>=.5)s=F(Math.abs(d),0)+" kW "+(d>0?"more":"less")+" than before."; } S.textContent=s; S.classList.toggle("warn",at==="duct"&&P.duct.V>LIMIT());
-    N.textContent=t.note(); $("plFit").hidden=at!=="duct"||!D.mine||drag; const grab=Math.round(v)+" floors"; if(at==="floors"&&G._t!==grab){ G._t=grab; $("glGrabN").textContent=grab; }
+    const t=TOOLS[at]; if(!b||t.place==="room"&&!P.room){ V.textContent="?"; U.textContent=""; S.textContent=LAST.bld&&LAST.bld.stop||""; return; }
+    const x=t.big(); V.textContent=show(x); const unit=typeof t.unit==="function"?t.unit():t.unit; U.textContent=unit; const v=drag?+R.value:t.get(); O.textContent=t.out(v); fill(); R.setAttribute("aria-valuetext",t.out(v)+", "+show(x)+" "+unit);
+    let s=t.say(); if(from!==null&&!t.ways){ const d=x-from; if(Math.abs(d)>=.5)s=F(Math.abs(d),0)+" kW "+(d>0?"more":"less")+" than before."; } S.textContent=s; S.classList.toggle("warn",!!(t.warn&&t.warn()));
+    N.textContent=t.note(); $("plFit").hidden=!t.ways||!t.mine.mine||drag; $("plFit").textContent=t.fit||""; const grab=Math.round(v)+" floors"; if(at==="floors"&&G._t!==grab){ G._t=grab; $("glGrabN").textContent=grab; }
   }
   function shape(now){ // the picture
-    const c=air(), L=view(); if(!L||!b)return; L.setFloors((at==="floors"&&drag?+R.value:b.o.fl)-BASE,now); L.setGlass(at==="glass"&&drag?R.value/100:b.o.wwr,now);
-    const s=sunAt(), w=az=>sunOn(b.o.lat,b.pk.m,b.pk.t,az)*b.o.sh*b.o.wwr/115; L.setSun(s,[w(0),w(90),w(180),w(270)],clamp(b.pk.c.sun/b.o.fl/34,.04,1));
+    const c=air(); water(); const m=room(), L=view(); if(!L||!b)return; L.setFloors((at==="floors"&&drag?+R.value:b.o.fl)-BASE,now); L.setGlass(at==="glass"&&drag?R.value/100:b.o.wwr,now);
+    const hr=at==="room"?M.t:b.pk.t, mo=at==="room"?b.floor.m:b.pk.m, s=sunAt(mo,hr), w=az=>sunOn(b.o.lat,mo,hr,az)*b.o.sh*b.o.wwr/115; L.setSun(s,[w(0),w(90),w(180),w(270)],clamp(b.pk.c.sun/b.o.fl/34,.04,1));
     L.girth(clamp(P.duct.De/2,.05,.55)); L.dims.vAir=c.V; L.hot(clamp((c.V-LIMIT())/(LIMIT()*.45),0,.9));
+    L.bore(clamp(P.pipe.D/2*1.07,.05,.32)); L.dims.vWater=P.pipe.V; L.wet(at==="pipe"?clamp((P.pipe.V-WLIM())/(WLIM()*.5),0,1):0);
+    if(at==="room"&&m)L.setRoom(M.n,clamp(Math.max(0,s[1])*1.5,0,1)*clamp(m.h.s.sun/35,.25,1.2),clamp((m.T-m.IT)/7,0,1)); else L.setRoom(b.people,0,0);
   }
   const all=now=>{ shape(now); paint(); };
-  P.refresh=()=>{ if(drag)return; b=LAST.bld&&!LAST.bld.stop?LAST.bld:null; if(b){ air(); range(); } all(); };
+  P.refresh=()=>{ if(drag)return; b=LAST.bld&&!LAST.bld.stop?LAST.bld:null; if(b){ each(); range(); } all(); };
   /* ----- while the finger moves, once for each picture ----- */
-  let due=0; function move(){ if(due)return; due=requestAnimationFrame(()=>{ due=0; if(!drag)return; const v=+R.value; if(at==="floors")b=work({fl:Math.round(v)})||b; else if(at==="glass")b=work({wwr:v/100})||b; else { D.mine=true; if(way==="size")D.d=v*10; else D.q=v/1000; } all(); }); }
+  let due=0; function move(){ if(due)return; due=requestAnimationFrame(()=>{ due=0; if(!drag)return; const v=+R.value; if(at==="floors")b=work({fl:Math.round(v)})||b; else if(at==="glass")b=work({wwr:v/100})||b; else { const t=TOOLS[at]; t.mine.mine=true; t.set(v); } all(); }); }
   function start(){ if(drag)return; drag=true; clearTimeout(fade); halt(); if(b&&from===null)from=TOOLS[at].big(); wrap.classList.add("dragging"); const L=view(); if(L)L.spin=0; if(window.MEPViewer&&MEPViewer.ease)MEPViewer.ease(true); }
   function end(){ if(!drag)return; cancelAnimationFrame(due); due=0; const v=+R.value, t=TOOLS[at], L=view();
-    if(at==="duct"){ D.mine=true; if(way==="size")D.d=SPIRAL.filter(x=>x>=160&&x<=1000).reduce((a,x)=>Math.abs(x-v*10)<Math.abs(a-v*10)?x:a); else D.q=Math.round(v/10)/100; drag=false; range(); }   // ducts are made in set widths
+    if(t.ways){ t.mine.mine=true; t.snap(v); drag=false; each(); range(); }
     else { const i=$(t.id); drag=false; i.value=Math.round(v); i.dispatchEvent(new Event("input",{bubbles:true})); b=LAST.bld&&!LAST.bld.stop?LAST.bld:b; range(); }
     wrap.classList.remove("dragging"); if(L)L.hold=false; if(window.MEPViewer&&MEPViewer.ease)MEPViewer.ease(false); all(); fade=setTimeout(()=>{ from=null; paint(); },2600); }
   R.addEventListener("pointerdown",start); R.addEventListener("input",()=>{ start(); move(); }); R.addEventListener("change",()=>setTimeout(end,0)); R.addEventListener("pointerup",()=>setTimeout(end,0)); R.addEventListener("pointercancel",end);
@@ -2829,14 +2860,14 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   let p3=null; function roof(up){ const L=view(); p3=p3||new THREE.Vector3(); p3.set(0,L.roof()+15+(up?(up-1)*4.2:0),0); L.cam.updateMatrixWorld(); p3.project(L.cam); return {x:(p3.x+1)/2*wrap.clientWidth,y:(1-p3.y)/2*wrap.clientHeight,z:p3.z}; }
   P.frame=()=>{ const on=at==="floors"&&wrap.dataset.play==="1"&&!wrap.classList.contains("touring"); if(G.hidden===on)G.hidden=!on; if(!on)return; const q=roof(); G.style.transform="translate("+q.x.toFixed(1)+"px,"+clamp(q.y,112,wrap.clientHeight*.7).toFixed(1)+"px) translate(-50%,-100%)"; };
   /* ----- choosing what to change ----- */
-  function choose(k,stay){ if(!TOOLS[k])return; halt(); if(drag)end(); const was=at; at=k; from=null; way="size"; wrap.dataset.tool=k; $("plT").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); glide($("plT")); $("plWay").hidden=k!=="duct"; ways(); R.setAttribute("aria-label",TOOLS[k].q); range(); paint(); const L=view(); if(!L){ still(); return; } L.setGlow(k==="glass"); L.setMood(k==="glass"?.5:k==="duct"?.42:0); if(!stay)MEPViewer.go(TOOLS[k].place); else MEPViewer.pads(); shape(); }
-  P.tool=k=>k?choose(k):at; P.at=()=>at;
+  function choose(k,stay){ if(!TOOLS[k])return; halt(); if(drag)end(); const was=at; at=k; from=null; way=TOOLS[k].ways?TOOLS[k].ways[0][0]:""; wrap.dataset.tool=k; $("plT").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); glide($("plT")); $("plWay").hidden=!TOOLS[k].ways; $("plWay").innerHTML=(TOOLS[k].ways||[]).map(x=>'<button type="button" data-w="'+x[0]+'">'+x[1]+"</button>").join(""); ways(); if(b)each(); R.setAttribute("aria-label",TOOLS[k].q); range(); paint(); const L=view(); if(!L){ still(); return; } L.setGlow(k==="glass"); L.setMood(k==="glass"?.5:k==="duct"?.42:0); if(!stay)MEPViewer.go(TOOLS[k].place); else MEPViewer.pads(); shape(); }
+  P.tool=k=>k?choose(k):at; P.at=()=>at; P.where=()=>TOOLS[at].place;
   const ways=()=>{ $("plWay").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===way)); };
   const still=()=>{};
   $("plT").addEventListener("click",e=>{ const x=e.target.closest("button"); if(x)choose(x.dataset.k); });
   $("plWay").addEventListener("click",e=>{ const x=e.target.closest("button"); if(!x)return; way=x.dataset.w; ways(); range(); paint(); });
-  $("plFit").addEventListener("click",()=>{ D.mine=false; air(); range(); all(); });
-  P.tap=h=>{ if(h.k==="duct"){ choose("duct"); return true; } if(h.wall&&at==="floors"){ choose("glass",true); return true; } return false; };
+  $("plFit").addEventListener("click",()=>{ TOOLS[at].mine.mine=false; each(); range(); all(); });
+  P.tap=h=>{ if(h.k==="duct"||h.k==="chw"){ choose(h.k==="duct"?"duct":"pipe"); return true; } if(h.wall&&at==="floors"){ choose("glass",true); return true; } return false; };
   P.home=()=>{ choose(at,true); };
   /* ----- the menu works even where the tower can't be drawn ----- */
   P.sheet=o=>{ const s=$("glSheet"); if(s.hidden===!o)return; s.hidden=!o; document.body.classList.toggle("sheet",o); (o?$("glShut"):$("glMore")).focus({preventScroll:true}); };
@@ -2845,7 +2876,17 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   $("tool-viz3d").addEventListener("click",e=>{ const x=e.target.closest("[data-open]"); if(x){ P.sheet(false); showTool(x.dataset.open); } else if(e.target.closest("[data-film]"))P.sheet(false); });
   /* ----- keep up with everything else ----- */
   const calc=calcBld; calcBld=function(){ calc.apply(this,arguments); P.refresh(); };
-  const tool=showTool; showTool=function(n,h){ if(n==="duct"&&$("tool-viz3d").classList.contains("active")&&b){ $("ductShape").querySelector('[data-v="round"]').click(); [["dQ",Math.round(D.q*10000)/10],["dD",D.d]].forEach(x=>{ $(x[0]).value=x[1]; $(x[0]).dispatchEvent(new Event("input",{bubbles:true})); }); } tool(n,h); if(n==="viz3d"){ P.refresh(); requestAnimationFrame(()=>glide($("plT"))); } };
+  const tool=showTool; showTool=function(n,h){ tool(n,h); if(n==="viz3d"){ P.refresh(); requestAnimationFrame(()=>glide($("plT"))); } };
+  /* ----- one tap on the number: the exact results, the working, and the calculator behind it ----- */
+  const CALC={floors:"bld",glass:"bld",duct:"duct",pipe:"pipe",room:"load"}, NAME={bld:"the building page",duct:"the Duct Sizer",pipe:"Pipe Hydraulics",load:"the Room Load Estimator"};
+  const own=()=>at==="duct"?{dQ:D.q*1000,dD:D.d}:at==="pipe"?{wQ:W.q*1000,wSize:BORES.find(x=>Math.abs(x.d-W.d)<.5).i}:{};
+  const based=()=>{ if(at!=="room")return b; const m=P.room; return Object.assign({},b,{people:M.n,ppS:M.n*b.o.Ps/1000,floor:Object.assign({},b.floor,{t:M.t,s:m.h.s,q:m.q})}); };
+  const esc2=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"), rowsOf=a=>a.map(x=>"<div><dt>"+esc2(x[0])+"</dt><dd>"+esc2(x[1]+(x[2]&&x.length>2&&!/[a-z]{6}/.test(x[2])?" "+x[2]:""))+"</dd></div>").join("");
+  function working(){ if(!b||drag)return; const t=CALC[at], e=liveWork(t,based(),own()), m=P.room, more=at==="room"?["Heat in = sun "+F(m.h.s.sun,1)+" + walls and glass "+F(m.h.s.skin,1)+" + leakage "+F(m.h.s.leakS,1)+" + people "+F(M.n*b.o.Ps/1000,1)+" + lights and equipment "+F(b.kit,1)+" = "+F(m.q,1)+" kW","Cooling at "+F(m.IT,0)+" °C = "+F(m.c,1)+" kW, with supply air at "+F(b.o.Ts,0)+" °C",m.q<=m.c?"Cooling covers the heat, so the room stays at "+F(m.IT,1)+" °C":"T = (heat + UA × room + K × supply) / (UA + K) = "+F(m.T,1)+" °C, where UA = "+F(b.UA,2)+" and K = "+F(m.k,2)+" kW/K"]:[];
+    $("pwH").textContent=TOOLS[at].out(TOOLS[at].get()); $("pwR").innerHTML=rowsOf((at==="room"?[["Heat in the room",F(m.q,1)+" kW"],["Cooling the air brings",F(m.c,1)+" kW"],["The room settles at",F(Math.min(m.T,99),1)+" °C"]]:[]).concat(at==="room"?e.results.map((x,i)=>i?x:[x[0]+", with moisture, leakage and margin"].concat(x.slice(1))):e.results).slice(0,at==="floors"||at==="glass"?8:12)); $("pwW").innerHTML=more.concat(e.work).map(x=>"<li>"+esc2(x)+"</li>").join(""); $("pwO").textContent="Open "+NAME[t]; $("plWork").hidden=false; document.body.classList.add("sheet"); $("pwX").focus({preventScroll:true}); }
+  const shut=()=>{ if($("plWork").hidden)return; $("plWork").hidden=true; document.body.classList.remove("sheet"); $("plHow").focus({preventScroll:true}); };
+  $("plHow").addEventListener("click",working); $("pwX").addEventListener("click",shut); wrap.addEventListener("pointerdown",e=>{ if(!e.target.closest("#play"))shut(); }); addEventListener("keydown",e=>{ if(e.key==="Escape")shut(); });
+  $("pwO").addEventListener("click",()=>{ const t=CALC[at]; if(t!=="bld")liveWork(t,based(),own(),true); shut(); showTool(t); });
   addEventListener("resize",()=>glide($("plT"))); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>glide($("plT")));
   /* ----- once, when the tower is first ready, it shows what the slider does ----- */
   let demo=0; function halt(){ if(demo){ cancelAnimationFrame(demo); demo=0; drag=false; from=null; wrap.classList.remove("dragging"); P.refresh(); } }
