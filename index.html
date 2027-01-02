@@ -466,24 +466,16 @@ body.in-tower{overflow:hidden}
 .glider{position:absolute;left:0;top:0;border-radius:999px;background:var(--g-fill);box-shadow:inset 0 1px 1px rgba(255,255,255,.22);transition:transform .62s var(--spring),width .62s var(--spring);pointer-events:none}
 .cta{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--hot);color:#23130A;font:600 17px/1.15 var(--font);transition:transform .5s var(--spring),background .15s} .cta:hover{background:#FFB27A} .cta:active,.quiet:active,.round:active{transform:scale(.96);transition-duration:.12s}
 .quiet{min-height:50px;padding:0 20px;border:0;border-radius:999px;background:var(--g-fill);color:var(--g-ink);font:600 17px/1.15 var(--font);transition:transform .5s var(--spring),background .15s} .quiet:hover{background:rgba(255,255,255,.26)}
-/* ---------- four places, one bar ---------- */
+/* ---------- the pages behind the tower ---------- */
 .shell{display:block} .rail,.scrim{display:none!important}
-#tabs{position:fixed;z-index:210;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 24px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);border-radius:34px;padding:5px;font-family:var(--font);transition:transform .6s var(--spring),opacity .25s,visibility .25s}
-#tabs button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:0 2px;border:0;border-radius:29px;background:none;color:var(--g-dim);font-size:13px;font-weight:500;line-height:1.1;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s} #tabs button:hover{color:var(--g-ink)}
-#tabs button[aria-current=page]{color:var(--g-ink);font-weight:600} #tabs button[aria-current=page] svg{color:var(--hot)} #tabs svg{transition:transform .5s var(--spring)} #tabs button:active svg{transform:scale(.86);transition-duration:.1s}
-#tabs button:focus-visible,.glass button:focus-visible,.cta:focus-visible,.quiet:focus-visible,.round:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
-body.sheet #tabs,body.touring #tabs,body.in-stop #tabs{transform:translate(-50%,130%);opacity:0;visibility:hidden}
-:root:not([data-theme=dark]) body:not(.over) #tabs{--g-bg:rgba(255,255,255,.62);--g-solid:rgba(255,255,255,.96);--g-ink:#17191D;--g-dim:#4D535B;--g-rim:rgba(255,255,255,.95);--g-hi:rgba(255,255,255,.9);--g-fill:rgba(20,24,30,.085);box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgba(20,24,30,.14),0 10px 30px rgba(20,24,30,.18)} :root:not([data-theme=dark]) body:not(.over) #tabs button[aria-current=page] svg{color:var(--link)}
-main{margin:0 auto;padding-bottom:120px}
+.glass button:focus-visible,.cta:focus-visible,.quiet:focus-visible,.round:focus-visible,.pillb:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+main{margin:0 auto;padding-bottom:48px}
 .topbar{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 .tobar-back{display:none} #menuBtn{display:none!important}
-.backbtn{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-8px;padding:0 10px 0 4px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;color:var(--link)} .backbtn:hover{background:var(--sunk)} body:is([data-tool=home],[data-tool=bld],[data-tool=viz3d]) .backbtn{display:none}
+.backbtn{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-8px;padding:0 10px 0 4px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;color:var(--link)} .backbtn:hover{background:var(--sunk)} body[data-tool=viz3d] .backbtn{display:none}
 .tool.active{animation:rise .5s var(--spring)} @keyframes rise{from{opacity:0;transform:translateY(10px)}} #tool-viz3d.active{animation:none}
-@media (min-width:900px){ #tabs{bottom:18px;width:auto;grid-auto-flow:column;grid-template-columns:repeat(4,auto);padding:4px} #tabs button{flex-direction:row;gap:8px;min-height:48px;padding:0 20px;font-size:15px} }
-@media (max-width:360px){#tabs button{font-size:12px}}
-@media (prefers-reduced-motion:reduce){#tabs,.glider,.cta,.quiet,.tool.active,#tabs svg{transition:none;animation:none}}
-@media print{#tabs{display:none!important}}
-.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important;z-index:230!important}
+@media (prefers-reduced-motion:reduce){.glider,.cta,.quiet,.pillb,.tool.active{transition:none;animation:none}}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))!important;z-index:230!important}
 /* ---------- calculators, as questions ---------- */
 .home-h{display:block} .home-h h2{font-size:clamp(32px,4.2vw,46px)} .home-h p{margin-top:8px;max-width:52ch}
 .qs h3{font-size:17px;font-weight:600;margin:26px 2px 10px} .qs .card{padding:2px 0;margin:0} .tidx tr{transition:background .15s} .tidx .t{width:auto} .tidx .t button{display:block;padding:3px 0 0;font-size:17px;line-height:1.25} .tidx .t span{display:block;color:var(--muted);font-size:14px;padding:2px 0 3px} .tidx .r{font-size:17px} .qs .card+.card{margin-top:0}
@@ -504,13 +496,14 @@ main{margin:0 auto;padding-bottom:120px}
 @media(max-width:900px){.easy{grid-template-columns:minmax(0,1fr)}.easy .card,.easy .viz{padding:18px 16px}}
 
 /* the two front pages keep only the light and dark switch above them */
-body:is([data-tool=home],[data-tool=bld]) .topbar{position:absolute;right:0;left:auto;width:auto;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none} body:is([data-tool=home],[data-tool=bld]) .projbtn{display:none} .page{position:relative}
-body:is([data-tool=home],[data-tool=bld]) .home-h{padding:max(26px,env(safe-area-inset-top)) 52px 14px 0} .home-h h2{text-wrap:balance;max-width:16ch}
+body:is([data-tool=home],[data-tool=bld]) .topbar{position:static;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none} body:is([data-tool=home],[data-tool=bld]) .projbtn{display:none} .page{position:relative}
+body:is([data-tool=home],[data-tool=bld]) .home-h{padding:6px 0 14px} .home-h h2{text-wrap:balance;max-width:16ch}
 .fresh .r,.fresh .s{display:none} .tidx .go{width:30px;padding-right:16px;color:var(--faint);text-align:right} .tidx .go svg{display:inline} .tidx .t{padding-left:18px}
 .flag:not(.bad){background:none;padding:10px 0 0;margin:0;color:var(--muted)} .flag:not(.bad) u{margin-left:8px;color:var(--link)}
 .eng .results:first-of-type{margin-bottom:4px}
-@media(min-width:900px){body:is([data-tool=home],[data-tool=bld]) .home-h{padding:60px 0 22px}.home-h h2{max-width:none} body:is([data-tool=home],[data-tool=bld]) .topbar{top:0}}
+@media(min-width:900px){body:is([data-tool=home],[data-tool=bld]) .home-h{padding:20px 0 22px}.home-h h2{max-width:none}}
 .tgl.on{background:var(--hot)}
+body:is([data-tool=home],[data-tool=bld]) #themeBtn{margin-left:auto}
 /* ---------- look inside: the tower fills the window, and the buttons float on it ---------- */
 #tool-viz3d.active{position:fixed;inset:0;z-index:100;background:#15171B}
 body[data-tool=viz3d]{overflow:hidden}
@@ -520,17 +513,34 @@ body[data-tool=viz3d]{overflow:hidden}
 .glwrap canvas:focus-visible{box-shadow:inset 0 0 0 2px #FF9A4D}
 .glpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .glwrap button{font-family:inherit;cursor:pointer}
-.glwrap:not(.live)>:is(.gltags,.gltop,.glhint,.glwhere,.glstick,.gllift){display:none}
-.glfallback{position:absolute;z-index:2;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:16px;width:min(88%,380px);text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.9);font-size:17px}.glfallback[hidden],.touring .glfallback{display:none}.glfallback p{margin:0}
+.glwrap:not(.live)>:is(.gltags,.glhint,.glwhere,.glstick,.gllift,.glfps),.glwrap:not(.live) #glX{display:none}
+.glfallback{position:absolute;z-index:2;left:50%;top:84px;transform:translateX(-50%);display:grid;justify-items:center;gap:16px;width:min(88%,380px);text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.9);font-size:17px}.glfallback[hidden],.touring .glfallback{display:none}.glfallback p{margin:0}
 .glfallback .cta{text-shadow:none}
-/* the three ways to look */
-.gltop{position:absolute;z-index:5;left:0;right:0;top:max(12px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 12px;pointer-events:none;transition:opacity .3s,transform .6s var(--spring)} .gltop>*{pointer-events:auto}
-.glseg{display:grid;grid-template-columns:repeat(3,1fr);flex:1;max-width:330px;padding:4px;border-radius:999px} .glseg button{position:relative;z-index:1;min-height:44px;padding:0 16px;border:0;background:none;color:var(--g-dim);font-weight:500;font-size:16px;border-radius:999px;transition:color .2s} .glseg button[aria-pressed=true]{color:var(--g-ink);font-weight:600}
+.gltop{position:absolute;z-index:5;left:0;right:0;top:max(12px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 12px 0 18px;pointer-events:none;transition:opacity .3s} .gltop>*{pointer-events:auto}
+.glname{margin-right:auto;font-weight:600;font-size:18px;letter-spacing:-.015em;text-shadow:0 1px 10px rgba(0,0,0,.6);pointer-events:none}
+.pillb{min-height:48px;padding:0 18px;border:0;border-radius:999px;font-weight:600;font-size:16px;transition:transform .5s var(--spring)} .gltop .pillb,.glhome,.tw-top .pillb{position:relative} .pillb:active{transform:scale(.96);transition-duration:.12s} #glX[aria-pressed=true]{--g-bg:#F8F6F2;--g-solid:#F8F6F2;color:#17191D}
+/* what you drag */
+.play{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:16px 18px 14px;border-radius:30px;--g-bg:rgba(34,37,46,.52);animation:up .6s var(--spring);touch-action:manipulation}
+.play p{margin:0} .pl-n{font-size:16px;color:var(--g-dim)} .pl-n strong{font-weight:600;font-size:44px;line-height:1;letter-spacing:-.035em;color:var(--g-ink);font-variant-numeric:tabular-nums;margin-right:3px}
+.pl-s{margin-top:5px!important;font-size:16px;line-height:1.35;min-height:22px;transition:color .2s} .pl-s.warn{color:#FFB27A}
+.pl-h{display:flex;align-items:center;gap:8px;min-height:40px;margin-top:8px} .pl-h output{margin-right:auto;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+#plFit{min-height:36px;padding:0 8px;border:0;background:none;color:#FFB27A;font-weight:600;font-size:15px} .pl-way{display:flex;gap:2px} .pl-way[hidden],#plFit[hidden]{display:none} .pl-way button{min-height:40px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--g-dim);font-weight:500;font-size:15px} .pl-way button[aria-pressed=true]{background:var(--g-fill);color:var(--g-ink);font-weight:600}
+#plR{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:none;touch-action:none;cursor:grab;--p:50%} #plR:active{cursor:grabbing}
+#plR::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(90deg,var(--hot) var(--p),rgba(255,255,255,.22) var(--p))} #plR::-moz-range-track{height:12px;border-radius:12px;background:rgba(255,255,255,.22)} #plR::-moz-range-progress{height:12px;border-radius:12px;background:var(--hot)}
+#plR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .35s var(--spring)} #plR::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:0;background:#fff} #plR:active::-webkit-slider-thumb,.dragging #plR::-webkit-slider-thumb{transform:scale(1.16)}
+#plR:focus-visible{outline:2px solid #fff;outline-offset:0;border-radius:24px}
+.pl-note{font-size:13.5px;color:var(--g-dim);margin:-2px 0 2px!important} .pl-note:empty{display:none}
+.glseg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;margin:6px -4px -2px;border-radius:999px;background:rgba(0,0,0,.20)} .glseg button{position:relative;z-index:1;min-height:46px;padding:0 10px;border:0;background:none;color:var(--g-dim);font-weight:500;font-size:16px;border-radius:999px;transition:color .2s} .glseg button[aria-pressed=true]{color:var(--g-ink);font-weight:600}
+/* the roof, to pull */
+.glgrab{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 15px;border-radius:999px;background:#F8F6F2;color:#17191D;font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;touch-action:none;cursor:ns-resize;box-shadow:0 6px 24px rgba(0,0,0,.35)} .glgrab[hidden]{display:none}
+.glfps{position:absolute;z-index:3;left:18px;top:calc(62px + env(safe-area-inset-top));margin:0;font-size:13px;color:rgba(248,246,242,.72);font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}.glfps[hidden]{display:none}
+.glhome{position:absolute!important;z-index:5;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;display:none}
+.glwrap[data-play="1"] :is(.glgo,.glhome){display:none} .glwrap[data-play="0"] .play{display:none} .glwrap[data-play="0"] .glhome{display:block} .picked .play,.picked .glhome,.touring .play,.touring .glhome,.touring .glgrab,.touring .glfps{display:none!important}
 .round{width:52px;height:52px;border:0;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .5s var(--spring)}
 .glgo{flex-basis:100%;display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px}.glgo::-webkit-scrollbar{display:none}
 .glgo button{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(18,20,25,.58);color:var(--g-ink);font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,color .2s} .glgo button:hover{background:rgba(50,54,62,.72)} .glgo button[aria-pressed=true]{background:#F8F6F2;color:#17191D;font-weight:600}
 .glhint,.glwhere{position:absolute;z-index:3;margin:0;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.9);transition:opacity .5s}
-.glhint{left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:78%;text-align:center;font-size:15px;line-height:1.4}.glhint.gone,.picked .glhint{opacity:0}.glhint span{display:none}.glhint[data-w=turn] .a,.glhint[data-w=move] .k{display:inline}
+.glhint{left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:78%;text-align:center;font-size:15px;line-height:1.4}.glwrap[data-play="1"] .glhint{display:none}.glhint.gone,.picked .glhint{opacity:0}.glhint span{display:none}.glhint[data-w=move] .k{display:inline}
 .glwhere{display:none;left:0;right:0;text-align:center;top:calc(126px + env(safe-area-inset-top));font-size:14px;font-variant-numeric:tabular-nums}.walk .glwhere{display:block}
 .gltags{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .gltag{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:5px 13px;border:0;border-radius:999px;background:rgba(18,20,25,.74);color:#F8F6F2;font-weight:500;font-size:14px;line-height:1.3;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
@@ -549,7 +559,7 @@ body[data-tool=viz3d]{overflow:hidden}
 .gllift button{width:52px;height:52px;border:0;border-radius:50%;font-weight:500;font-size:21px;touch-action:none}
 .picked .glstick,.picked .gllift{opacity:0;pointer-events:none}
 @media (pointer:coarse),(max-width:760px){.walk .glstick{display:block}.glhint[data-w=move]{bottom:calc(224px + env(safe-area-inset-bottom))}.glhint[data-w=move] .k{display:none}.glhint[data-w=move] .t{display:inline}}
-@media (min-width:900px){.glseg{flex:none;width:340px}.gltop{top:18px}.glpick{left:auto;right:22px;bottom:24px;width:380px;margin:0}.walk .gllift{bottom:24px;right:22px}.glstick{left:22px;bottom:24px}.glwhere{top:132px}}
+@media (min-width:900px){.gltop{top:18px;padding:0 22px 0 36px}.play{left:36px;right:auto;bottom:auto;top:50%;translate:0 -50%;width:400px;padding:24px 26px 22px}.pl-n strong{font-size:60px}.pl-n span{display:block;margin-top:6px}.glseg{margin-top:14px}.glfps{left:36px}.glpick{left:auto;right:22px;bottom:24px;width:380px;margin:0}.walk .gllift{bottom:24px;right:22px}.glstick{left:22px;bottom:24px}.glwhere{top:132px}}
 /* ---------- the tour ---------- */
 .touring .gltop,.touring .glstick,.touring .gllift,.touring .glhint,.touring .glwhere,.touring .glpick{opacity:0;visibility:hidden;pointer-events:none}
 .tour{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:14px 18px 16px 20px;border-radius:32px;animation:up .6s var(--spring)}.tour[hidden]{display:none}
@@ -563,6 +573,9 @@ body[data-tool=viz3d]{overflow:hidden}
 @media (max-height:520px) and (min-width:600px){.tour{left:auto;right:12px;top:auto;transform:none;width:360px;bottom:12px;padding:10px 16px 12px}.tour h3{font-size:19px}.tour p{font-size:15px}.tr-acts{margin-top:10px}.tr-acts button{min-height:44px}}
 /* ---------- the rest of the controls, for engineers ---------- */
 .glsheet{position:absolute;z-index:20;left:0;right:0;bottom:0;max-height:82%;overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -12px 50px rgba(0,0,0,.5);animation:up .5s var(--spring)}.glsheet[hidden]{display:none}
+.glsheet h4{margin:18px 2px 8px;font-size:15px;font-weight:600;color:var(--muted)} .glin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .glin button{min-height:52px;border:0;border-radius:16px;background:var(--sunk);font-weight:600;font-size:15.5px}
+.glrows button{display:block;width:100%;padding:13px 2px;border:0;border-top:1px solid var(--line-2);background:none;text-align:left} .glrows button:first-child{border-top:0} .glrows b{display:block;font-weight:600;font-size:17px} .glrows span{color:var(--muted);font-size:14.5px}
+.glviews{margin-top:12px;border-top:1px solid var(--line-2)} .glviews>summary{padding:16px 2px;font-weight:600;font-size:16px;cursor:pointer}
 .sh-h{position:sticky;top:-14px;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:-14px -16px 0;padding:14px 16px 10px;background:var(--bg)}.sh-h h3{font-size:21px;font-weight:600}.sh-h .btn{border-radius:999px}
 .glcaption{margin:0 0 2px}.glnums{margin:2px 0 14px;color:var(--muted);font-size:14px}
 #bimLevel{margin-top:10px}#bimLevel[hidden]{display:none}
@@ -585,18 +598,12 @@ body[data-tool=viz3d]{overflow:hidden}
   </div>
   <div class="tw-shade"></div>
   <div id="twTags"></div>
-  <header class="tw-top"><b>MEP Suits</b></header>
+  <header class="tw-top"><b>MEP Suits</b><button type="button" class="pillb glass" data-look>Back to the live tower</button></header>
   <nav class="tw-nav glass" id="twNav" aria-label="Stops in the tower"></nav>
-  <div class="tw-panel tw-hello" data-s="out"><h2>See how a building stays cool</h2><p>Look through the walls of this 44 floor tower, then size your own.</p><div class="tw-two"><button type="button" class="cta" data-tour>Start the tour</button></div></div>
+  <div class="tw-panel tw-hello" data-s="out"><h2>See how a building stays cool</h2><p>A flight past the machines that keep this tower cool.</p><div class="tw-two"><button type="button" class="cta" data-tour>Start the tour</button></div></div>
   <div id="twPanels"></div>
   <p class="tw-wait" id="twWait" role="status"></p>
 </section>
-<nav id="tabs" class="glass" aria-label="Main"><i class="glider"></i>
-  <button type="button" data-t="tower"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 20V4.5Q11 1 15 4.5V20M4 20h14M10 8h2M10 12h2M10 16h2"/></svg>Tower</button>
-  <button type="button" data-t="viz3d"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 11q9-12 18 0-9 12-18 0Z"/><circle cx="11" cy="11" r="2.8"/></svg>Look inside</button>
-  <button type="button" data-t="bld"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 20V9l8-6 8 6v11ZM8.5 20v-6h5v6"/></svg>My building</button>
-  <button type="button" data-t="home"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2.5" width="14" height="17" rx="3"/><path d="M8 7h6M8 11.5h.01M11 11.5h.01M14 11.5h.01M8 15.5h.01M11 15.5h.01M14 15.5h.01"/></svg>Calculators</button>
-</nav>
 
 <div class="shell">
 <aside class="rail" id="rail">
@@ -1242,12 +1249,24 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
     <img class="glpic" id="glPic" alt="" hidden/>
     <div class="glfallback" id="glFallback"><p id="glLoad">Loading the tower</p></div>
     <div class="gltags" id="glTags"></div>
-    <div class="gltop">
-      <div class="glseg glass" id="glMode" role="group" aria-label="How to look at the tower"><i class="glider"></i><button type="button" data-m="out" aria-pressed="true">Outside</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button><button type="button" data-m="in" aria-pressed="false">Inside</button></div>
-      <button type="button" class="round glass" id="glMore" aria-label="More ways to look, for engineers"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h9m5 0h2M2 14h2m5 0h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.5" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="14" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="gltop"><b class="glname">MEP Suits</b>
+      <button type="button" class="pillb glass" id="glX" aria-pressed="false">X-ray</button>
+      <button type="button" class="pillb glass" data-tour>Tour</button>
+      <button type="button" class="round glass" id="glMore" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
       <div class="glgo" id="glGo" role="group" aria-label="Go to"></div>
     </div>
-    <p class="glhint" id="glHint" data-w="turn"><span class="a">Drag to turn. Pinch or scroll to come closer.</span><span class="t">Push the stick to walk. Drag to look around.</span><span class="k">Drag to look. W A S D moves you, E and Q go up and down.</span></p>
+    <p class="glfps" id="glFps" hidden></p>
+    <div class="glgrab" id="glGrab" aria-hidden="true" hidden><svg width="14" height="24" viewBox="0 0 14 24"><path d="M2.5 8L7 3.2 11.5 8M2.5 16L7 20.8 11.5 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="glGrabN"></span></div>
+    <div class="play glass" id="play" aria-label="Change the building">
+      <p class="pl-n"><strong id="plV"></strong> <span id="plU"></span></p>
+      <p class="pl-s" id="plS"></p>
+      <div class="pl-h"><output id="plO" for="plR"></output><button type="button" id="plFit" hidden>Best fit</button><div class="pl-way" id="plWay" role="group" aria-label="What to change about the duct" hidden><button type="button" data-w="size" aria-pressed="true">Width</button><button type="button" data-w="air" aria-pressed="false">Airflow</button></div></div>
+      <input type="range" id="plR" aria-label="Floors"/>
+      <p class="pl-note" id="plN"></p>
+      <div class="glseg" id="plT" role="group" aria-label="What to change"><i class="glider"></i><button type="button" data-k="floors" aria-pressed="true">Floors</button><button type="button" data-k="glass" aria-pressed="false">Glass</button><button type="button" data-k="duct" aria-pressed="false">Duct</button></div>
+    </div>
+    <button type="button" class="glhome pillb glass" id="glHome">Back to the tower</button>
+    <p class="glhint" id="glHint" data-w="turn"><span class="t">Push the stick to walk. Drag to look around.</span><span class="k">Drag to look. W A S D moves you, E and Q go up and down.</span></p>
     <p class="glwhere" id="glWhere"></p>
     <div class="glpick glass" id="glPick" hidden></div>
     <div class="glstick" id="glStick" aria-hidden="true"><i></i></div>
@@ -1259,18 +1278,23 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
     </div>
   </div>
   <div class="glsheet" id="glSheet" role="dialog" aria-labelledby="glSheetH" hidden>
-    <div class="sh-h"><h3 id="glSheetH">More ways to look</h3><button type="button" class="btn sec" id="glShut">Done</button></div>
-    <p class="glcaption" id="glCaption" role="status">Plans, sections, drawing styles and a switch for each system.</p>
+    <div class="sh-h"><h3 id="glSheetH">Menu</h3><button type="button" class="btn sec" id="glShut">Done</button></div>
+    <h4>Step inside</h4>
+    <div class="glin" id="glFrom"><button type="button" data-p="l30">Office</button><button type="button" data-p="plant">Fresh air</button><button type="button" data-p="riser">Pipes</button><button type="button" data-p="base">Basement</button><button type="button" data-p="roof">Roof</button><button type="button" data-p="free">Walk freely</button></div>
+    <h4>For engineers</h4>
+    <div class="glrows"><button type="button" data-open="bld"><b>Building inputs and report</b><span>Every input with its source, all sizes, checks and a PDF</span></button><button type="button" data-open="home"><b>All calculators</b><span>Ducts, pipes, fans, pumps, air and water</span></button><button type="button" data-film><b>Watch the film</b><span>A flight to the roof, a duct and the plant floors</span></button></div>
+    <details class="glviews"><summary>Plans, sections and drawing styles</summary>
+    <p class="glcaption" id="glCaption" role="status">A switch for each system, too.</p>
     <p class="glnums" id="glNums"></p>
   <div class="ctl">
-      <div class="card"><h3>Look from</h3><div class="seg" id="glFrom"><button type="button" data-p="street">Street</button><button type="button" data-p="garden">Garden</button><button type="button" data-p="sky">Above</button></div></div>
       <div class="card"><h3>View</h3><div class="seg" id="bimView"><button data-v="3d" class="on">3D</button><button data-v="plan">Plan</button><button data-v="section">Section</button><button data-v="elevation">Elevation</button></div>
         <div class="field" id="bimLevel" hidden><label for="bimFloor">Floor</label><select id="bimFloor"></select></div>
         <div class="bimsec">Style</div><div class="seg" id="bimStyle"><button data-v="shaded">Shaded</button><button data-v="realistic" class="on">Realistic</button><button data-v="hiddenline">Hidden line</button><button data-v="wireframe">Wireframe</button></div><div class="bimsec">Detail</div><div class="seg" id="bimDetail"><button data-v="coarse">Coarse</button><button data-v="medium" class="on">Medium</button><button data-v="fine">Fine</button></div></div>
       <div class="card"><h3>Show</h3><div class="tglrow"><div>Air system</div><button class="tgl on" id="tglSysAir" aria-label="Air system">On</button></div><div class="tglrow"><div>Moving air</div><button class="tgl on" id="tglAir" aria-label="Moving air">On</button></div><div class="tglrow"><div>Water system</div><button class="tgl on" id="tglSysWater" aria-label="Water system">On</button></div><div class="tglrow"><div>Moving water</div><button class="tgl on" id="tglWater" aria-label="Moving water">On</button></div><div class="tglrow"><div>Hangers</div><button class="tgl on" id="tglSupports" aria-label="Hangers">On</button></div><div class="tglrow"><div>Pipe insulation</div><button class="tgl" id="tglInsulP" aria-label="Pipe insulation">Off</button></div><div class="tglrow"><div>Duct insulation</div><button class="tgl" id="tglInsulD" aria-label="Duct insulation">Off</button></div></div>
       <div class="card"><h3>Selected part</h3><div class="bimprops" id="bimProps">Tap a part in the view, or one of its labels.</div></div>
     </div>
-  <p class="foot">The tower is a picture of how the parts sit together, not a design. The ducts on every office floor follow your Duct Sizer section, and the floor pipes follow your Pipe Hydraulics bore. Main risers, plant and heat exchangers are drawn at a fixed size. The moving dots go at the speed your calculators give. Take numbers from the calculators, never from the picture.</p>
+  <p class="foot">The tower is a picture of how the parts sit together, not a design. Its height and its share of glass follow the building, the ducts are drawn to scale, and the floor pipes follow your Pipe Hydraulics bore. Main risers, plant and heat exchangers are drawn at a fixed size. The moving dots go at the speed your calculators give. Take numbers from the calculators, never from the picture.</p>
+    </details>
   </div>
 </section>
 
@@ -2206,7 +2230,7 @@ const PICS_READY=["plant-p", "roof-p"];
   "use strict";
   const sec=$("tool-viz3d"); let asked=false, warm=false;
   const load=src=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
-  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=4";
+  const LIB="vendor/three.min.js?v=20261020b", LIVE="tower/live.js?v=5";
   const go=()=>{ if(asked||!sec.classList.contains("active"))return; asked=true;
     load(LIB).then(()=>load(LIVE)).then(()=>{ if(window.__look){ MEPViewer.mode(window.__look); window.__look=""; } MEPViewer.start(); })
       .catch(()=>{ $("glLoad").textContent="The 3D tower did not load. Check your connection and reload. Every calculator still works."; }); };
@@ -2241,7 +2265,7 @@ const PICS_READY=["plant-p", "roof-p"];
     if(!fromHistory&&location.hash.slice(1)!==name)try{ history.pushState(null,"","#"+name); }catch(e){}
     marks();
   };
-  addEventListener("popstate",()=>{ const n=location.hash.slice(1); showTool(known(n)?n:"home",true); });
+  addEventListener("popstate",()=>{ const n=location.hash.slice(1); showTool(known(n)?n:"viz3d",true); });
   // charts are drawn to the width on screen, which a page only has once it shows
   const redraw=n=>{ const f={bld:calcBld,psych:calcPsych,fan:calcFan,vent:calcVent,void:()=>calcVoid(true)}[n]; if(f)f(); };
   let sizeT=0, lastW=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lastW)return; lastW=innerWidth; clearTimeout(sizeT); sizeT=setTimeout(()=>redraw(document.querySelector(".navbtn.active").dataset.tool),150); });
@@ -2462,9 +2486,10 @@ const PICS_READY=["plant-p", "roof-p"];
   $("homeCards").innerHTML=ASK.map(g=>'<div><h3>'+g[0]+'</h3><div class="card"><table class="tidx"><tbody>'+g[1].map(q=>'<tr data-row="'+q[0]+'"><td class="t"><button type="button">'+q[1]+'</button><span>'+(q[2]||esc(RECORDS[q[0]]))+'</span></td><td class="r"></td><td class="s"></td><td class="go"><svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>').join("")+"</tbody></table></div></div>").join("");
   $("homeCards").addEventListener("click",e=>{ const r=e.target.closest("[data-row]"); if(r)showTool(r.dataset.row); });
   const MARK={ok:["✓","Checks pass"],warn:["!","Something to check"],bad:["×","A problem to resolve"]};
+  const mine=t=>{ const v=toolState(t); return Object.keys(v.v).some(id=>String(v.v[id])!==String(FRESH.v[id]))||t==="run"&&JSON.stringify(v.run)!==JSON.stringify(FRESH.run)||["ductShape","pMode"].some(k=>v.seg&&v.seg[k]!==undefined&&v.seg[k]!==FRESH.seg[k]); };   // an example nobody has touched shows no result and no warning
   function refresh(){
     Object.keys(HEROES).forEach(t=>{ const v=txt($(HEROES[t])); $("nv-"+t).textContent=v.replace(/^(\d × .*) mm$/,"$1");
-      const r=document.querySelector('[data-row="'+t+'"]'), k=worst(checksOf(t)); r.dataset.sys=sysOf(t); r.querySelector(".r").textContent=v; r.querySelector(".s").innerHTML=k?'<span class="mark '+k+'" role="img" aria-label="'+MARK[k][1]+'">'+MARK[k][0]+'</span>':""; });
+      const r=document.querySelector('[data-row="'+t+'"]'), me=mine(t), k=me&&worst(checksOf(t)); r.dataset.sys=sysOf(t); r.querySelector(".r").textContent=me?v:""; r.querySelector(".s").innerHTML=k?'<span class="mark '+k+'" role="img" aria-label="'+MARK[k][1]+'">'+MARK[k][0]+'</span>':""; });
     const set=(id,v)=>{ const e=$(id); if(e)e.textContent=v; }, d=LAST.duct, sec=d.rect?F(d.a*1000,0)+" × "+F(d.b*1000,0):"Ø "+F(d.De*1000,0);
     set("sk-duct",sec+" mm, "+F(d.V,1)+" m/s"); const z=LAST.void.x; set("sk-void",z?sectionName(z)+" mm":"no section"); set("sk-fan",txt($("fPow2"))); set("sk-vent",txt($("vVoz"))); set("sk-load",txt($("lTot")));
     set("sk-psych",F(LAST.psych.s.T,0)+" °C, "+F(LAST.psych.s.rh*100,0)+" %"); const p=LAST.pipe; set("sk-pipe",(p.custom?"ID "+F(p.D*1000,0):PIPES[$("wSize").selectedIndex][0].split(" ")[0])+", "+F(p.V,2)+" m/s"); set("sk-pump",txt($("wHead"))); set("sk-cop",txt($("cCOP"))); set("sk-flow",txt($("cFlow"))); set("sk-coil",txt($("cCoilT")));
@@ -2479,7 +2504,7 @@ const PICS_READY=["plant-p", "roof-p"];
   /* ----- start ----- */
   calcRun(); drawRun(); store=read();
   if(store.current&&store.projects[store.current])load(store.projects[store.current]); else { drawRecord(); drawProjects(); status(); refresh(); }
-  const first=location.hash.slice(1); if(known(first))showTool(first,true);
+  const first=location.hash.slice(1); if(known(first))showTool(first,true); else if(first!=="tower"&&first!=="tour")showTool("viz3d",true);
 })();
 /* Keys 1 to 9 and 0 jump between tools, arrows cycle. Ignored while typing or on a control. */
 (function(){
@@ -2655,14 +2680,14 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   T.addEventListener("keydown",e=>{ if(/INPUT/.test(e.target.tagName))return; if(e.key==="ArrowDown"||e.key==="PageDown")step(1); else if(e.key==="ArrowUp"||e.key==="PageUp")step(-1); else if(e.key==="Escape")fly("out"); });
   let y0=null; T.addEventListener("pointerdown",e=>{ y0=e.target.closest(".tw-stop,.tw-top,.tw-nav,button")?null:e.clientY; }); T.addEventListener("pointerup",e=>{ if(y0!==null&&Math.abs(e.clientY-y0)>50)step(e.clientY<y0?1:-1); y0=null; });
   /* ----- in and out of the calculators ----- */
-  const rest=()=>[...document.body.children].filter(x=>x!==T&&x.id!=="tabs"&&!/SCRIPT|STYLE/.test(x.tagName));
+  const rest=()=>[...document.body.children].filter(x=>x!==T&&!/SCRIPT|STYLE/.test(x.tagName));
   function open(){ T.hidden=false; document.body.classList.add("in-tower","over"); document.body.dataset.tool="tower"; document.body.classList.toggle("in-stop",at!=="out"); rest().forEach(x=>x.inert=true); if(window.tabsAt)tabsAt("tower"); setSide(); numbers(); mark(); }
   function close(){ if(T.hidden)return; T.hidden=true; document.body.classList.remove("in-tower","in-stop"); rest().forEach(x=>x.inert=false); }
   const tool=showTool; showTool=function(n,h){ close(); tool(n,h); };
   window.twNumbers=numbers;
   const enterTower=window.enterTower=()=>{ if(!T.hidden){ if(at!=="out")fly("out"); return; } try{ history.pushState(null,"","#tower"); }catch(e){} open(); };
   document.querySelectorAll("[data-tower]").forEach(b=>b.addEventListener("click",enterTower));
-  const here=()=>/^#?(tower)?$/.test(location.hash);
+  const here=()=>location.hash==="#tower";
   addEventListener("popstate",()=>{ if(here())open(); });
   addEventListener("resize",()=>{ if(!T.hidden)setSide(); });
   if(here())open();
@@ -2672,28 +2697,13 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
 /* ---------- one bar, one tour, and my building in plain words ---------- */
 (function(){
   "use strict";
-  const all=q=>[...document.querySelectorAll(q)], tabs=$("tabs"), calm=matchMedia("(prefers-reduced-motion: reduce)"), body=document.body;
+  const all=q=>[...document.querySelectorAll(q)], calm=matchMedia("(prefers-reduced-motion: reduce)"), body=document.body;
   /* ----- the highlight glides to whatever is chosen ----- */
   window.glide=box=>{ const i=box.querySelector(".glider"), on=box.querySelector("[aria-current=page],[aria-pressed=true]"); if(!i)return; if(!on||!on.offsetWidth){ i.style.opacity=0; return; } const first=!i.style.width; if(first)i.style.transition="none"; i.style.opacity=1; i.style.width=on.offsetWidth+"px"; i.style.height=on.offsetHeight+"px"; i.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)"; if(first){ void i.offsetWidth; i.style.transition=""; } };
-  const TAB={tower:"tower",viz3d:"viz3d",usecases:"home",bld:"bld"};
-  window.tabsAt=n=>{ body.dataset.tool=n; body.classList.toggle("over",n==="tower"||n==="viz3d"); const t=TAB[n]||"home"; tabs.querySelectorAll("button").forEach(b=>b.dataset.t===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); glide(tabs); };
+  window.tabsAt=n=>{ body.dataset.tool=n; body.classList.toggle("over",n==="tower"||n==="viz3d"); const up=n==="home"||n==="bld"; $("calcBack").lastChild.textContent=up?"The tower":"Calculators"; };
   const tool=showTool; showTool=function(n,h){ tool(n,h); tabsAt(n); };
-  tabs.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return; const t=b.dataset.t; if(t==="tower")enterTower(); else if(body.dataset.tool!==t)showTool(t); else scrollTo({top:0,behavior:calm.matches?"auto":"smooth"}); });
   setTimeout(()=>window.twNumbers&&twNumbers(),0);
-  addEventListener("resize",()=>{ glide(tabs); glide($("glMode")); lens(); }); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>glide(tabs));
-  $("calcBack").addEventListener("click",()=>showTool("home"));
-  /* ----- the edge of the bar bends what is behind it, on computers whose browser can do it ----- */
-  let bent="";
-  function lens(){
-    if(!/Chrome\//.test(navigator.userAgent)||!matchMedia("(pointer: fine) and (min-width: 900px)").matches||!self.CSS||!CSS.supports("backdrop-filter","url(#a)"))return;
-    const w=tabs.offsetWidth,h=tabs.offsetHeight; if(!w||bent===w+"x"+h)return; bent=w+"x"+h; const r=h/2, k=13;
-    const map="<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"'><defs><linearGradient id='x'><stop stop-color='#f00'/><stop offset='1' stop-color='#000'/></linearGradient><linearGradient id='y' x2='0' y2='1'><stop stop-color='#0f0'/><stop offset='1' stop-color='#000'/></linearGradient><filter id='b'><feGaussianBlur stdDeviation='"+k*.55+"'/></filter></defs><rect width='100%' height='100%' fill='#000'/><rect width='100%' height='100%' rx='"+r+"' fill='url(#x)'/><rect width='100%' height='100%' rx='"+r+"' fill='url(#y)' style='mix-blend-mode:screen'/><rect x='"+k+"' y='"+k+"' width='"+(w-2*k)+"' height='"+(h-2*k)+"' rx='"+(r-k)+"' fill='#808000' filter='url(#b)'/></svg>";
-    let s=$("lensDefs"); if(!s){ s=document.createElement("div"); s.id="lensDefs"; s.setAttribute("aria-hidden","true"); s.style.cssText="position:absolute;width:0;height:0;overflow:hidden"; body.appendChild(s); }
-    s.innerHTML='<svg width="0" height="0"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,'+encodeURIComponent(map)+'" x="0" y="0" width="'+w+'" height="'+h+'" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
-    tabs.style.backdropFilter="blur(5px) url(#lens) blur(3px) saturate(1.7)";
-  }
-  setTimeout(lens,300);
-
+  $("calcBack").addEventListener("click",()=>showTool(body.dataset.tool==="home"||body.dataset.tool==="bld"?"viz3d":"home"));
   /* ----- my building, said the way you would say it ----- */
   const PK=2.64;   // kW of cooling from a 9,000 BTU/h room unit, sold in Indonesia as 1 PK
   const about=x=>F(x>=1000?Math.round(x/100)*100:x>=100?Math.round(x/10)*10:Math.round(x),0), plural=(n,a,b)=>F(n,0)+" "+(n===1?a:b);
@@ -2731,7 +2741,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     {id:"plant",at:"plant",pic:"plant",h:"Fresh air comes in halfway up",p:"People need clean air too. These machines filter and cool outdoor air, then send it to the floors above and below.",n:b=>num(F(b.people,0)+" people","to breathe for")},
     {id:"l30",at:"l30",pic:"duct",h:"Cool air reaches the desks",p:"The round metal pipe is a duct. It spreads cool air above the office, slowly enough that nobody hears it.",n:b=>b.duct?num(F(b.duct/10,0)+" cm wide","so the air stays quiet"):""},
     {id:"roof",at:"roof",pic:"roof",h:"The heat leaves at the roof",p:"All the warmth from people, computers and the sun ends up here. Fans blow it into the sky.",n:b=>num(F(b.r.rej,0)+" kW","of heat on the hottest afternoon")},
-    {id:"end",at:"tower",pic:"out",h:"Now try your own building",p:"Choose a city and a size. Every number you just saw changes to match.",n:()=>"",next:"Size my building",back:"Look around"}];
+    {id:"end",at:"tower",pic:"out",h:"Now change it yourself",p:"Drag to add floors, open up the glass or squeeze a duct. The tower and the number follow your finger.",n:()=>"",next:"Try it"}];
   const wrap=$("glWrap"), T=$("tour"), LONG=9500; let at=-1, held=false, from="", t0=0, acc=0, raf=0, one=false;
   $("tourDots").innerHTML=STEPS.slice(0,-1).map(()=>"<i></i>").join("");
   const look=()=>window.MEPViewer, shown=()=>look()&&look().view;
@@ -2751,18 +2761,92 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
     const i=Math.max(0,STEPS.findIndex(s=>s.id===({duct:"l30"}[id]||id))); from=body.dataset.tool||"tower"; if(from==="viz3d")from=""; if(from!=="")showTool("viz3d");
     T.hidden=false; wrap.classList.add("touring"); body.classList.add("touring"); hold(!!stay||!!id||calm.matches); show(i); if(!raf)raf=requestAnimationFrame(run); $("tourNext").focus({preventScroll:true});
   };
-  function stop(go){ if(at<0)return; at=-1; T.hidden=true; $("glPic").hidden=true; wrap.classList.remove("touring"); body.classList.remove("touring"); if(look()&&shown())look().mode("out"); if(go==="tower")enterTower(); else if(go)showTool(go); }
-  $("tourNext").addEventListener("click",()=>{ if(at===STEPS.length-1)stop("bld"); else show(at+1); });
-  $("tourBack").addEventListener("click",()=>{ if(at===STEPS.length-1)stop(); else show(at-1); });
+  function stop(go){ if(at<0)return; at=-1; T.hidden=true; $("glPic").hidden=true; wrap.classList.remove("touring"); body.classList.remove("touring"); if(look()&&shown())look().home(); if(go==="tower")enterTower(); else if(go)showTool(go); }
+  $("tourNext").addEventListener("click",()=>{ if(at===STEPS.length-1)stop(); else show(at+1); });
+  $("tourBack").addEventListener("click",()=>{ show(at-1); });
   $("tourHold").addEventListener("click",()=>hold(!held)); $("tourX").addEventListener("click",()=>stop(from||"")); T.addEventListener("pointerdown",e=>{ if(!e.target.closest("button"))hold(true); });
   wrap.addEventListener("pointerdown",e=>{ if(at>=0&&e.target.tagName==="CANVAS")hold(true); });
   addEventListener("keydown",e=>{ if(at<0)return; if(e.key==="Escape")stop(from||""); else if(e.key==="ArrowRight"&&at<STEPS.length-1)show(at+1); else if(e.key==="ArrowLeft"&&at>0)show(at-1); else return; e.preventDefault(); e.stopPropagation(); },true);
   new MutationObserver(()=>{ if(at>=0&&!$("tool-viz3d").classList.contains("active"))stop(); }).observe($("tool-viz3d"),{attributes:true,attributeFilter:["class"]});
-  document.addEventListener("click",e=>{ if(e.target.closest("[data-tour]"))startTour(); else if(e.target.closest("[data-look]"))showTool("viz3d"); });
+  document.addEventListener("click",e=>{ if(e.target.closest("[data-tour]"))startTour(); else if(e.target.closest("[data-look]"))showTool("viz3d"); else if(e.target.closest("[data-film]"))enterTower(); });
   tabsAt(!$("tower").hidden?"tower":(document.querySelector(".tool.active")||{id:"tool-home"}).id.slice(5));
   if(location.hash==="#tour")startTour();
   // the live tower is fetched quietly while the first page is read, so looking inside starts at once
-  const net=navigator.connection; if(self.fetch&&!(net&&(net.saveData||/2g|3g/.test(net.effectiveType||""))))setTimeout(()=>{ if(window.MEPLoad)MEPLoad(true); },3500);
+  const net=navigator.connection; if(self.fetch&&!(net&&(net.saveData||/2g|3g/.test(net.effectiveType||""))))setTimeout(()=>{ if(window.MEPLoad)MEPLoad(true); },1500);
+})();
+</script>
+<script>
+/* ---------- the tower is the calculator: one thing to drag, one number, and the building follows ---------- */
+(function(){
+  "use strict";
+  const wrap=$("glWrap"), R=$("plR"), V=$("plV"), U=$("plU"), S=$("plS"), O=$("plO"), N=$("plN"), G=$("glGrab"), PK=2.64, BASE=36, calm=matchMedia("(prefers-reduced-motion: reduce)");
+  const view=()=>window.MEPViewer&&MEPViewer.view, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), about=x=>F(x>=1000?Math.round(x/100)*100:x>=100?Math.round(x/10)*10:Math.round(x),0);
+  let b=null, at="floors", way="size", from=null, drag=false, fade=0, lastQ=0; const D={q:0,d:0,mine:false};   // D: one main duct, airflow in m³/s and width in mm
+  const P=window.Play={duct:null,get drag(){ return drag; }};
+  /* ----- the same calculation as the building page, with the value under the finger ----- */
+  const work=o=>{ const i=Object.assign(bldInput(),o||{}); return bldStop(i)?null:building(i); };
+  const need=()=>b&&b.main?{q:b.airFloor/b.o.Mn,d:b.main.d}:{q:1.2,d:500};
+  function air(){ const n=need(); if(!D.mine){ D.q=n.q; D.d=n.d; } const T=b?b.o.Ts:14, c=ductCalc(D.q,D.d/1000,.09e-3,T,1,0); P.duct={Q:D.q,De:D.d/1000,V:c.V,rate:c.rate,rect:false}; return c; }
+  const sunAt=()=>{ // where the sun stands at the building's hottest hour, in the axes of the drawing: x east, y up, z south
+    const o=b.o,m=b.pk.m,t=b.pk.t,k=Math.PI/180,n=[21,52,80,111,141,172,202,233,264,294,325,355][m],d=23.45*Math.sin(360*(284+n)/365*k)*k,L=o.lat*k,H=15*(t-12)*k;
+    return [-Math.cos(d)*Math.sin(H),Math.cos(L)*Math.cos(d)*Math.cos(H)+Math.sin(L)*Math.sin(d),-(Math.cos(L)*Math.sin(d)-Math.sin(L)*Math.cos(d)*Math.cos(H))]; };
+  const LIMIT=()=>b?b.o.Dv:7.5;
+  const noise=v=>v>10?"Too fast. It will howl.":v>LIMIT()?"Too fast. People will hear it.":v<2.5?"Very slow. This duct is bigger than it needs to be.":"Quiet enough for an office.";
+  const TOOLS={
+    floors:{place:"tower",q:"Floors",min:20,max:54,step:.1,get:()=>b?b.o.fl:BASE,out:v=>F(Math.round(v),0)+" floors",id:"bFl",big:()=>b.plant,unit:"kW of cooling",
+      say:()=>"As much as "+about(b.plant/PK)+" home air conditioners.",note:()=>""},
+    glass:{place:"tower",q:"Glass",min:10,max:90,step:.5,get:()=>b?b.o.wwr*100:50,out:v=>F(Math.round(v),0)+" % of the walls",id:"bWWR",big:()=>b.plant,unit:"kW of cooling",
+      say:()=>"The sun adds "+F(b.pk.c.sun,0)+" kW of that through the glass.",note:()=>"Glow and sparks are drawn stronger than real."},
+    duct:{place:"cut",q:"Duct",big:()=>P.duct.V,unit:"m/s, speed of the air",say:()=>noise(P.duct.V),note:()=>"Drawn to scale. The dots move at the real speed.",
+      get:()=>way==="size"?D.d/10:D.q*1000,out:v=>way==="size"?F(Math.round(v),0)+" cm wide":F(Math.round(v/10)*10,0)+" litres a second"}};
+  const show=(x,t)=>at==="duct"?F(x,1):F(x,0);
+  function range(){ const t=TOOLS[at], n=need(); if(at==="duct"){ R.min=way==="size"?16:Math.round(n.q*250); R.max=way==="size"?100:Math.round(n.q*2200); R.step=way==="size"?.2:5; } else { R.min=t.min; R.max=t.max; R.step=t.step; } R.value=clamp(t.get(),+R.min,+R.max); }
+  function fill(){ R.style.setProperty("--p",((R.value-R.min)/(R.max-R.min)*100).toFixed(2)+"%"); }
+  function paint(){ // words and number
+    const t=TOOLS[at]; if(!b){ V.textContent="?"; U.textContent=""; S.textContent=LAST.bld&&LAST.bld.stop||""; return; }
+    const x=t.big(); V.textContent=show(x); U.textContent=t.unit; const v=drag?+R.value:t.get(); O.textContent=t.out(v); fill(); R.setAttribute("aria-valuetext",t.out(v)+", "+show(x)+" "+t.unit);
+    let s=t.say(); if(from!==null&&at!=="duct"){ const d=x-from; if(Math.abs(d)>=.5)s=F(Math.abs(d),0)+" kW "+(d>0?"more":"less")+" than before."; } S.textContent=s; S.classList.toggle("warn",at==="duct"&&P.duct.V>LIMIT());
+    N.textContent=t.note(); $("plFit").hidden=at!=="duct"||!D.mine||drag; const grab=Math.round(v)+" floors"; if(at==="floors"&&G._t!==grab){ G._t=grab; $("glGrabN").textContent=grab; }
+  }
+  function shape(now){ // the picture
+    const c=air(), L=view(); if(!L||!b)return; L.setFloors((at==="floors"&&drag?+R.value:b.o.fl)-BASE,now); L.setGlass(at==="glass"&&drag?R.value/100:b.o.wwr,now);
+    const s=sunAt(), w=az=>sunOn(b.o.lat,b.pk.m,b.pk.t,az)*b.o.sh*b.o.wwr/115; L.setSun(s,[w(0),w(90),w(180),w(270)],clamp(b.pk.c.sun/b.o.fl/34,.04,1));
+    L.girth(clamp(P.duct.De/2,.05,.55)); L.dims.vAir=c.V; L.hot(clamp((c.V-LIMIT())/(LIMIT()*.45),0,.9));
+  }
+  const all=now=>{ shape(now); paint(); };
+  P.refresh=()=>{ if(drag)return; b=LAST.bld&&!LAST.bld.stop?LAST.bld:null; if(b){ air(); range(); } all(); };
+  /* ----- while the finger moves, once for each picture ----- */
+  let due=0; function move(){ if(due)return; due=requestAnimationFrame(()=>{ due=0; if(!drag)return; const v=+R.value; if(at==="floors")b=work({fl:Math.round(v)})||b; else if(at==="glass")b=work({wwr:v/100})||b; else { D.mine=true; if(way==="size")D.d=v*10; else D.q=v/1000; } all(); }); }
+  function start(){ if(drag)return; drag=true; clearTimeout(fade); halt(); if(b&&from===null)from=TOOLS[at].big(); wrap.classList.add("dragging"); const L=view(); if(L)L.spin=0; if(window.MEPViewer&&MEPViewer.ease)MEPViewer.ease(true); }
+  function end(){ if(!drag)return; cancelAnimationFrame(due); due=0; const v=+R.value, t=TOOLS[at], L=view();
+    if(at==="duct"){ D.mine=true; if(way==="size")D.d=SPIRAL.filter(x=>x>=160&&x<=1000).reduce((a,x)=>Math.abs(x-v*10)<Math.abs(a-v*10)?x:a); else D.q=Math.round(v/10)/100; drag=false; range(); }   // ducts are made in set widths
+    else { const i=$(t.id); drag=false; i.value=Math.round(v); i.dispatchEvent(new Event("input",{bubbles:true})); b=LAST.bld&&!LAST.bld.stop?LAST.bld:b; range(); }
+    wrap.classList.remove("dragging"); if(L)L.hold=false; if(window.MEPViewer&&MEPViewer.ease)MEPViewer.ease(false); all(); fade=setTimeout(()=>{ from=null; paint(); },2600); }
+  R.addEventListener("pointerdown",start); R.addEventListener("input",()=>{ start(); move(); }); R.addEventListener("change",()=>setTimeout(end,0)); R.addEventListener("pointerup",()=>setTimeout(end,0)); R.addEventListener("pointercancel",end);
+  /* ----- or pull the roof itself ----- */
+  let g=null; G.addEventListener("pointerdown",e=>{ const L=view(); if(!L)return; G.setPointerCapture(e.pointerId); start(); L.hold=true; g={y:e.clientY,v:+R.value,k:roof(1).y-roof(2).y}; e.preventDefault(); });
+  G.addEventListener("pointermove",e=>{ if(!g)return; R.value=clamp(g.v+(g.y-e.clientY)/Math.max(.6,g.k),+R.min,+R.max); move(); }); ["pointerup","pointercancel"].forEach(n=>G.addEventListener(n,()=>{ if(g){ g=null; end(); } }));
+  let p3=null; function roof(up){ const L=view(); p3=p3||new THREE.Vector3(); p3.set(0,L.roof()+15+(up?(up-1)*4.2:0),0); L.cam.updateMatrixWorld(); p3.project(L.cam); return {x:(p3.x+1)/2*wrap.clientWidth,y:(1-p3.y)/2*wrap.clientHeight,z:p3.z}; }
+  P.frame=()=>{ const on=at==="floors"&&wrap.dataset.play==="1"&&!wrap.classList.contains("touring"); if(G.hidden===on)G.hidden=!on; if(!on)return; const q=roof(); G.style.transform="translate("+q.x.toFixed(1)+"px,"+clamp(q.y,112,wrap.clientHeight*.7).toFixed(1)+"px) translate(-50%,-100%)"; };
+  /* ----- choosing what to change ----- */
+  function choose(k,stay){ if(!TOOLS[k])return; halt(); if(drag)end(); const was=at; at=k; from=null; way="size"; wrap.dataset.tool=k; $("plT").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); glide($("plT")); $("plWay").hidden=k!=="duct"; ways(); R.setAttribute("aria-label",TOOLS[k].q); range(); paint(); const L=view(); if(!L){ still(); return; } L.setGlow(k==="glass"); L.setMood(k==="glass"?.5:k==="duct"?.42:0); if(!stay)MEPViewer.go(TOOLS[k].place); shape(); }
+  P.tool=k=>k?choose(k):at; P.at=()=>at;
+  const ways=()=>{ $("plWay").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===way)); };
+  const still=()=>{};
+  $("plT").addEventListener("click",e=>{ const x=e.target.closest("button"); if(x)choose(x.dataset.k); });
+  $("plWay").addEventListener("click",e=>{ const x=e.target.closest("button"); if(!x)return; way=x.dataset.w; ways(); range(); paint(); });
+  $("plFit").addEventListener("click",()=>{ D.mine=false; air(); range(); all(); });
+  P.tap=h=>{ if(h.k==="duct"){ choose("duct"); return true; } if(h.wall&&at==="floors"){ choose("glass",true); return true; } return false; };
+  P.home=()=>{ choose(at,true); };
+  /* ----- keep up with everything else ----- */
+  const calc=calcBld; calcBld=function(){ calc.apply(this,arguments); P.refresh(); };
+  const tool=showTool; showTool=function(n,h){ if(n==="duct"&&$("tool-viz3d").classList.contains("active")&&b){ $("ductShape").querySelector('[data-v="round"]').click(); [["dQ",Math.round(D.q*10000)/10],["dD",D.d]].forEach(x=>{ $(x[0]).value=x[1]; $(x[0]).dispatchEvent(new Event("input",{bubbles:true})); }); } tool(n,h); if(n==="viz3d"){ P.refresh(); requestAnimationFrame(()=>glide($("plT"))); } };
+  addEventListener("resize",()=>glide($("plT"))); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>glide($("plT")));
+  /* ----- once, when the tower is first ready, it shows what the slider does ----- */
+  let demo=0; function halt(){ if(demo){ cancelAnimationFrame(demo); demo=0; drag=false; from=null; wrap.classList.remove("dragging"); P.refresh(); } }
+  addEventListener("mep3d",()=>{ const L=view(); if(!L)return; shape(true); if(calm.matches||at!=="floors"||wrap.classList.contains("touring")||wrap.dataset.play!=="1"||!b)return; const a=b.o.fl; if(a>46||a<20)return; let t0=0; const run=t=>{ t0=t0||t; const k=(t-t0-900)/2600; if(k>=1||!$("tool-viz3d").classList.contains("active")){ demo=1; halt(); return; } if(k>0){ drag=true; const e=Math.sin(Math.PI*k); R.value=a+9*e*e; b=work({fl:Math.round(+R.value)})||b; all(); } demo=requestAnimationFrame(run); }; demo=requestAnimationFrame(run); });
+  wrap.addEventListener("pointerdown",()=>halt(),true);
+  P.refresh(); choose("floors",true);
 })();
 </script>
 </body>
