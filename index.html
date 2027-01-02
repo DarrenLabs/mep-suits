@@ -450,6 +450,7 @@ body.in-tower{overflow:hidden}
 }
 @media (orientation:landscape) and (max-height:640px){ #tower .tw-hello{top:50%;bottom:auto;transform:translateY(-50%);width:42vw} .tw-hello h2{font-size:30px!important} .tw-hello p{font-size:16px;margin-top:8px} #tower .tw-two{margin-top:14px} }
 .totower{display:block;width:100%;height:150px;margin:0;border:0;border-radius:12px;background:#1a1c20 url(tower/out-l.webp) 50% 46%/cover;color:#fff;font:600 19px/1.2 var(--font);text-align:left;cursor:pointer;padding:0;position:relative;overflow:hidden} .totower span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(10,12,16,.75),rgba(10,12,16,0))}
+@media (orientation:landscape){ .tw-shade{background:linear-gradient(90deg,rgba(12,14,19,.74),rgba(12,14,19,.50) 24%,rgba(12,14,19,0) 46%),linear-gradient(0deg,rgba(10,12,16,.46),rgba(10,12,16,0) 30%)} #tower:not([data-at=out]) .tw-shade{opacity:.35} .tw-hello :is(h2,p){text-shadow:0 1px 18px rgba(0,0,0,.35)} }
 
 /* ---------- glass: only on things you press that float over a picture, never on a page of text ---------- */
 :root{--spring:cubic-bezier(.3,1.25,.4,1);--g-bg:rgba(52,56,68,.40);--g-solid:rgba(27,29,35,.93);--g-ink:#F8F6F2;--g-dim:rgba(248,246,242,.74);--g-rim:rgba(255,255,255,.55);--g-hi:rgba(255,255,255,.16);--g-fill:rgba(255,255,255,.17)}
@@ -476,8 +477,7 @@ main{margin:0 auto;padding-bottom:120px}
 .tobar-back{display:none} #menuBtn{display:none!important}
 .backbtn{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-8px;padding:0 10px 0 4px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;color:var(--link)} .backbtn:hover{background:var(--sunk)} body:is([data-tool=home],[data-tool=bld],[data-tool=viz3d]) .backbtn{display:none}
 .tool.active{animation:rise .5s var(--spring)} @keyframes rise{from{opacity:0;transform:translateY(10px)}} #tool-viz3d.active{animation:none}
-@media (min-width:900px){ #tabs{top:10px;bottom:auto;width:auto;grid-auto-flow:column;grid-template-columns:repeat(4,auto);padding:4px} #tabs button{flex-direction:row;gap:8px;min-height:44px;padding:0 18px;font-size:15px} body.sheet #tabs,body.touring #tabs,body.in-stop #tabs{transform:translate(-50%,-160%)} :root{--top:64px} main{padding-bottom:72px} .projbtn{flex:0 1 auto;max-width:26vw;margin-right:auto} }
-@media (min-width:900px) and (max-width:1180px){ #tabs button{padding:0 12px} #tabs svg{display:none} .projbtn{max-width:20vw} }
+@media (min-width:900px){ #tabs{bottom:18px;width:auto;grid-auto-flow:column;grid-template-columns:repeat(4,auto);padding:4px} #tabs button{flex-direction:row;gap:8px;min-height:48px;padding:0 20px;font-size:15px} }
 @media (max-width:360px){#tabs button{font-size:12px}}
 @media (prefers-reduced-motion:reduce){#tabs,.glider,.cta,.quiet,.tool.active,#tabs svg{transition:none;animation:none}}
 @media print{#tabs{display:none!important}}
@@ -507,7 +507,7 @@ body:is([data-tool=home],[data-tool=bld]) .home-h{padding:max(26px,env(safe-area
 .fresh .r,.fresh .s{display:none} .tidx .go{width:30px;padding-right:16px;color:var(--faint);text-align:right} .tidx .go svg{display:inline} .tidx .t{padding-left:18px}
 .flag:not(.bad){background:none;padding:10px 0 0;margin:0;color:var(--muted)} .flag:not(.bad) u{margin-left:8px;color:var(--link)}
 .eng .results:first-of-type{margin-bottom:4px}
-@media(min-width:900px){body:is([data-tool=home],[data-tool=bld]) .home-h{padding:104px 0 22px}.home-h h2{max-width:none} body:is([data-tool=home],[data-tool=bld]) .topbar{top:0}}
+@media(min-width:900px){body:is([data-tool=home],[data-tool=bld]) .home-h{padding:60px 0 22px}.home-h h2{max-width:none} body:is([data-tool=home],[data-tool=bld]) .topbar{top:0}}
 .tgl.on{background:var(--hot)}
 /* ---------- look inside: the tower fills the window, and the buttons float on it ---------- */
 #tool-viz3d.active{position:fixed;inset:0;z-index:100;background:#15171B}
@@ -547,7 +547,7 @@ body[data-tool=viz3d]{overflow:hidden}
 .gllift button{width:52px;height:52px;border:0;border-radius:50%;font-weight:500;font-size:21px;touch-action:none}
 .picked .glstick,.picked .gllift{opacity:0;pointer-events:none}
 @media (pointer:coarse),(max-width:760px){.walk .glstick{display:block}.glhint[data-w=move]{bottom:calc(224px + env(safe-area-inset-bottom))}.glhint[data-w=move] .k{display:none}.glhint[data-w=move] .t{display:inline}}
-@media (min-width:900px){.gltop{top:auto;bottom:22px;flex-direction:column-reverse;align-items:center;flex-wrap:nowrap}.glseg{flex:none;width:340px}.gltop .round{position:fixed;right:20px;top:12px;width:46px;height:46px}.glgo{flex-basis:auto;padding-bottom:0}.glhint{bottom:134px}.glpick{left:auto;right:22px;bottom:22px;width:380px;margin:0}.glwhere{top:74px}.walk .gllift{bottom:24px;right:22px;flex-direction:row}.picked .gllift{opacity:0}.glstick{left:22px;bottom:84px}}
+@media (min-width:900px){.glseg{flex:none;width:340px}.gltop{top:18px}.glpick{left:auto;right:22px;bottom:24px;width:380px;margin:0}.walk .gllift{bottom:24px;right:22px}.glstick{left:22px;bottom:24px}.glwhere{top:132px}}
 /* ---------- the tour ---------- */
 .touring .gltop,.touring .glstick,.touring .gllift,.touring .glhint,.touring .glwhere,.touring .glpick{opacity:0;visibility:hidden;pointer-events:none}
 .tour{position:absolute;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:14px 18px 16px 20px;border-radius:32px;animation:up .6s var(--spring)}.tour[hidden]{display:none}
