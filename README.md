@@ -31,6 +31,14 @@ The tower, the city, the office floor and the plant rooms are an original model,
 
 The building is a picture of how the parts sit together. It is not a design: louvre areas, cooling tower airflow and pipe pressures were only checked with hand estimates.
 
+## Parts you can drag
+
+Building: floors, glass. Air: duct, ceiling, fan, humidity. Water: pipe, pump, chiller, roof. Room: temperature, fresh air. Each one runs the calculator of the same name and "How we got this" shows its results and working. Fan and pump power follow the cube law. The CO₂ figure is an estimate: 420 ppm outdoors and 0.0052 L/s for each person.
+
+## Sharing
+
+"Share this building" makes a link that holds only what differs from the example. The numbers sit after the # in the address, so they never reach a server, and a visitor's own saved project is kept.
+
 ## Whole Building
 
 One entry (city, floors, floor area, people, glass) gives a first size for the chillers, cooling towers, pumps, mains, supply air, ducts, fresh air and fans, and the tower shows each one where it sits. The load is worked hour by hour for the whole building, so it is the highest single hour and never a sum of separate peaks. Every other number has a starting value with its source beside it, or the word assumed.
