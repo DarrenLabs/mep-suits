@@ -529,11 +529,11 @@ body[data-tool=viz3d]{overflow:hidden}
 #plR::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(90deg,var(--hot) var(--p),rgba(255,255,255,.22) var(--p))} #plR::-moz-range-track{height:12px;border-radius:12px;background:rgba(255,255,255,.22)} #plR::-moz-range-progress{height:12px;border-radius:12px;background:var(--hot)}
 #plR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .35s var(--spring)} #plR::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:0;background:#fff} #plR:active::-webkit-slider-thumb,.dragging #plR::-webkit-slider-thumb{transform:scale(1.16)}
 #plR:focus-visible{outline:2px solid #fff;outline-offset:0;border-radius:24px}
-.pl-note{font-size:13.5px;color:var(--g-dim);margin:-2px 0 2px!important} .pl-note:empty{display:none}
+.pl-note{font-size:14px;color:var(--g-dim)} .live[data-tool=floors] .pl-h{display:none} .live[data-tool=floors] #plR{margin-top:10px} .pl-note:empty{display:none}
 .glseg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;margin:6px -4px -2px;border-radius:999px;background:rgba(0,0,0,.20)} .glseg button{position:relative;z-index:1;min-height:46px;padding:0 10px;border:0;background:none;color:var(--g-dim);font-weight:500;font-size:16px;border-radius:999px;transition:color .2s} .glseg button[aria-pressed=true]{color:var(--g-ink);font-weight:600}
 /* the roof, to pull */
 .glgrab{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 15px;border-radius:999px;background:#F8F6F2;color:#17191D;font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;touch-action:none;cursor:ns-resize;box-shadow:0 6px 24px rgba(0,0,0,.35)} .glgrab[hidden]{display:none}
-.glfps{position:absolute;z-index:3;left:18px;top:calc(62px + env(safe-area-inset-top));margin:0;font-size:13px;color:rgba(248,246,242,.72);font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}.glfps[hidden]{display:none}
+.glfps{position:absolute;z-index:3;left:18px;top:calc(62px + env(safe-area-inset-top));margin:0;font-size:13px;color:rgba(248,246,242,.72);font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none;max-width:104px;line-height:1.3}.glfps[hidden]{display:none}
 .glhome{position:absolute!important;z-index:5;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;display:none}
 .glwrap[data-play="1"] :is(.glgo,.glhome){display:none} .glwrap[data-play="0"] .play{display:none} .glwrap[data-play="0"] .glhome{display:block} .picked .play,.picked .glhome,.touring .play,.touring .glhome,.touring .glgrab,.touring .glfps{display:none!important}
 .round{width:52px;height:52px;border:0;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .5s var(--spring)}
@@ -1261,9 +1261,8 @@ OTTV = α·Uw·(1 − WWR)·TDEk + Uf·WWR·ΔT + SC·WWR·SF, SNI 6389:2020, wi
     <div class="play glass" id="play" aria-label="Change the building">
       <p class="pl-n"><strong id="plV"></strong> <span id="plU"></span></p>
       <p class="pl-s" id="plS"></p>
-      <div class="pl-h"><output id="plO" for="plR"></output><button type="button" id="plFit" hidden>Best fit</button><div class="pl-way" id="plWay" role="group" aria-label="What to change about the duct" hidden><button type="button" data-w="size" aria-pressed="true">Width</button><button type="button" data-w="air" aria-pressed="false">Airflow</button></div></div>
+      <div class="pl-h"><output id="plO" for="plR"></output><span class="pl-note" id="plN"></span><button type="button" id="plFit" hidden>Best fit</button><div class="pl-way" id="plWay" role="group" aria-label="What to change about the duct" hidden><button type="button" data-w="size" aria-pressed="true">Width</button><button type="button" data-w="air" aria-pressed="false">Airflow</button></div></div>
       <input type="range" id="plR" aria-label="Floors"/>
-      <p class="pl-note" id="plN"></p>
       <div class="glseg" id="plT" role="group" aria-label="What to change"><i class="glider"></i><button type="button" data-k="floors" aria-pressed="true">Floors</button><button type="button" data-k="glass" aria-pressed="false">Glass</button><button type="button" data-k="duct" aria-pressed="false">Duct</button></div>
     </div>
     <button type="button" class="glhome pillb glass" id="glHome">Back to the tower</button>
@@ -2230,7 +2229,7 @@ const PICS_READY=["roof-p","plant-p"], CHK={"pt": "data:image/webp;base64,UklGRp
 (function(){ if(top===self&&/f=/.test(location.search)){ const [W,H]=location.search.split("f=")[1].split("x"); addEventListener("DOMContentLoaded",()=>{ document.body.innerHTML='<iframe id="fr" style="border:0;width:'+W+'px;height:'+H+'px" src="check'+location.hash+'"></iframe>'; document.body.style.background="#777"; }); return; }
  const w=()=>$("glWrap"), nop=()=>{}; const draw=()=>{ const k=window.Play?Play.tool():"floors", n=innerWidth<900?"p":"w", v=+$("plR").value; let c=k==="floors"?(v>42&&CHK[n+"up"]?"up":"t"):k==="glass"?(v>65?"g":"t"):(Play.duct&&Play.duct.V>8?"h":"d"); const g=$("glPic"), u=CHK[n+c]||CHK[n+"d"]; if(g.src!==u)g.src=u; const G=$("glGrab"); G.hidden=k!=="floors"; G.style.transform="translate("+(innerWidth<900?innerWidth/2:innerWidth/2+218)+"px,"+(innerWidth<900?118:112)+"px) translate(-50%,-100%)"; };
  const view={dims:{},setFloors:draw,setGlass:draw,setSun:nop,girth:draw,hot:nop,setGlow:nop,setMood:nop};
- addEventListener("DOMContentLoaded",()=>{ w().classList.add("live"); w().dataset.play="1"; w().dataset.m="out"; $("glFallback").hidden=true; $("glPic").hidden=false; $("glFps").hidden=false; $("glFps").textContent="60 fps, 52 while dragging"; window.MEPViewer={view:view,go:draw,home:draw,mode:nop,pads:nop,ease:nop}; $("glMore").onclick=()=>{ $("glSheet").hidden=false; }; $("glShut").onclick=()=>{ $("glSheet").hidden=true; }; setTimeout(draw,200); });
+ addEventListener("DOMContentLoaded",()=>{ w().classList.add("live"); w().dataset.play="1"; w().dataset.m="out"; $("glFallback").hidden=true; $("glPic").hidden=false; $("glFps").hidden=false; $("glFps").textContent="60 fps, 52 while dragging"; window.MEPViewer={view:view,go:draw,home:draw,mode:nop,pads:nop,ease:nop}; $("glMore").onclick=()=>{ $("glSheet").hidden=false; }; $("glShut").onclick=()=>{ $("glSheet").hidden=true; }; setTimeout(()=>{ draw(); const m=location.hash.match(/(floors|glass|duct)-?([\d.]*)/); if(m){ Play.tool(m[1]); if(m[2]){ const r=$("plR"); r.value=m[2]; r.dispatchEvent(new Event("input")); } } if(/menu/.test(location.hash))$("glMore").click(); draw(); },300); });
 })();
 </script>
 <script>
@@ -2790,9 +2789,9 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   const TOOLS={
     floors:{place:"tower",q:"Floors",min:20,max:54,step:.1,get:()=>b?b.o.fl:BASE,out:v=>F(Math.round(v),0)+" floors",id:"bFl",big:()=>b.plant,unit:"kW of cooling",
       say:()=>"As much as "+about(b.plant/PK)+" home air conditioners.",note:()=>""},
-    glass:{place:"tower",q:"Glass",min:10,max:90,step:.5,get:()=>b?b.o.wwr*100:50,out:v=>F(Math.round(v),0)+" % of the walls",id:"bWWR",big:()=>b.plant,unit:"kW of cooling",
-      say:()=>"The sun adds "+F(b.pk.c.sun,0)+" kW of that through the glass.",note:()=>"Glow and sparks are drawn stronger than real."},
-    duct:{place:"cut",q:"Duct",big:()=>P.duct.V,unit:"m/s, speed of the air",say:()=>noise(P.duct.V),note:()=>"Drawn to scale. The dots move at the real speed.",
+    glass:{place:"tower",q:"Glass",min:10,max:90,step:.5,get:()=>b?b.o.wwr*100:50,out:v=>F(Math.round(v),0)+" % glass",id:"bWWR",big:()=>b.plant,unit:"kW of cooling",
+      say:()=>F(b.pk.c.sun,0)+" kW of it is sun through the glass.",note:()=>"Glow drawn stronger than real"},
+    duct:{place:"cut",q:"Duct",big:()=>P.duct.V,unit:"m/s, speed of the air",say:()=>noise(P.duct.V),note:()=>"",
       get:()=>way==="size"?D.d/10:D.q*1000,out:v=>way==="size"?F(Math.round(v),0)+" cm wide":F(Math.round(v/10)*10,0)+" litres a second"}};
   const show=(x,t)=>at==="duct"?F(x,1):F(x,0);
   function range(){ const t=TOOLS[at], n=need(); if(at==="duct"){ R.min=way==="size"?16:Math.round(n.q*250); R.max=way==="size"?100:Math.round(n.q*2200); R.step=way==="size"?.2:5; } else { R.min=t.min; R.max=t.max; R.step=t.step; } R.value=clamp(t.get(),+R.min,+R.max); }
@@ -2824,7 +2823,7 @@ document.querySelectorAll("[data-uc]").forEach(function(b){
   let p3=null; function roof(up){ const L=view(); p3=p3||new THREE.Vector3(); p3.set(0,L.roof()+15+(up?(up-1)*4.2:0),0); L.cam.updateMatrixWorld(); p3.project(L.cam); return {x:(p3.x+1)/2*wrap.clientWidth,y:(1-p3.y)/2*wrap.clientHeight,z:p3.z}; }
   P.frame=()=>{ const on=at==="floors"&&wrap.dataset.play==="1"&&!wrap.classList.contains("touring"); if(G.hidden===on)G.hidden=!on; if(!on)return; const q=roof(); G.style.transform="translate("+q.x.toFixed(1)+"px,"+clamp(q.y,112,wrap.clientHeight*.7).toFixed(1)+"px) translate(-50%,-100%)"; };
   /* ----- choosing what to change ----- */
-  function choose(k,stay){ if(!TOOLS[k])return; halt(); if(drag)end(); const was=at; at=k; from=null; way="size"; wrap.dataset.tool=k; $("plT").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); glide($("plT")); $("plWay").hidden=k!=="duct"; ways(); R.setAttribute("aria-label",TOOLS[k].q); range(); paint(); const L=view(); if(!L){ still(); return; } L.setGlow(k==="glass"); L.setMood(k==="glass"?.5:k==="duct"?.42:0); if(!stay)MEPViewer.go(TOOLS[k].place); shape(); }
+  function choose(k,stay){ if(!TOOLS[k])return; halt(); if(drag)end(); const was=at; at=k; from=null; way="size"; wrap.dataset.tool=k; $("plT").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k)); glide($("plT")); $("plWay").hidden=k!=="duct"; ways(); R.setAttribute("aria-label",TOOLS[k].q); range(); paint(); const L=view(); if(!L){ still(); return; } L.setGlow(k==="glass"); L.setMood(k==="glass"?.5:k==="duct"?.42:0); if(!stay)MEPViewer.go(TOOLS[k].place); else MEPViewer.pads(); shape(); }
   P.tool=k=>k?choose(k):at; P.at=()=>at;
   const ways=()=>{ $("plWay").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w===way)); };
   const still=()=>{};
