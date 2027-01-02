@@ -601,6 +601,10 @@ body[data-tool=viz3d]{overflow:hidden}
 .st-wide{display:block;width:100%;height:auto;border-radius:24px} .st-t{margin:44px 0 0} .st-t h3{font-size:25px;font-weight:600;letter-spacing:-.018em;margin:0 0 10px} .st-t p,.st-t li{font-size:17.5px;line-height:1.58;margin:0 0 12px;text-wrap:pretty} .st-t ul{margin:0;padding:0 0 0 20px}
 .st-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:30px 0 0} .st-pics figure{margin:0} .st-pics img{display:block;width:100%;height:auto;border-radius:18px} .st-pics figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:var(--muted)}
 .story .st-acts:last-child{margin-top:44px}
+/* messages keep clear of the promise and of the panel */
+@media (max-width:899px){.intro .glfallback{top:calc(116px + env(safe-area-inset-top))} body.over .toast{bottom:calc(342px + env(safe-area-inset-bottom))!important}}
+@media (min-width:900px){.glfallback{left:calc(50% + 218px)}}
+@media (min-width:900px) and (max-height:760px){.glhead{left:472px;font-size:36px}.intro .glfallback{top:184px}}
 .bin .bmore{margin:22px 0 2px} .bin details.method{margin:10px 0 0} .bin .method-body{padding-top:0} .bin .method-body .field:first-child{border-top:0}
 .bsys h3{font-size:16px;font-weight:600;margin:18px 0 8px} .bsys .results{margin-bottom:0} .bsys .stat{display:flex;flex-direction:column;align-items:flex-start} .bsys .stat .linkbtn{margin-top:auto;padding-top:8px;text-align:left;font-size:14px}
 #tool-bld .acts>.acts{margin:0;display:contents} #tool-bld .totower{margin:18px 0}
